@@ -1,0 +1,1646 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="خيط الحكاية: منصة مدرسية تفاعلية عن السردية الأردنية.">
+<title>خيط الحكاية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Noto+Naskh+Arabic:wght@400;500;700&family=El+Messiri:wght@400;500;700&display=swap">
+<style>
+/* التخطيط: صفحة واحدة يربط أقسامها خيط أحمر واحد يُطرَّز مع النزول، على قماش بلون الرمل الفاتح */
+:root{
+  --sand:#EADDC5; --sand-2:#F4ECDC; --sand-3:#D8C6A5; --sand-4:#C4AE88;
+  --ink:#2B1F18; --ink-2:#655141; --thread:#A81E2A; --thread-2:#C92A35;
+  --olive:#3B5A44; --ochre:#8F6620; --cloth:#241A16; --cloth-2:#34261F; --night:#0B0807; --night-fg:#EADDC5;
+  --display:"El Messiri","Segoe UI",Tahoma,sans-serif;
+  --text:"Noto Naskh Arabic","Traditional Arabic","Times New Roman",serif;
+  --voice:"Amiri","Noto Naskh Arabic","Traditional Arabic",serif;
+  color-scheme:light;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{background:var(--sand);color:var(--ink);font-family:var(--text);font-size:17px;line-height:1.85;direction:rtl;overflow-x:clip}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--sand)}
+h1,h2,h3{font-family:var(--display);font-weight:700;line-height:1.2;text-wrap:balance;margin:0}
+p{margin:0}
+a{color:var(--thread);text-underline-offset:3px}
+button,input,select,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--thread);outline-offset:2px}
+.wrap{max-width:1160px;margin-inline:auto;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:max(24px,env(safe-area-inset-right,0px))}
+@media (max-width:560px){.wrap{padding-left:max(18px,env(safe-area-inset-left,0px));padding-right:max(18px,env(safe-area-inset-right,0px))}}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* الشريط العلوي */
+.bar{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--sand);border-bottom:1px solid var(--sand-3)}
+.bar .wrap{display:flex;align-items:center;gap:20px}
+.brand{font-family:var(--display);font-weight:700;color:var(--thread);font-size:19px;white-space:nowrap;text-decoration:none;padding-block:12px}
+.bar nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;min-width:0;flex:1}
+.bar nav::-webkit-scrollbar{display:none}
+.bar nav a{font-family:var(--display);font-size:14.5px;color:var(--ink-2);text-decoration:none;padding:6px 10px;white-space:nowrap;border-radius:3px}
+.bar nav a:hover{color:var(--thread);background:var(--sand-2)}
+
+/* الافتتاح */
+.hero{padding-block:44px 28px;position:relative;z-index:1}
+.hero .tag{font-family:var(--voice);font-size:clamp(23px,3.2vw,34px);color:var(--ink);margin-top:6px}
+#title{display:block;width:100%;height:auto}
+.hero-foot{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:32px;align-items:end;margin-top:12px}
+.hero-foot p.lead{max-width:60ch;color:var(--ink-2)}
+.hero-acts{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end}
+@media (max-width:760px){.hero-foot{grid-template-columns:minmax(0,1fr)}.hero-acts{justify-content:flex-start}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;font-family:var(--display);font-weight:500;font-size:16px;padding:10px 20px;background:var(--thread);color:#FBF3E4;border:1px solid var(--thread);border-radius:2px;cursor:pointer;text-decoration:none;transition:background .15s}
+.btn:hover{background:#8C1722}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--ink-2)}
+.btn.ghost:hover{background:var(--sand-2)}
+.btn.small{font-size:14px;padding:6px 12px}
+.btn[disabled]{opacity:.45;cursor:not-allowed}
+
+/* الأقسام */
+#story{position:relative}
+#threadSvg{position:absolute;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:0;overflow:visible}
+section.ch{position:relative;z-index:1;padding-block:64px}
+.ch-head{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;margin-bottom:28px;max-width:720px}
+.ch-head h2{font-size:clamp(32px,5vw,54px)}
+.ch-head p{color:var(--ink-2)}
+.panel{background:var(--sand-2);border:1px solid var(--sand-3)}
+.note{font-size:14.5px;color:var(--ink-2);line-height:1.7}
+.src{font-size:14px;color:var(--ink-2)}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}
+.tab{font-family:var(--display);font-size:15px;padding:7px 14px;background:transparent;border:1px solid var(--sand-4);border-radius:2px;cursor:pointer;color:var(--ink)}
+.tab:hover{background:var(--sand-2)}
+.tab[aria-pressed="true"],.tab[aria-selected="true"]{background:var(--ink);color:var(--sand-2);border-color:var(--ink)}
+label.f{display:grid;gap:4px;font-family:var(--display);font-size:14.5px;min-width:0}
+input[type=text],textarea,select{width:100%;background:#FBF6EA;border:1px solid var(--sand-4);border-radius:2px;padding:9px 11px;font-family:var(--text);font-size:16px;line-height:1.5}
+textarea{resize:vertical;min-height:84px}
+.status{font-family:var(--display);font-size:13.5px;padding:4px 10px;border:1px dashed var(--sand-4);display:inline-block;color:var(--ink-2);line-height:1.5}
+.status.on{color:var(--olive);border-color:var(--olive)}
+.code-box{display:grid;gap:8px;padding:14px;background:#FBF6EA;border:1px dashed var(--thread);min-width:0}
+.code-box code{display:block;font-size:12.5px;direction:ltr;text-align:left;word-break:break-all;max-height:88px;overflow:auto;font-family:ui-monospace,Consolas,monospace}
+
+/* العرض السينمائي */
+.film{position:relative;overflow:hidden;background:var(--night);color:#FBF3E4;aspect-ratio:16/9;width:100%;border-radius:2px}
+.film video{position:absolute;inset:0;width:100%;height:100%;background:#000;display:block}
+.film.playing .ftop{opacity:.9}
+.film>img.sl{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity 1.3s ease;transform-origin:var(--ox,50%) var(--oy,50%)}
+.film>img.sl.on{opacity:1}
+.film>img.sl.kb{animation:kb var(--kbd,12s) ease-out both}
+@keyframes kb{from{transform:scale(1.02)}to{transform:scale(1.14)}}
+.film .veil{position:absolute;inset:0;background:linear-gradient(to top,rgba(10,6,4,.86) 0,rgba(10,6,4,.46) 30%,rgba(10,6,4,0) 58%),linear-gradient(to bottom,rgba(10,6,4,.42) 0,rgba(10,6,4,0) 22%);pointer-events:none}
+.film .ftop{position:absolute;top:0;inset-inline:0;display:flex;justify-content:space-between;align-items:center;padding:14px clamp(14px,3vw,28px);gap:12px;pointer-events:none}
+.film .ftitle{font-family:var(--display);font-size:clamp(14px,1.7vw,19px);text-shadow:0 1px 6px rgba(0,0,0,.65)}
+.film .fnum{font-family:var(--display);font-weight:700;font-size:clamp(30px,4.6vw,56px);font-variant-numeric:tabular-nums;line-height:1;text-shadow:0 1px 8px rgba(0,0,0,.65)}
+.film .fcap{position:absolute;bottom:0;inset-inline:0;padding:0 clamp(16px,4vw,44px) clamp(16px,3vw,28px);display:grid;gap:12px;pointer-events:none}
+.film .mline{font-family:var(--voice);font-size:clamp(20px,3vw,36px);line-height:1.5;text-wrap:pretty;margin:0;text-shadow:0 1px 10px rgba(0,0,0,.75);max-width:34em}
+.film .mline.fade{animation:rise .8s ease both}
+@keyframes rise{from{opacity:.1;transform:translateY(8px)}to{opacity:1;transform:none}}
+.beats{display:flex;gap:4px}
+.beats i{height:3px;background:rgba(255,255,255,.28);display:block;flex-grow:1;overflow:hidden;position:relative}
+.beats i b{position:absolute;inset:0;background:var(--thread-2);transform-origin:right;transform:scaleX(0)}
+.film .bigplay{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);font-size:clamp(16px,2vw,21px);padding:14px 30px;box-shadow:0 8px 34px rgba(0,0,0,.5)}
+.under{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-top:10px}
+.under .row{gap:8px}
+@media (max-width:640px){.film.tall{aspect-ratio:4/5}}
+#blackout{position:fixed;inset:0;z-index:40;background:var(--night);color:var(--night-fg);display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(24px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px));text-align:center;animation:fadeBlack 1.6s ease both}
+@keyframes fadeBlack{from{opacity:0}to{opacity:1}}
+#blackout .say{font-family:var(--voice);font-size:clamp(28px,5vw,52px);line-height:1.5;opacity:0;animation:fadeIn 1.4s 1.6s ease forwards}
+#blackout .out{margin-top:30px;opacity:0;animation:fadeIn 1s 3.2s ease forwards}
+@keyframes fadeIn{to{opacity:1}}
+.btn.onblack{background:transparent;color:var(--night-fg);border-color:#6d5d4c}
+.btn.onblack:hover{background:#1c1512}
+
+/* الخريطة */
+.mapgrid{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,1fr);gap:22px;align-items:start}
+.mapbox{background:var(--sand-2);border:1px solid var(--sand-3);padding:6px;min-width:0}
+.jmap{display:block;width:100%;height:auto}
+.jmap path.g{fill:var(--land,#E0CFAE);stroke:#FBF3E4;stroke-width:1.2;transition:fill .6s;cursor:pointer}
+.jmap path.g:hover{fill:#D8BF92}
+.jmap path.g.hot{fill:#DE9E86}
+.jmap path.g.lit{fill:var(--olive)}
+.jmap path.g.pick{fill:var(--ochre)}
+.jmap .route{fill:none;stroke:#7F1620;stroke-width:3.5;stroke-linejoin:round;stroke-linecap:round}
+.jmap .pin{fill:var(--thread);stroke:#FBF3E4;stroke-width:2}
+.jmap .pin.old{fill:var(--ink-2);stroke:none;opacity:.32}
+.jmap text{font-family:var(--display);font-size:14px;fill:var(--ink);paint-order:stroke;stroke:#F4ECDC;stroke-width:3.5px;pointer-events:none}
+.jmap text.gname{font-size:13px;fill:var(--ink-2)}
+.jmap text.big{font-size:15.5px;font-weight:700}
+.jmap .water{fill:#7FA6AE;stroke:#5E8A93;stroke-width:.6;pointer-events:none}
+.jmap .river{fill:none;stroke:#6E9AA3;stroke-width:2.2;pointer-events:none}
+.medal{cursor:pointer}
+.medal:focus{outline:none}
+.medal:focus-visible .disc{stroke:var(--thread);stroke-width:3}
+.medal .disc{fill:#F8F1E2;stroke:var(--ochre);stroke-width:1.6;transition:fill .2s}
+.medal .ring{fill:none;stroke:var(--ochre);stroke-width:.7}
+.medal:hover .disc,.medal:focus-visible .disc{fill:#EFDFBE}
+.medal.on .disc{fill:var(--thread)}
+.medal.on .ring{stroke:#FBF3E4}
+.medal.on .ico *{stroke:#FBF3E4}
+.medal .ico *{fill:none;stroke:#4A3220;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.medal text{stroke-width:3px;font-size:15px;font-weight:700;text-anchor:middle}
+.medal text.sub{font-size:12.5px;font-weight:400;fill:var(--ink-2)}
+.leader{fill:none;stroke:var(--ochre);stroke-width:.9;stroke-dasharray:2 3;pointer-events:none}
+.leader-dot{fill:var(--ochre);pointer-events:none}
+.stopcard{padding:0;display:grid;min-width:0;overflow:hidden}
+.stopcard img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.stopcard .tx{padding:18px 20px;display:grid;gap:8px}
+.stopcard .when{font-family:var(--display);color:var(--thread);font-size:15px}
+.stopcard h3{font-size:clamp(23px,2.6vw,30px)}
+.stopcard .art{font-size:12.5px;color:var(--ink-2)}
+.stops{display:flex;gap:2px;overflow-x:auto;padding-bottom:6px;margin-top:10px}
+.stops button{flex:0 0 auto;background:none;border:0;border-bottom:3px solid var(--sand-3);padding:6px 9px;font-family:var(--display);font-size:13.5px;color:var(--ink-2);cursor:pointer;white-space:nowrap}
+.stops button.on{border-color:var(--thread);color:var(--thread)}
+.stops button.past{border-color:var(--thread)}
+input[type=range]{width:100%;accent-color:var(--thread);margin-top:14px;display:block}
+@media (max-width:980px){.mapgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* قطعة تحكي */
+.pstage{position:relative}
+.pstage .viewer{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 58%,#F9F2E3 0,#D9C6A2 80%);touch-action:pan-y;cursor:grab;overflow:hidden}
+.pstage .viewer canvas{display:block;width:100%;height:100%;position:absolute;inset:0}
+.pstage .veil{opacity:1}
+.pstage .hint{position:absolute;top:14px;inset-inline-start:16px;font-family:var(--display);font-size:13px;color:var(--ink-2)}
+.pstage img.sl{z-index:1}
+.pstage .veil,.pstage .fcap{z-index:2}
+.pgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.pcard{padding:16px 18px;display:grid;gap:6px;align-content:start;min-width:0;text-align:start;cursor:pointer;background:var(--sand-2);border:1px solid var(--sand-3)}
+.pcard:hover{border-color:var(--ink-2)}
+.pcard[aria-pressed="true"]{border-color:var(--thread);box-shadow:inset 0 3px 0 var(--thread)}
+.pcard b{font-family:var(--display);font-weight:700;font-size:18px}
+.pcard span{font-size:15px;line-height:1.7;color:var(--ink-2)}
+@media (max-width:760px){.pgrid{grid-template-columns:minmax(0,1fr)}}
+
+/* المتحف */
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:18px}
+.exhibit{display:grid;grid-template-rows:auto 1fr;background:var(--sand-2);border:1px solid var(--sand-3);cursor:pointer;text-align:start;padding:0;min-width:0;position:relative}
+.exhibit:hover{border-color:var(--thread)}
+.exhibit .pic{aspect-ratio:4/3;background:var(--cloth);display:block;width:100%;object-fit:cover}
+.exhibit .cap{padding:14px;display:grid;gap:4px;align-content:start;padding-inline-end:72px}
+.exhibit h3{font-size:20px}
+.exhibit .miniqr{position:absolute;bottom:12px;inset-inline-end:12px;width:54px;height:54px;background:#fff;padding:0;image-rendering:pixelated}
+.ex-tag{font-family:var(--display);font-size:12.5px;color:var(--ochre)}
+.addform{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:20px;margin-top:20px}
+.addform .full{grid-column:1/-1}
+@media (max-width:560px){.addform{grid-template-columns:minmax(0,1fr)}}
+dialog{border:1px solid var(--sand-4);background:var(--sand-2);color:var(--ink);max-width:min(640px,calc(100vw - 32px));width:100%;padding:0;direction:rtl}
+dialog::backdrop{background:rgba(20,12,8,.62)}
+.dlg{padding:0 0 22px;display:grid;gap:12px}
+.dlg>*:not(img){margin-inline:24px}
+.dlg h3{font-size:28px;margin-top:16px}
+.dlg img.ph{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.dlg .qr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;padding-top:12px;border-top:1px solid var(--sand-3)}
+.dlg .qr canvas{width:150px;height:150px;image-rendering:pixelated;background:#fff}
+@media (max-width:460px){.dlg .qr{grid-template-columns:minmax(0,1fr)}}
+
+/* غرزة تحكي */
+.gown-grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:28px;align-items:start}
+.editor{padding:18px;display:grid;gap:12px;min-width:0}
+#stitchPad{width:100%;aspect-ratio:1;display:block;touch-action:none;cursor:crosshair;background:var(--cloth)}
+.swatches{display:flex;flex-wrap:wrap;gap:6px}
+.swatch{width:32px;height:32px;border:2px solid transparent;border-radius:50%;cursor:pointer;padding:0;outline-offset:1px}
+.swatch[aria-pressed="true"]{border-color:var(--ink);box-shadow:inset 0 0 0 2px var(--sand-2)}
+.row{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.two{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.gownbox{min-width:0}
+#gown{display:block;width:100%;max-width:720px;height:auto;cursor:pointer;margin-inline:auto;filter:drop-shadow(0 18px 26px rgba(60,35,15,.38))}
+.gowninfo{display:grid;gap:8px;margin-bottom:10px}
+.gowninfo .top{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;align-items:baseline}
+.gcount{font-family:var(--display);font-size:clamp(22px,3vw,30px);font-variant-numeric:tabular-nums}
+.gbar{height:6px;background:var(--sand-3);position:relative;overflow:hidden}
+.gbar i{position:absolute;inset-block:0;right:0;background:var(--thread);transition:width .5s}
+.gdone{font-family:var(--voice);font-size:24px;color:var(--thread);text-align:center}
+.gcard{margin-top:12px;padding:14px 16px;min-height:72px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:14px;align-items:center}
+.gcard canvas{width:56px;height:56px;background:var(--cloth)}
+.gcard .who{font-family:var(--display);font-size:16px}
+.names{display:flex;flex-wrap:wrap;gap:5px;margin-top:10px;max-height:190px;overflow:auto}
+.names button{font-family:var(--display);font-size:13px;background:var(--sand-2);border:1px solid var(--sand-3);padding:3px 9px;cursor:pointer;border-radius:2px;color:var(--ink)}
+.names button:hover{border-color:var(--thread)}
+@media (max-width:900px){.gown-grid{grid-template-columns:minmax(0,1fr)}}
+
+/* التحدي */
+.quiz{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:0;background:var(--sand-2);border:1px solid var(--sand-3)}
+.clue{padding:clamp(20px,3.5vw,36px);display:grid;gap:16px;align-content:start;min-width:0}
+.clue .evi{font-family:var(--voice);font-size:clamp(22px,2.6vw,29px);line-height:1.6;border-inline-start:3px solid var(--thread);padding-inline-start:16px}
+.qtag{font-family:var(--display);font-size:14px;color:var(--ink-2)}
+.eras{display:flex;flex-wrap:wrap;gap:6px}
+.verdict{padding:14px;background:#FBF6EA;border:1px solid var(--sand-3);display:grid;gap:6px}
+.verdict b{font-family:var(--display);font-weight:500;font-size:17px}
+.qmap{padding:14px;border-inline-start:1px solid var(--sand-3);min-width:0}
+.qmap .jmap{max-height:520px}
+@media (max-width:860px){.quiz{grid-template-columns:minmax(0,1fr)}.qmap{border-inline-start:0;border-top:1px solid var(--sand-3)}}
+
+/* سجل الفزعة */
+.ledger-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:24px;align-items:start}
+.ledger{background:var(--sand-2);border:1px solid var(--sand-3);min-width:0}
+.ledger-head{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;padding:14px 18px;border-bottom:2px solid var(--ink)}
+.ledger-head b{font-family:var(--display);font-weight:500;font-size:17px}
+.entry{display:grid;grid-template-columns:90px minmax(0,1fr);gap:14px;padding:14px 18px;border-bottom:1px solid var(--sand-3)}
+.entry:last-child{border-bottom:0}
+.stamp{font-family:var(--display);font-size:14px;color:var(--thread);border:1.5px solid var(--thread);padding:3px 2px;text-align:center;height:max-content;transform:rotate(3deg);line-height:1.4}
+.entry .t{font-family:var(--voice);font-size:20px;line-height:1.6}
+.entry .m{font-size:13.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.addside{padding:18px;display:grid;gap:12px;min-width:0}
+.mini{background:none;border:0;padding:0;color:var(--thread);cursor:pointer;font-size:13.5px;text-decoration:underline}
+@media (max-width:860px){.ledger-grid{grid-template-columns:minmax(0,1fr)}.entry{grid-template-columns:72px minmax(0,1fr)}}
+
+/* الأقسام الجديدة */
+.how{margin-top:14px;background:var(--sand-2);border:1px solid var(--sand-3);padding:0}
+.how summary{cursor:pointer;font-family:var(--display);font-size:16px;padding:10px 16px;color:var(--ink)}
+.how ol{margin:0;padding:0 38px 14px 16px;font-size:15.5px;line-height:1.8;color:var(--ink-2)}
+.wordbar{position:relative;z-index:1;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:18px 24px;align-items:center;padding:18px 22px;background:var(--cloth);color:var(--sand)}
+.wordbar .k{font-family:var(--display);font-size:14px;color:var(--gold,#D9B14A);color:#D9B14A}
+.wordbar .w{font-family:var(--voice);font-weight:700;font-size:clamp(30px,4vw,44px);color:#FBF3E4;line-height:1.2}
+.wordbar p{color:#D4C5AA;font-size:16px;line-height:1.7}
+.wordbar .note{color:#B7A78F}
+@media (max-width:760px){.wordbar{grid-template-columns:minmax(0,1fr)}}
+.pass{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:0;background:var(--sand-2);border:1px solid var(--sand-3)}
+.pcover{background:linear-gradient(150deg,#2A1D17,#16100C);color:#E9CF8C;padding:26px;display:grid;gap:14px;align-content:start;min-width:0}
+.pcover h3{font-size:32px;color:#E9CF8C}
+.pcover .note{color:#BDAF97}
+.pcover label.f{color:#EADDC5}
+.pcover input,.pcover select{background:#2F2219;color:#FBF3E4;border-color:#5a4636}
+.pname{font-family:var(--voice);font-weight:700;font-size:28px;color:#FBF3E4;min-height:1.3em}
+.stamps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;padding:22px;min-width:0}
+.stampc{aspect-ratio:1;border:2px dashed var(--sand-4);border-radius:50%;display:grid;place-content:center;text-align:center;padding:8px;font-family:var(--display);font-size:clamp(11px,1.15vw,14.5px);line-height:1.25;color:var(--ink-2);min-width:0;background:none;cursor:pointer}
+.stampc:hover{border-color:var(--ink-2)}
+.stampc.on{border:3px double var(--thread);color:var(--thread);background:rgba(168,30,42,.05);font-weight:700}
+.stampc small{display:block;font-family:var(--text);font-weight:400;font-size:10.5px;margin-top:2px}
+.pfoot{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;padding:12px 22px;border-top:1px solid var(--sand-3)}
+#certView{max-width:100%;display:block;margin:12px auto 0;border:1px solid var(--sand-3)}
+@media (max-width:760px){.pass{grid-template-columns:minmax(0,1fr)}.stamps{gap:8px;padding:14px}.stampc{font-size:11px;padding:4px}}
+#toast{position:fixed;left:50%;bottom:max(22px,env(safe-area-inset-bottom,0px));transform:translate(-50%,140%);background:var(--cloth);color:#E9CF8C;font-family:var(--display);font-size:17px;padding:12px 22px;z-index:45;visibility:hidden;transition:transform .35s,visibility .35s;border:1px solid #6b5438;box-shadow:0 12px 34px rgba(0,0,0,.4);max-width:calc(100vw - 32px);text-align:center}
+#toast.on{transform:translate(-50%,0);visibility:visible}
+.memgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+.qweek{font-family:var(--voice);font-weight:700;font-size:clamp(24px,3vw,34px);line-height:1.5;padding:18px 22px;background:var(--cloth);color:#FBF3E4}
+.qweek small{display:block;font-family:var(--display);font-weight:500;font-size:14px;color:#E9CF8C}
+#memMap .memdot{fill:var(--thread);stroke:#FBF3E4;stroke-width:1.5;cursor:pointer}
+#memMap .memnew{fill:#D9B14A;stroke:#2B1F18;stroke-width:1.5;pointer-events:none}
+.memcard{padding:14px 16px;border-bottom:1px solid var(--sand-3)}
+.memcard .t{font-family:var(--voice);font-size:20px;line-height:1.6}
+.memcard .m{font-size:13.5px;color:var(--ink-2);display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+@media (max-width:860px){.memgrid{grid-template-columns:minmax(0,1fr)}}
+.classes{display:grid;gap:9px}
+.crow{display:grid;grid-template-columns:90px minmax(0,1fr) 54px;gap:10px;align-items:center;font-family:var(--display);font-size:15px}
+.ctrack{height:16px;background:var(--sand-3);position:relative;overflow:hidden}
+.ctrack i{position:absolute;inset-block:0;right:0;background:var(--thread);transition:width .6s}
+.game{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:0;background:var(--sand-2);border:1px solid var(--sand-3)}
+#gameCv{width:100%;aspect-ratio:16/9;display:block;background:#000;image-rendering:pixelated}
+.gside{padding:20px;display:grid;gap:10px;align-content:start;min-width:0}
+.gopts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.gopts button{font-family:var(--display);font-size:16px;padding:10px;background:#FBF6EA;border:1px solid var(--sand-4);cursor:pointer;color:var(--ink)}
+.gopts button.good{background:var(--olive);color:#fff;border-color:var(--olive)}
+.gopts button.bad{background:#E9D3C9}
+.gopts button:disabled{cursor:default}
+@media (max-width:760px){.game{grid-template-columns:minmax(0,1fr)}}
+#gownWrap{overflow:hidden;position:relative;max-width:720px;margin-inline:auto}
+#gown{transition:transform 1.3s cubic-bezier(.3,.8,.2,1)}
+#show{position:fixed;inset:0;z-index:60;background:#120C09;color:#FBF3E4;display:grid;grid-template-rows:auto minmax(0,1fr) auto;padding:max(18px,env(safe-area-inset-top,0px)) max(24px,env(safe-area-inset-right,0px)) max(14px,env(safe-area-inset-bottom,0px)) max(24px,env(safe-area-inset-left,0px))}
+#show .top{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--display);color:#E9CF8C;font-size:clamp(18px,2.2vw,28px)}
+#showBody{min-height:0;display:grid;place-items:center;overflow:hidden;position:relative}
+.ssl{width:100%;height:100%;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:4vw;align-items:center;animation:rise .8s ease both;min-height:0}
+.ssl.one{grid-template-columns:minmax(0,1fr);text-align:center;justify-items:center;align-content:center}
+.ssl canvas,.ssl video{max-width:100%;max-height:100%;min-height:0;justify-self:center}
+.ssl h2{font-family:var(--voice);font-size:clamp(34px,5.4vw,84px);color:#FBF3E4;line-height:1.25}
+.ssl .big{font-family:var(--display);font-weight:700;font-size:clamp(70px,14vw,220px);line-height:1;color:#E9CF8C;font-variant-numeric:tabular-nums}
+.ssl p{font-family:var(--voice);font-size:clamp(20px,2.8vw,42px);line-height:1.5;color:#EADDC5}
+.ssl .crow{font-size:clamp(14px,1.7vw,24px);grid-template-columns:clamp(80px,12vw,180px) minmax(0,1fr) 70px}
+.ssl .ctrack{height:clamp(14px,2vw,28px);background:#3a2c22}
+#show .ctl{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;opacity:.55}
+#show .ctl:hover{opacity:1}
+#c100{position:fixed;inset:0;z-index:70;background:#120C09;display:grid;place-items:center;text-align:center;color:#FBF3E4}
+#c100 canvas{position:absolute;inset:0;width:100%;height:100%}
+#c100 div{position:relative;z-index:1;padding:24px}
+#c100 h2{font-family:var(--voice);font-size:clamp(44px,8vw,130px);color:#E9CF8C}
+#c100 p{font-family:var(--voice);font-size:clamp(22px,3.4vw,50px)}
+
+/* الختام */
+.final{background:var(--cloth);color:var(--sand);padding-block:56px;position:relative;z-index:1}
+.final h2{font-size:clamp(30px,5vw,50px);color:var(--sand-2)}
+.final a{color:#E8A8A0}
+.final-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;margin-top:22px}
+.final p{color:#D4C5AA}
+.srcs{columns:2;column-gap:28px;padding:0;margin:0;list-style:none;font-size:14px;line-height:1.7}
+.srcs li{break-inside:avoid;margin-bottom:6px}
+.teacher{margin-top:20px;padding:18px;display:grid;gap:10px}
+@media (max-width:760px){.final-grid{grid-template-columns:minmax(0,1fr)}.srcs{columns:1}}
+
+/* صقل شامل */
+.bar nav{position:relative;-webkit-mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent);mask-image:linear-gradient(to left,#000 calc(100% - 26px),transparent)}
+.bar nav a{padding-block:9px}
+@media (min-width:1160px){.bar nav{-webkit-mask-image:none;mask-image:none;gap:2px}.bar nav a{padding-inline:8px}}
+.bar nav a.on{color:var(--thread);box-shadow:inset 0 -2px 0 var(--thread)}
+.passchip{flex:none;font-family:var(--display);font-size:13.5px;text-decoration:none;color:var(--ink);border:1px solid var(--sand-4);border-radius:999px;padding:4px 12px;white-space:nowrap;font-variant-numeric:tabular-nums;background:var(--sand-2)}
+.passchip:hover,.passchip.on{border-color:var(--thread);color:var(--thread)}
+@media (max-width:560px){.bar .wrap{gap:10px}.brand{font-size:17px}}
+input[type=range]{-webkit-appearance:none;appearance:none;height:34px;margin-top:8px;background:none;cursor:pointer;touch-action:pan-y}
+input[type=range]::-webkit-slider-runnable-track{height:6px;border-radius:3px;background:var(--sand-4)}
+input[type=range]::-moz-range-track{height:6px;border-radius:3px;background:var(--sand-4)}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:26px;height:26px;margin-top:-10px;border-radius:50%;background:var(--thread);border:3px solid #FBF3E4;box-shadow:0 1px 5px rgba(60,35,15,.45)}
+input[type=range]::-moz-range-thumb{width:20px;height:20px;border-radius:50%;background:var(--thread);border:3px solid #FBF3E4;box-shadow:0 1px 5px rgba(60,35,15,.45)}
+#timeRange::-webkit-slider-runnable-track{background:linear-gradient(to left,var(--thread) var(--p,0%),var(--sand-4) var(--p,0%))}
+#timeRange::-moz-range-track{background:linear-gradient(to left,var(--thread) var(--p,0%),var(--sand-4) var(--p,0%))}
+input[type=range]:disabled{opacity:.35;cursor:not-allowed}
+input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
+.swatch{width:36px;height:36px}
+.mini{padding:8px 4px;min-height:36px}
+.btn.small{min-height:38px}
+.tab{min-height:40px}
+.names button{min-height:34px}
+.btn[disabled]{background:var(--sand-3);border-color:var(--sand-4);color:#6F5C49;opacity:1}
+.btn[disabled]:hover{background:var(--sand-3)}
+@media (pointer:coarse){.swatch{width:42px;height:42px}.tab{min-height:44px}.btn.small{min-height:44px}.names button{min-height:40px}.stops button{min-height:42px}}
+.pright{display:grid;align-content:start;min-width:0}
+.pnext{display:grid;gap:10px;padding:20px 22px 0}
+.pnext p{font-size:16px;line-height:1.7}
+.pnext b{font-family:var(--display);font-weight:500;color:var(--thread)}
+.pnext .row{justify-content:space-between;gap:10px}
+.pcover .mini{color:#E9CF8C;justify-self:start;text-align:start}
+.stampc.pick{border-color:var(--thread);border-style:solid}
+@media (min-width:1000px){.stamps{grid-template-columns:repeat(6,minmax(0,1fr))}}
+.clsgrid{grid-template-columns:minmax(0,1.35fr) minmax(0,1fr)}
+#clsMap{max-height:430px}
+#memMap{max-height:620px}
+.crow.zero{color:var(--ink-2)}
+@media (max-width:860px){.clsgrid{grid-template-columns:minmax(0,1fr)}.crow.zero{display:none}#clsMap{max-height:340px}}
+.gcard:not(.has){grid-template-columns:minmax(0,1fr)}
+.gcard:not(.has) canvas{display:none}
+.srcbox summary{cursor:pointer;font-family:var(--display);font-weight:700;font-size:20px;color:var(--sand-2);margin-bottom:10px;min-height:36px}
+.srcs a{display:inline-block;padding-block:4px}
+.final p a{display:inline-block;padding-block:6px}
+.exhibit:focus-visible{outline-offset:-3px}
+@media (min-width:620px) and (max-width:900px){.editor{grid-template-columns:minmax(0,290px) minmax(0,1fr);column-gap:20px;align-content:start}#stitchPad{grid-row:1/span 8}.editor>*:not(#stitchPad){grid-column:2}#gownWrap{max-width:470px}.editor>.code-box{grid-column:1/-1}}
+@media (max-width:620px){section.ch{padding-block:42px}.ch-head{margin-bottom:18px}.ch-head h2{font-size:31px}.names{max-height:128px}
+ .shelf{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-inline:-18px;padding:2px 18px 12px;scrollbar-width:none}.shelf::-webkit-scrollbar{display:none}.exhibit{flex:0 0 80%;scroll-snap-align:center}}
+.clue>.qmap{border:0;padding:0}
+.clue>.qmap .jmap{max-height:360px}
+#memForm>#memMap{max-height:380px;background:var(--sand-2);border:1px solid var(--sand-3)}
+
+
+.jmap path.g.miss{fill:#C9B79A!important;transition:none}
+.jmap.lyr path.g{cursor:pointer}
+.jmap.lyr path.g:hover{filter:brightness(.94)}
+.erachips{display:flex;gap:6px;flex-wrap:wrap;padding:2px 0 8px;position:sticky;top:0;background:var(--sand);z-index:1}
+.echip{font-family:var(--display);font-size:14px;border:1px solid var(--sand-4);background:transparent;border-radius:999px;padding:6px 13px;min-height:36px;cursor:pointer;color:var(--ink)}
+.echip.on{background:var(--thread);border-color:var(--thread);color:#FBF3E4}
+.lgh{font-family:var(--display);font-weight:700;font-size:14px;color:var(--thread);padding:12px 6px 4px;border-bottom:2px solid var(--thread)}
+.lyrlist{max-height:420px}
+.lyrtabs{margin:-6px 0 16px}
+@media (max-width:620px){.lyrtabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}.lyrtabs .tab{flex:none}.lyrtabs::-webkit-scrollbar{display:none}}
+.lyrtabs .tab[aria-selected=true]{background:var(--ink);color:var(--sand);border-color:var(--ink)}
+.jmap.lyr .medal,.jmap.lyr .leader,.jmap.lyr .leader-dot{display:none}
+.jmap .pin.lp{fill:var(--ochre);stroke:#FBF3E4;stroke-width:1.6;cursor:pointer;pointer-events:all}
+.jmap .pin.lp.on{fill:var(--thread);pointer-events:none}
+.jmap path.g.kg{transition:fill .5s,fill-opacity .5s}
+.lyrlist{display:grid;gap:4px;margin-top:12px;max-height:340px;overflow:auto;padding-inline-end:4px}
+.lyrlist button{display:flex;gap:12px;align-items:baseline;justify-content:space-between;text-align:start;background:transparent;border:0;border-bottom:1px solid var(--sand-3);padding:9px 6px;font-family:var(--display);font-size:16px;color:var(--ink);cursor:pointer;min-height:42px}
+.lyrlist button small{font-size:13px;color:var(--ink-2);white-space:nowrap;font-variant-numeric:tabular-nums}
+.lyrlist button:hover{background:var(--sand-2)}
+.lyrlist button.on{color:var(--thread);border-bottom-color:var(--thread)}
+.lyrlist button .sw{width:12px;height:12px;border-radius:2px;flex:none;align-self:center}
+.qrgrid{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:24px;align-items:start}
+.qrmap{position:sticky;top:76px;padding:14px}
+.qrmap .jmap{max-height:640px;margin:auto}
+.qrlist{display:grid;gap:14px}
+.qcard{background:var(--sand-2);border:1px solid var(--sand-3);border-radius:4px;padding:20px 22px;display:grid;gap:10px;cursor:pointer;text-align:start;font:inherit;color:inherit;width:100%}
+.qcard:hover,.qcard.on{border-color:var(--ochre);background:#FBF5E8}
+.qcard.on{box-shadow:inset -4px 0 0 var(--thread)}
+.qcard .qh{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.qcard h3{font-size:clamp(22px,2.4vw,27px)}
+.qcard .tag{font-family:var(--display);font-size:13px;border:1px solid var(--ochre);color:#6A4A1E;border-radius:999px;padding:2px 10px;white-space:nowrap}
+.qcard .tag.dis{border-style:dashed}
+.qcard blockquote{margin:0;font-family:Amiri,serif;font-size:clamp(23px,2.5vw,28px);line-height:1.9;color:#3A2618}
+.qcard .ref{font-family:var(--display);font-size:14px;color:var(--thread)}
+.qcard p{font-size:16.5px;line-height:1.8}
+.qcard .src{font-size:13.5px;color:var(--ink-2)}
+.qcard .src a{display:inline-block;padding-block:4px}
+@media (max-width:860px){.qrgrid{grid-template-columns:minmax(0,1fr)}.qrmap{position:static}.qrmap .jmap{max-height:380px}}
+@media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+
+<div class="bar"><div class="wrap">
+  <a class="brand" href="#top">خيط الحكاية</a>
+  <a class="passchip" id="navPass" href="#passport">جوازي 0/12</a>
+  <nav aria-label="أقسام المنصة">
+    <a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">غرزة تحكي</a><a href="#grandma">اسألي الجدة</a><a href="#quizch">التحدي</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
+  </nav>
+</div></div>
+
+<div id="story">
+<svg id="threadSvg" aria-hidden="true"><path id="threadBase" fill="none" stroke="#C4AE88" stroke-width="1.5" stroke-dasharray="6 7"/><path id="threadLive" fill="none" stroke="#A81E2A" stroke-width="2.6" stroke-linecap="round"/></svg>
+
+<header class="hero wrap" id="top">
+  <h1 class="sr">خيط الحكاية</h1>
+  <canvas id="title" aria-hidden="true"></canvas>
+  <p class="tag">حكاية وطن... يرويها جيل</p>
+  <div class="hero-foot">
+    <p class="lead">كل حكاية تبدأ بغرزة. هنا تتبعين خيطاً واحداً عبر تاريخ الأرض الأردنية، من تماثيل عين غزال إلى اليوم، ثم تضيفين إليه قطعتك أنتِ.</p>
+    <div class="hero-acts"><a class="btn" href="#passport">افتحي جوازك</a><a class="btn ghost" href="#stitch">طرّزي قطعتك</a><button class="btn ghost" id="showOpen" type="button">شاشة المدرسة</button></div>
+  </div>
+</header>
+
+<div class="wrap" style="position:relative;z-index:1"><aside class="wordbar" id="wordBar" aria-label="كلمة اليوم الأردنية"></aside></div>
+
+<section class="ch wrap" id="passport">
+  <div class="ch-head"><h2>جواز الحكاية</h2><p>جواز رقمي تجمعين فيه اثني عشر ختماً من أقسام المنصة، وتنالين في آخره شهادة باسمك فيها قطعتك من الثوب.</p></div>
+  <div class="pass">
+    <div class="pcover"><h3>جواز الحكاية</h3><div class="pname" id="pName"></div>
+      <div class="two"><label class="f">الاسم الأول<input type="text" id="pFirst" maxlength="20" placeholder="سارة"></label><label class="f">اسم الأب<input type="text" id="pFather" maxlength="20" placeholder="خالد"></label></div>
+      <label class="f">الصف<select id="pGrade"></select></label>
+      <p class="note">وثيقة نشاط مدرسي رمزية، وليست جواز سفر رسمياً. يبقى جوازك محفوظاً على هذا الجهاز.</p><button class="mini" id="pReset" type="button">جهاز مشترك؟ ابدئي جوازاً جديداً</button></div>
+    <div class="pright"><div class="pnext" id="pNext"></div><div class="stamps" id="stamps"></div></div>
+    <div class="pfoot"><b id="pCount" style="font-family:var(--display);font-weight:500"></b><div class="row"><button class="btn" id="certBtn" type="button">أصدري شهادتي</button><button class="btn ghost small" id="certSave" type="button" hidden>احفظي الشهادة</button><span class="note" id="certMsg" role="status"></span></div></div>
+  </div>
+  <canvas id="certView" hidden></canvas>
+  <details class="how"><summary>كيف يعمل الجواز؟</summary><ol><li>اكتبي اسمك وصفك مرة واحدة، فتُملأ بها نماذج المنصة.</li><li>كل ختم له مهمة: أكملي 50 ثانية من الفيلم، أو تصفحي 12 معلماً، أو استمعي إلى قطعة كاملة، أو أضيفي قطعتك في الثوب، وهكذا.</li><li>يظهر الختم تلقائياً حين تنجزين مهمته. اضغطي أي دائرة لتعرفي مهمتها.</li><li>عند اكتمال 12 ختماً يُفتح زر الشهادة، فتظهر باسمك وقطعتك ويمكن حفظها صورة وطباعتها.</li></ol></details>
+</section>
+
+<section class="ch wrap" id="minute">
+  <div class="ch-head"><h2>الأردن في دقيقة</h2><p>أربعة أفلام قصيرة، مدة كل فيلم نحو دقيقة، ويجمعها فيلم واحد.</p></div>
+  <div class="tabs" id="mTabs" role="group" aria-label="اختاري الفيلم" style="margin-bottom:12px"></div>
+  <div class="film" id="mFilm">
+    <video id="mVid" controls playsinline preload="metadata"></video>
+    <div class="ftop"><span class="ftitle" id="mTitle"></span><output class="fnum" id="dialNum"></output></div>
+    <button class="btn bigplay" id="mStart" type="button">شغّلي الفيلم</button>
+  </div>
+  <div class="under">
+    <div class="row"><button class="btn ghost small" id="mSave" type="button" hidden>احفظي الفيلم</button><span class="note" id="mSaveMsg" role="status"></span></div>
+    <div class="src" id="mSrc"></div>
+  </div>
+  <p class="note" style="margin-top:6px">المشاهد تصوّرات فنية من عمل الحاسوب، وليست تصويراً حقيقياً.</p>
+</section>
+
+<section class="ch wrap" id="mapch">
+  <div class="ch-head"><h2>خريطة الحكاية</h2><p id="mapIntro">لكل محافظة أثر يحكي عنها. اضغطي الوسام لتري المعلم، وحرّكي شريط الزمن لتري الأرض نفسها تتغير.</p></div>
+  <div class="tabs lyrtabs" id="mapLayers" role="tablist" aria-label="طبقات الخريطة"></div>
+  <div class="mapgrid">
+    <div class="mapbox"><svg class="jmap" id="storyMap" role="group" aria-label="خريطة محافظات الأردن ومعالمها"></svg></div>
+    <div>
+      <div class="stopcard panel" id="stopCard"></div>
+      <div class="lyrlist" id="lyrList" hidden></div>
+      <div id="tripCtl">
+      <label class="sr" for="timeRange">الزمن</label>
+      <input type="range" id="timeRange" min="0" value="0" step="1">
+      <div class="stops" id="stops"></div>
+      <div class="row" style="margin-top:10px"><button class="btn ghost small" id="playMap" type="button">شغّلي الرحلة</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="ch wrap" id="quran">
+  <div class="ch-head"><h2>الأردن في القرآن الكريم</h2><p>لم يرد اسم «الأردن» صراحة في القرآن الكريم، لكن وردت فيه أماكن وأقوام ربطها المفسرون بأرضه أو بما حولها. نعرض هنا الآية وأقوال المفسرين كما نُقلت، ومع كل قول درجته.</p></div>
+  <div class="qrgrid"><div class="qrmap panel"><svg class="jmap" id="quranMap" role="img" aria-label="مواضع مرتبطة بآيات القرآن الكريم على خريطة الأردن"></svg></div><div class="qrlist" id="qrList"></div></div>
+</section>
+
+<section class="ch wrap" id="piece">
+  <div class="ch-head"><h2>قطعة تحكي</h2><p>استمعي إلى القطعة بصوتها: من هي، وأين كانت، وكيف تُستخدم.</p></div>
+  <div class="tabs" id="pTabs" role="group" aria-label="اختاري القطعة" style="margin-bottom:12px"></div>
+  <div class="film tall pstage" id="pFilm">
+    <div class="viewer" id="viewer"><span class="hint">اسحبي لتقليب القطعة</span></div>
+    <img class="sl" alt=""><img class="sl" alt="">
+    <div class="veil"></div>
+    <div class="fcap"><p class="mline" id="pLine"></p><div class="beats" id="pBeats" aria-hidden="true"></div></div>
+  </div>
+  <div class="under"><div class="row"><button class="btn" id="pPlay" type="button">استمعي إليها</button></div><div class="src" id="pSrc"></div></div>
+  <div class="pgrid" id="pCards"></div>
+  <p class="note" style="margin-top:10px">الحكايات نصوص أدبية مبنية على عادات معروفة، والصوت حاسوبي، والمشاهد تصوّرات فنية. يمكن للطالبات استبدالها بقطع حقيقية من بيوتهن عبر المتحف.</p>
+</section>
+
+<section class="ch wrap" id="museum">
+  <div class="ch-head"><h2>المتحف المصغّر</h2><p>قطع من تراث الأردن بصور تصوّرية، وتنضم إليها قطع حقيقية من بيوت الطالبات. أضيفي قطعة فيُصنع لها باركود فوراً، يُطبع ويُلصق بجانبها فيفتح حكايتها.</p></div>
+  <div class="row" style="margin-bottom:14px"><span class="status" id="museumStatus"></span></div>
+  <div class="shelf" id="shelf"></div>
+  <form class="addform panel" id="museumForm">
+    <label class="f">اسم القطعة<input type="text" id="mTitleIn" maxlength="60" required placeholder="مثال: مهباش جدّي"></label>
+    <label class="f">اسم صاحبة القطعة والصف<input type="text" id="mByIn" maxlength="40" required placeholder="مثال: لين أحمد، التاسع"></label>
+    <label class="f full">حكايتها<textarea id="mStoryIn" maxlength="500" required placeholder="من أين جاءت؟ من استخدمها؟ وماذا تذكّر العائلة؟"></textarea></label>
+    <label class="f full" id="mPhotoWrap" hidden>صورة القطعة (دون وجوه)<input type="file" id="mPhotoIn" accept="image/*"></label>
+    <div class="full row"><button class="btn" type="submit">أضيفي القطعة واصنعي الباركود</button><span class="note" id="mMsg" role="status"></span></div>
+    <div class="full code-box" id="mCode" hidden></div>
+  </form>
+</section>
+
+<section class="ch wrap" id="stitch">
+  <div class="ch-head"><h2>غرزة تحكي</h2><p>الثوب مئة قطعة، ولكل طالبة قطعة واحدة باسمها. طرّزي مربعك، واكتبي ما يعنيه. وحين تكتمل القطع المئة يكتمل الثوب.</p></div>
+  <div class="gown-grid">
+    <div class="editor panel">
+      <canvas id="stitchPad" width="440" height="440" aria-label="لوحة تطريز من 11 في 11 مربعاً"></canvas>
+      <div class="swatches" id="swatches" role="group" aria-label="لون الخيط"></div>
+      <div class="row" id="tpls"></div>
+      <div class="row"><label class="row" style="font-family:var(--display);font-size:14.5px"><input type="checkbox" id="mirror" checked> تناظر رباعي</label><button class="mini" id="clearPad" type="button">امسحي</button></div>
+      <div class="two"><label class="f">الاسم الأول<input type="text" id="sFirst" maxlength="20" placeholder="سارة"></label><label class="f">اسم الأب<input type="text" id="sFather" maxlength="20" placeholder="خالد"></label></div>
+      <label class="f">الصف<select id="sGrade"><option value="">اختاري الصف</option><option>الأول</option><option>الثاني</option><option>الثالث</option><option>الرابع</option><option>الخامس</option><option>السادس</option><option>السابع</option><option>الثامن</option><option>التاسع</option><option>العاشر</option><option>الحادي عشر</option><option>الثاني عشر</option></select></label>
+      <label class="f">ماذا تحكي قطعتك؟<input type="text" id="sStory" maxlength="120" placeholder="مثال: زيتونة بيت جدّي في عجلون"></label>
+      <button class="btn" id="addStitch" type="button">أضيفي قطعتي إلى الثوب</button>
+      <p class="note" id="sMsg" role="status"></p>
+      <div class="code-box" id="sCode" hidden></div>
+    </div>
+    <div class="gownbox">
+      <div class="gowninfo"><div class="top"><span class="gcount" id="gCount"></span><span class="status" id="gStatus"></span></div><div class="gbar"><i id="gBar" style="width:0"></i></div></div>
+      <div id="gownWrap"><canvas id="gown" aria-label="الثوب المشترك"></canvas></div>
+      <div class="row" style="justify-content:center;margin-top:10px"><button class="btn small" id="myPiece" type="button" hidden>شوفي قطعتي</button><button class="btn ghost small" id="mySave" type="button" hidden>احفظي صورة «هاي قطعتي»</button><span class="note" id="myMsg" role="status"></span></div>
+      <div class="gcard panel" id="gCard"><canvas id="gThumb" width="88" height="88"></canvas><div><div class="who" id="gWho">اضغطي أي قطعة في الثوب</div><div id="gWhat" class="note">لتقرئي حكايتها.</div></div></div>
+      <details class="how"><summary>كيف تضافين إلى الثوب؟</summary><ol><li>طرّزي مربعك، واكتبي اسمك الأول واسم الأب والصف. لكل اسم قطعة واحدة.</li><li>بعد الإضافة تقترب الكاميرا من موضع قطعتك في الثوب.</li><li>احفظي صورة «هاي قطعتي» وشاركيها.</li><li>عند القطعة رقم 100 يكتمل الثوب، وتظهر لحظة احتفال على شاشة المدرسة.</li></ol></details>
+      <div class="gdone" id="gDone" hidden>اكتمل الثوب: مئة قطعة، ومئة اسم، وحكاية واحدة.</div>
+      <div class="names" id="names" aria-label="أسماء من طرّزن الثوب"></div>
+    </div>
+  </div>
+</section>
+
+<section class="ch wrap" id="grandma">
+  <div class="ch-head"><h2>اسألي الجدة</h2><p>في كل أسبوع سؤال جديد. اسألي جدتك أو جدك، ثم ضعي الجواب على خريطة ذاكرة المدرسة في مكان حدوثه.</p></div>
+  <div class="memgrid">
+    <div><div class="qweek" id="qWeek"></div>
+      <form class="addside panel" id="memForm" style="margin-top:0">
+        <label class="f">ماذا قالت أو قال؟<textarea id="memText" maxlength="400" required placeholder="اكتبي الجواب بكلماتها، وبإذنها."></textarea></label>
+        <div class="two"><label class="f">من روى؟<select id="memWho"><option>جدتي</option><option>جدي</option><option>أحد كبار العائلة</option></select></label><label class="f">الصف<select id="memGrade"></select></label></div>
+        <p class="note" id="memPlace">اضغطي على الخريطة لتحديد المكان.</p>
+        <button class="btn" type="submit">أضيفي إلى الذاكرة</button><p class="note" id="memMsg" role="status"></p><div class="code-box" id="memCode" hidden></div>
+      </form></div>
+    <div class="mapbox"><svg class="jmap" id="memMap" role="group" aria-label="خريطة ذاكرة المدرسة"></svg><div id="memList" style="max-height:340px;overflow:auto"></div></div>
+  </div>
+  <details class="how"><summary>كيف تعمل المهمة؟</summary><ol><li>يتغير السؤال تلقائياً كل أسبوع.</li><li>تسأل الطالبة أحد كبار عائلتها بإذنه، وتكتب الجواب دون أرقام هواتف أو عناوين.</li><li>تضغط على الخريطة في مكان القصة ثم ترسل.</li><li>تراجع المعلمة الجواب من لوحتها في أسفل الصفحة، ولا يظهر للجميع قبل موافقتها.</li><li>كل جواب موافق عليه يصبح نقطة حمراء تفتح حكايته.</li></ol></details>
+</section>
+
+<section class="ch wrap" id="quizch">
+  <div class="ch-head"><h2>ماذا تعرفين عن الأردن؟</h2><p>أمامك دليل. حددي المكان على الخريطة والزمن من القائمة. كل إجابة صحيحة تضيء محافظة، ومعها مصدرها.</p></div>
+  <div class="quiz">
+    <div class="clue" id="clue"></div>
+    <div class="qmap"><svg class="jmap" id="quizMap" role="img" aria-label="خريطة التحدي"></svg></div>
+  </div>
+</section>
+
+<section class="ch wrap" id="guess">
+  <div class="ch-head"><h2>مين هاد المعلم؟</h2><p>صورة تبدأ غامضة وتتضح شيئاً فشيئاً. كلما عرفتِ أسرع زادت نقاطك. مناسبة لبداية الحصة.</p></div>
+  <div class="game"><canvas id="gameCv" width="960" height="540"></canvas><div class="gside"><div class="row" style="justify-content:space-between"><b id="gameInfo" style="font-family:var(--display);font-weight:500"></b><span class="status" id="gameScore"></span></div><div class="gopts" id="gameOpts"></div><p class="note" id="gameMsg" role="status"></p><div class="row"><button class="btn ghost small" id="gameMore" type="button">اكشفي أكثر</button><button class="btn small" id="gameNext" type="button">الصورة التالية</button></div></div></div>
+  <details class="how"><summary>كيف تعمل اللعبة؟</summary><ol><li>تبدأ الصورة مكبرة وغير واضحة، وتتضح كل ثلاث ثوانٍ أو عند الضغط على «اكشفي أكثر».</li><li>اختاري اسم المعلم من أربعة خيارات.</li><li>الإجابة في أول مرحلة 4 نقاط، ثم 3، ثم 2، ثم 1.</li><li>ثلاث إجابات صحيحة تمنحك ختم اللعبة. على شاشة الصف تجيب الطالبات معاً قبل الضغط.</li></ol></details>
+</section>
+
+<section class="ch wrap" id="fazaa">
+  <div class="ch-head"><h2>سجل الفزعة</h2><p>السردية سلوك أيضاً. يوثق هذا السجل مواقف ومبادرات حقيقية من حياة الطالبات، في الكرم والفزعة والنخوة والمواطنة.</p></div>
+  <div class="ledger-grid">
+    <div class="ledger"><div class="ledger-head"><b id="fCount"></b><span class="status" id="fStatus"></span></div><div id="fList"></div></div>
+    <form class="addside panel" id="fForm">
+      <label class="f">نوع الموقف<select id="fKind"><option>فزعة</option><option>كرم</option><option>نخوة</option><option>مواطنة</option><option>حفظ البيئة</option></select></label>
+      <label class="f">ماذا حدث؟<textarea id="fText" maxlength="240" required placeholder="اكتبي موقفاً حقيقياً بجملتين. لا تذكري أسماء الآخرين دون إذنهم."></textarea></label>
+      <label class="f">الصف<select id="fClass"></select></label>
+      <button class="btn" type="submit">دوّني الموقف</button>
+      <p class="note" id="fMsg" role="status"></p>
+      <div class="code-box" id="fCode" hidden></div>
+    </form>
+  </div>
+</section>
+
+<section class="ch wrap" id="classesCh" style="position:relative;z-index:1">
+  <div class="ch-head"><h2>تحدي الصفوف</h2><p>كل صف يضيء خريطة المدرسة بمشاركته. النقاط للمشاركة فقط، وليست للدرجات.</p></div>
+  <div class="memgrid clsgrid"><div class="panel" style="padding:20px"><div class="classes" id="classes"></div><p class="note" id="classEmpty" style="margin-top:10px"></p></div><div class="mapbox"><svg class="jmap" id="clsMap" role="img" aria-label="خريطة تحدي الصفوف"></svg><p class="note" id="clsLit" style="padding:6px 10px;text-align:center"></p></div></div>
+  <details class="how"><summary>كيف تُحسب النقاط؟</summary><ol><li>قطعة في الثوب: 5 نقاط للصف. جواب موافق عليه في «اسألي الجدة»: 5 نقاط. موقف في سجل الفزعة: 3 نقاط.</li><li>يضيف كل ختم في جواز الطالبة نقطة واحدة لصفها، حين يكون لها صلاحية السجل المشترك.</li><li>كل 25 نقطة من مجموع المدرسة تضيء محافظة، فالمدرسة كلها تعمل لهدف واحد.</li><li>لا يظهر أي ترتيب بالخسارة أو الفوز، بل تقدم كل صف.</li></ol></details>
+</section>
+</div>
+
+<footer class="final">
+  <div class="wrap">
+    <h2>معاً نروي حكاية وطن ونصنع مستقبلاً</h2>
+    <div class="final-grid">
+      <div style="display:grid;gap:14px;align-content:start">
+        <p>تجمع وزارة الثقافة عبر منصة «قصص من الأردن» الوثائق والقصص والشهادات المرتبطة بالسردية الوطنية. ما تجمعينه من بيتك يمكن أن يصبح مساهمة حقيقية في توثيقها.</p>
+        <p><a href="https://www.jordanianstories.jo" target="_blank" rel="noopener">افتحي منصة «قصص من الأردن»</a> · <a href="https://www.albalqatoday.com/article/144331" target="_blank" rel="noopener">اقرئي عن إطلاقها</a></p>
+        <p class="note" style="color:#B7A78F">مشروع مدرسي مستلهم من مشروع السردية الأردنية، وليس منصة رسمية تابعة لوزارة الثقافة. تحتاج المعلومات التاريخية إلى مراجعة معلمة التاريخ قبل النشر العام.</p>
+        <div class="teacher panel" id="teacher" hidden style="color:var(--ink)">
+          <b id="pendTitle" style="font-family:var(--display);font-weight:500"></b><div id="pendBox"></div>
+          <b style="font-family:var(--display);font-weight:500">لوحة المعلمة: إضافة رمز من طالبة</b>
+          <textarea id="tCode" aria-label="رمز الطالبة" placeholder="الصقي هنا الرمز الذي أرسلته الطالبة"></textarea>
+          <div class="row"><button class="btn small" id="tAdd" type="button">أضيفي إلى المشترك</button><span class="note" id="tMsg" role="status"></span></div>
+        </div>
+      </div>
+      <details class="srcbox" id="srcBox"><summary>المصادر (<span id="srcN"></span>)</summary><ul class="srcs" id="srcs"></ul></details>
+    </div>
+  </div>
+</footer>
+
+<div id="toast" role="status"></div>
+<dialog id="pieceDlg" aria-labelledby="dTitle"><div class="dlg" id="dlgBody"></div></dialog>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<script>
+"use strict";
+/* رابط المنصة المنشور، وتبنى عليه رموز QR */
+const SHARE_URL = "https://claude.ai/artifact/8wN9gebjQEWySQLuEoRAqp";
+const GEO = {"w":620,"h":696,"minx":34.9495,"maxy":33.3715,"k":0.854633327795271,"s":161.67080412916036,"g":{"irbid":{"ar":"إربد","d":"M166.5,148.2L163.5,145.5L156.0,133.4L155.6,125.8L149.0,125.4L144.4,119.5L140.7,116.4L125.9,113.0L123.3,110.8L119.2,112.0L111.6,116.8L104.9,122.0L101.6,121.6L94.7,127.6L94.4,129.5L96.4,139.1L94.6,147.8L97.1,151.3L94.3,155.7L96.1,156.7L93.2,161.2L92.3,165.5L94.9,170.8L93.9,178.7L95.0,189.1L96.1,193.3L94.3,200.9L104.8,202.0L105.5,199.5L102.4,191.1L102.2,188.6L104.3,178.5L106.6,174.3L114.5,173.5L122.0,170.3L130.6,169.7L134.1,166.7L136.4,170.6L142.1,176.9L148.7,174.4L157.5,175.8L158.4,170.8L156.9,167.9L159.2,163.6L162.5,163.8L167.2,165.7L168.1,161.6L166.5,148.2Z","lp":[124,141],"r":27.8},"madaba":{"ar":"مادبا","d":"M80.1,323.3L83.1,322.5L93.5,322.9L107.4,327.6L111.9,328.1L116.2,326.7L123.9,326.4L130.0,327.8L134.0,323.6L136.4,316.2L139.2,311.7L137.5,307.6L137.0,301.6L131.0,295.1L129.0,288.4L128.9,285.4L133.1,278.3L132.8,266.7L130.9,265.5L127.0,266.8L120.1,266.8L114.9,268.2L107.7,270.0L105.1,272.3L101.3,280.7L97.6,283.3L86.4,282.6L83.3,289.8L81.1,301.5L80.3,313.9L80.1,323.3Z","lp":[109,303],"r":23.7},"karak":{"ar":"الكرك","d":"M64.9,405.9L72.9,411.5L77.3,412.2L79.8,409.7L80.6,403.1L82.6,395.7L84.7,394.0L92.3,394.2L97.7,397.7L109.6,398.3L131.7,407.1L136.6,412.6L141.6,415.0L146.6,420.6L152.5,425.1L158.5,431.1L174.6,400.7L181.7,378.0L178.4,369.1L176.1,353.2L134.3,352.2L132.4,349.0L134.7,338.9L133.4,333.7L130.0,327.8L123.9,326.4L116.2,326.7L111.9,328.1L107.4,327.6L93.5,322.9L83.1,322.5L80.1,323.3L79.6,328.6L77.1,335.1L74.5,339.7L75.4,344.4L71.6,351.8L73.7,360.3L77.2,367.6L78.2,372.1L77.6,376.7L71.1,389.5L70.2,399.3L68.7,402.3L64.9,405.9Z","lp":[108,367],"r":30.5},"tafilah":{"ar":"الطفيلة","d":"M53.5,438.7L68.9,449.9L72.2,455.0L78.9,456.7L90.1,457.5L103.8,457.1L108.5,457.5L121.4,455.8L131.2,453.4L136.2,449.6L139.2,449.3L142.8,450.9L147.9,448.9L158.5,431.1L152.5,425.1L146.6,420.6L141.6,415.0L136.6,412.6L131.7,407.1L109.6,398.3L97.7,397.7L92.3,394.2L84.7,394.0L82.6,395.7L80.6,403.1L79.8,409.7L77.3,412.2L72.9,411.5L64.9,405.9L61.5,411.2L61.2,418.5L59.9,423.6L56.5,426.9L53.5,438.7Z","lp":[102,428],"r":29.8},"aqaba":{"ar":"العقبة","d":"M53.5,438.7L45.4,455.3L39.4,475.1L38.7,478.9L36.3,485.6L36.3,489.4L39.0,494.4L39.1,498.9L36.6,504.3L34.2,520.2L37.1,530.0L37.1,535.1L34.8,540.6L28.9,549.6L27.2,557.9L25.5,561.9L24.4,567.4L24.3,577.3L23.7,580.5L17.3,598.2L16.3,602.3L15.6,611.3L12.4,618.4L10.8,626.4L13.7,627.5L16.6,630.4L16.7,633.0L13.7,639.6L12.7,643.8L11.8,658.5L10.0,659.9L41.7,665.6L82.4,672.8L119.3,679.3L118.9,677.9L112.1,626.7L103.1,589.4L95.9,572.7L93.8,569.5L88.6,564.4L83.4,561.9L79.2,561.1L67.9,562.3L63.7,560.5L60.8,557.2L58.3,550.7L60.2,538.4L68.3,522.3L69.4,517.5L69.1,499.3L75.3,479.6L78.1,466.8L78.9,456.7L72.2,455.0L68.9,449.9L53.5,438.7Z","lp":[62,620],"r":47.8},"balqa":{"ar":"البلقاء","d":"M86.4,282.6L97.6,283.3L101.3,280.7L105.1,272.3L107.7,270.0L114.9,268.2L115.4,263.6L117.2,258.6L116.1,256.4L109.7,254.5L108.4,251.9L111.4,248.3L119.5,244.2L123.0,241.7L131.2,232.7L138.6,229.9L142.9,225.7L147.0,224.3L141.5,220.4L140.8,216.3L135.7,212.5L133.1,209.6L128.4,208.2L116.5,208.5L113.0,206.5L107.1,204.8L104.8,202.0L94.3,200.9L94.3,206.7L90.9,213.8L92.3,217.7L89.2,222.4L89.4,229.9L91.0,233.7L91.7,242.7L89.4,244.8L92.8,257.8L91.4,260.9L94.3,269.6L89.9,274.6L86.4,282.6Z","lp":[109,226],"r":19.9},"mafraq":{"ar":"المفرق","d":"M398.5,280.9L424.6,273.0L486.8,255.1L517.8,246.1L564.6,232.6L569.4,230.6L589.8,211.4L606.5,197.3L610.0,192.2L607.1,181.3L605.1,176.4L602.3,174.7L576.1,181.9L573.7,178.6L566.7,154.9L577.5,151.5L568.3,117.7L555.4,70.9L538.5,10.0L504.6,30.5L475.1,48.9L439.3,70.9L398.0,97.1L350.7,127.1L311.7,151.8L290.6,165.4L268.4,180.5L264.6,181.0L255.8,178.7L250.4,180.1L245.4,176.3L221.5,173.4L219.3,172.0L211.5,171.3L206.7,169.2L194.6,157.8L185.7,151.8L179.7,146.5L176.7,148.5L173.5,147.7L166.5,148.2L168.1,161.6L167.2,165.7L162.5,163.8L159.2,163.6L156.9,167.9L158.4,170.8L157.5,175.8L155.6,179.8L149.3,186.8L148.0,189.3L153.8,200.0L158.3,203.3L157.2,208.0L159.3,210.1L167.0,207.6L172.1,211.2L176.1,211.6L182.2,209.8L187.8,210.4L195.8,214.9L200.0,215.5L205.0,212.7L215.0,213.3L221.9,218.6L226.7,221.5L398.5,280.9Z","lp":[472,161],"r":94.4},"maan":{"ar":"معان","d":"M323.9,353.4L176.1,353.2L178.4,369.1L181.7,378.0L174.6,400.7L158.5,431.1L147.9,448.9L142.8,450.9L139.2,449.3L136.2,449.6L131.2,453.4L121.4,455.8L108.5,457.5L103.8,457.1L90.1,457.5L78.9,456.7L78.1,466.8L75.3,479.6L69.1,499.3L69.4,517.5L68.3,522.3L60.2,538.4L58.3,550.7L60.8,557.2L63.7,560.5L67.9,562.3L79.2,561.1L83.4,561.9L88.6,564.4L93.8,569.5L95.9,572.7L103.1,589.4L112.1,626.7L118.9,677.9L119.3,679.3L157.4,686.0L161.2,685.9L164.7,684.4L194.3,659.4L221.1,636.8L252.6,582.4L255.8,578.8L259.6,576.8L323.5,563.3L358.3,556.0L361.2,553.3L381.0,504.5L386.0,498.9L427.8,475.1L428.9,474.3L406.9,448.2L376.6,412.3L359.6,392.2L323.9,353.4Z","lp":[265,462],"r":110.0},"amman":{"ar":"العاصمة","d":"M293.0,312.4L292.6,312.2L253.9,272.6L248.9,272.7L242.3,276.8L236.5,275.6L230.5,271.5L224.3,265.8L219.7,259.7L221.0,256.8L228.0,251.8L229.0,247.3L225.1,242.2L217.2,233.6L211.5,229.9L196.8,228.6L193.9,229.2L189.6,233.8L185.0,235.4L176.1,235.4L162.7,239.7L158.2,237.1L147.0,224.3L142.9,225.7L138.6,229.9L131.2,232.7L123.0,241.7L119.5,244.2L111.4,248.3L108.4,251.9L109.7,254.5L116.1,256.4L117.2,258.6L115.4,263.6L114.9,268.2L120.1,266.8L127.0,266.8L130.9,265.5L132.8,266.7L133.1,278.3L128.9,285.4L129.0,288.4L131.0,295.1L137.0,301.6L137.5,307.6L139.2,311.7L136.4,316.2L134.0,323.6L130.0,327.8L133.4,333.7L134.7,338.9L132.4,349.0L134.3,352.2L176.1,353.2L323.9,353.4L287.7,314.0L293.0,312.4Z","lp":[189,302],"r":51.6},"zarqa":{"ar":"الزرقاء","d":"M398.5,280.9L226.7,221.5L221.9,218.6L215.0,213.3L205.0,212.7L200.0,215.5L195.8,214.9L187.8,210.4L182.2,209.8L176.1,211.6L172.1,211.2L167.0,207.6L159.3,210.1L157.2,208.0L158.3,203.3L153.8,200.0L153.4,203.4L151.6,205.9L146.0,209.3L140.8,216.3L141.5,220.4L147.0,224.3L158.2,237.1L162.7,239.7L176.1,235.4L185.0,235.4L189.6,233.8L193.9,229.2L196.8,228.6L211.5,229.9L217.2,233.6L225.1,242.2L229.0,247.3L228.0,251.8L221.0,256.8L219.7,259.7L224.3,265.8L230.5,271.5L236.5,275.6L242.3,276.8L248.9,272.7L253.9,272.6L292.6,312.2L293.0,312.4L356.2,293.6L398.5,280.9Z","lp":[300,278],"r":30.4},"ajloun":{"ar":"عجلون","d":"M113.0,206.5L118.7,200.0L128.1,195.8L129.4,194.3L130.0,189.1L133.3,182.7L135.5,180.6L142.1,176.9L136.4,170.6L134.1,166.7L130.6,169.7L122.0,170.3L114.5,173.5L106.6,174.3L104.3,178.5L102.2,188.6L102.4,191.1L105.5,199.5L104.8,202.0L107.1,204.8L113.0,206.5Z","lp":[117,186],"r":13.4},"jerash":{"ar":"جرش","d":"M113.0,206.5L116.5,208.5L128.4,208.2L133.1,209.6L135.7,212.5L140.8,216.3L146.0,209.3L151.6,205.9L153.4,203.4L153.8,200.0L148.0,189.3L149.3,186.8L155.6,179.8L157.5,175.8L148.7,174.4L142.1,176.9L135.5,180.6L133.3,182.7L130.0,189.1L129.4,194.3L128.1,195.8L118.7,200.0L113.0,206.5Z","lp":[139,199],"r":12.1}}};
+const DUR = {"hijaz0": 11.94, "hijaz1": 9.67, "hijaz2": 8.05, "hijaz3": 8.23, "hijaz4": 8.65, "hijaz5": 7.94, "ain0": 12.09, "ain1": 7.34, "ain2": 7.55, "ain3": 10.34, "ain4": 8.41, "ain5": 8.88, "petra0": 9.22, "petra1": 7.73, "petra2": 5.85, "petra3": 6.4, "petra4": 8.86, "petra5": 9.98, "state0": 11.52, "state1": 9.35, "state2": 9.64, "state3": 11.02, "state4": 8.78, "state5": 10.74, "dallah0": 12.23, "dallah1": 12.7, "dallah2": 14.05, "mahbash0": 13.66, "mahbash1": 12.46, "mahbash2": 15.02, "jar0": 15.33, "jar1": 11.42, "jar2": 12.3};
+
+const $ = id => document.getElementById(id);
+const REDUCED = matchMedia('(prefers-reduced-motion: reduce)').matches;
+function h(tag, props, ...kids){
+  const el = document.createElement(tag);
+  if(props) for(const k in props){
+    if(k==='class') el.className = props[k];
+    else if(k==='text') el.textContent = props[k];
+    else if(k.startsWith('on')) el.addEventListener(k.slice(2), props[k]);
+    else if(props[k]!==undefined && props[k]!==null) el.setAttribute(k, props[k]);
+  }
+  kids.flat().forEach(c => c!=null && el.append(c));
+  return el;
+}
+const svgEl = (tag, attrs) => { const e = document.createElementNS('http://www.w3.org/2000/svg', tag); for(const k in attrs||{}) e.setAttribute(k, attrs[k]); return e; };
+const S = {
+  gov:['https://form.jordan.gov.jo/wps/wcm/connect/gov/eGov/Government+Ministries+_+Entities/Jordan+Hijaz+Railway+Corporation/General+Information','بوابة الحكومة الأردنية: مؤسسة الخط الحديدي الحجازي'],
+  ain:['https://mci.si.edu/ain-ghazal-statues','معهد سميثسونيان: تماثيل عين غزال'],
+  ainYu:['https://archaeology.yu.edu.jo/index.php/museum-of-jordanian-heritage/special-objects/ain-ghazal-statues','جامعة اليرموك: تماثيل عين غزال'],
+  mesha:['https://archaeology.yu.edu.jo/index.php/museum-of-jordanian-heritage/special-objects/mesha-stele','جامعة اليرموك: مسلة ميشع'],
+  petra:['https://visitpetra.jo/en/page/12/History-of-Petra','موقع زيارة البترا: تاريخ البترا'],
+  jerash:['https://www.ancient-history-sites.com/?p=7520','Ancient History Sites: جرش'],
+  madaba:['https://en.wikipedia.org/wiki/Madaba_Map','ويكيبيديا: خريطة مادبا'],
+  amra:['https://whc.unesco.org/en/list/327','اليونسكو: قصير عمرة'],
+  trans:['https://en.wikipedia.org/wiki/Emirate_of_Transjordan','ويكيبيديا: إمارة شرق الأردن'],
+  karameh:['https://en.wikipedia.org/wiki/Battle_of_Karameh','ويكيبيديا: معركة الكرامة'],
+  whs:['https://www.worldheritagesite.org/country/Jordan','مواقع التراث العالمي في الأردن'],
+  ajloun:['https://en.wikipedia.org/wiki/Ajloun_Castle','ويكيبيديا: قلعة عجلون'],
+  kerak:['https://en.wikipedia.org/wiki/Kerak_Castle','ويكيبيديا: قلعة الكرك'],
+  theatre:['https://en.wikipedia.org/wiki/Roman_Theatre_(Amman)','ويكيبيديا: المدرج الروماني في عمّان'],
+  dana:['https://rscn.org.jo/public/reserve/1','الجمعية الملكية لحماية الطبيعة: محمية ضانا'],
+  qais:['https://international.visitjordan.com/wheretogo/umm-qais/','هيئة تنشيط السياحة: أم قيس'],
+  mutah:['https://en.wikipedia.org/wiki/Mausoleum_of_Ja%27far_ibn_Abi_Talib','ويكيبيديا: مقام جعفر بن أبي طالب'],
+  tafila:['https://rhc.jo/en/news/crown-prince-meets-with-tafileh-community-leaders-key-figures','الديوان الملكي: ولي العهد في الطفيلة'],
+  coffee:['https://ich.unesco.org/en/RL/arabic-coffee-a-symbol-of-generosity-02111','اليونسكو: القهوة العربية'],
+  nab:['https://en.wikipedia.org/wiki/Nabataean_art','ويكيبيديا: الفن النبطي'],
+  project:['https://jordantimes.com/news/local/culture-ministry-launches-national-narrative-documentation-project','جوردان تايمز: مشروع توثيق السردية'],
+  ammon:['https://en.wikipedia.org/wiki/Ammon','ويكيبيديا: مملكة عمّون'],
+  moab:['https://en.wikipedia.org/wiki/Moab','ويكيبيديا: مؤاب'],
+  edom:['https://en.wikipedia.org/wiki/Edom','ويكيبيديا: أدوم'],
+  nabk:['https://en.wikipedia.org/wiki/Nabataean_Kingdom','ويكيبيديا: مملكة الأنباط'],
+  deca:['https://en.wikipedia.org/wiki/Decapolis','ويكيبيديا: الديكابولس'],
+  eq749:['https://en.wikipedia.org/wiki/749_Galilee_earthquake','ويكيبيديا: زلزال سنة 749'],
+  burck:['https://en.wikipedia.org/wiki/Johann_Ludwig_Burckhardt','ويكيبيديا: يوهان لودفيغ بوركهارت'],
+  aqaba17:['https://en.wikipedia.org/wiki/Battle_of_Aqaba','ويكيبيديا: معركة العقبة 1917'],
+  treaty:['https://en.wikipedia.org/wiki/Israel%E2%80%93Jordan_peace_treaty','ويكيبيديا: معاهدة وادي عربة'],
+  bapt:['https://whc.unesco.org/en/list/1446','اليونسكو: موقع المعمودية'],
+  mutahB:['https://en.wikipedia.org/wiki/Battle_of_Mu%27tah','ويكيبيديا: معركة مؤتة'],
+  tabuk:['https://en.wikipedia.org/wiki/Expedition_of_Tabuk','ويكيبيديا: غزوة تبوك'],
+  fahl:['https://en.wikipedia.org/wiki/Battle_of_Fahl','ويكيبيديا: معركة فحل'],
+  yarmuk:['https://en.wikipedia.org/wiki/Battle_of_the_Yarmuk','ويكيبيديا: معركة اليرموك'],
+  aretas:['https://en.wikipedia.org/wiki/Aretas_IV_Philopatris','ويكيبيديا: الحارث الرابع'],
+  abuub:['https://en.wikipedia.org/wiki/Abu_Ubayda_ibn_al-Jarrah','ويكيبيديا: أبو عبيدة بن الجراح'],
+  muadh:['https://en.wikipedia.org/wiki/Mu%27adh_ibn_Jabal','ويكيبيديا: معاذ بن جبل'],
+  shur:['https://en.wikipedia.org/wiki/Shurahbil_ibn_Hasana','ويكيبيديا: شرحبيل بن حسنة'],
+  abd1:['https://en.wikipedia.org/wiki/Abdullah_I_of_Jordan','ويكيبيديا: الملك عبدالله الأول'],
+  arar:['https://en.wikipedia.org/wiki/Mustafa_Wahbi_al-Tal','ويكيبيديا: عرار، مصطفى وهبي التل'],
+  hussein:['https://en.wikipedia.org/wiki/Hussein_of_Jordan','ويكيبيديا: الملك الحسين بن طلال'],
+  q11_82:['https://quran.com/11/82','المصحف الإلكتروني quran.com: الآية 82'],
+  q18_9:['https://quran.com/18/9','المصحف الإلكتروني quran.com: الآية 9'],
+  q7_163:['https://quran.com/7/163','المصحف الإلكتروني quran.com: الآية 163'],
+  q2_249:['https://quran.com/2/249','المصحف الإلكتروني quran.com: الآية 249'],
+  q30_2:['https://quran.com/30/2','المصحف الإلكتروني quran.com: الآية 2'],
+  q17_1:['https://quran.com/17/1','المصحف الإلكتروني quran.com: الآية 1'],
+  q7_85:['https://quran.com/7/85','المصحف الإلكتروني quran.com: الآية 85'],
+  talal:['https://en.wikipedia.org/wiki/Talal_of_Jordan','ويكيبيديا: الملك طلال بن عبدالله'],
+  abd2:['https://en.wikipedia.org/wiki/Abdullah_II_of_Jordan','ويكيبيديا: الملك عبدالله الثاني'],
+  cp:['https://en.wikipedia.org/wiki/Hussein,_Crown_Prince_of_Jordan','ويكيبيديا: ولي العهد الأمير الحسين'],
+  habis:['https://en.wikipedia.org/wiki/Habis_al-Majali','ويكيبيديا: حابس المجالي'],
+  hazza:['https://en.wikipedia.org/wiki/Hazza%27_al-Majali','ويكيبيديا: هزاع المجالي'],
+  wasfi:['https://en.wikipedia.org/wiki/Wasfi_al-Tal','ويكيبيديا: وصفي التل'],
+  jazi:['https://en.wikipedia.org/wiki/Mashhour_Haditha_al-Jazy','ويكيبيديا: مشهور حديثة الجازي'],
+  nimri:['https://en.wikipedia.org/wiki/Tawfiq_al-Nimri','ويكيبيديا: توفيق النمري'],
+  subol:['https://en.wikipedia.org/wiki/Tayseer_al-Sboul','ويكيبيديا: تيسير سبول'],
+  mufti:['https://en.wikipedia.org/wiki/Inaam_al-Mufti','ويكيبيديا: إنعام المفتي'],
+  ghosh:['https://en.wikipedia.org/wiki/Ahmad_Abughaush','ويكيبيديا: أحمد أبو غوش'],
+  stories:['https://www.albalqatoday.com/article/144331','البلقاء اليوم: إطلاق مشروع التوثيق ومنصة «قصص من الأردن»']
+};
+const srcLink = k => h('a',{href:S[k][0],target:'_blank',rel:'noopener',text:S[k][1]});
+const mem = { get(k,d){ try{ const v=localStorage.getItem(k); return v?JSON.parse(v):d }catch(e){ return d } }, set(k,v){ try{ localStorage.setItem(k,JSON.stringify(v)) }catch(e){} } };
+
+/* ========= العنوان المطرّز ========= */
+const THREADS = ['', '#C92A35', '#E08A2B', '#D9B14A', '#5E9B6E', '#5C7CC4', '#EFE3CC'];
+function xStitch(ctx,x,y,c,color,lw){
+  ctx.strokeStyle=color; ctx.lineWidth=lw||Math.max(1,c*.27); ctx.lineCap='round';
+  const p=c*.14; ctx.beginPath(); ctx.moveTo(x+p,y+p); ctx.lineTo(x+c-p,y+c-p); ctx.moveTo(x+c-p,y+p); ctx.lineTo(x+p,y+c-p); ctx.stroke();
+}
+async function stitchTitle(){
+  const cv=$('title'), box=cv.parentElement;
+  try{ await Promise.race([document.fonts.load('700 100px "El Messiri"','خيط'), new Promise(r=>setTimeout(r,2500))]); }catch(e){}
+  const W=Math.min(box.clientWidth-48,1112), narrow=W<620, cols=narrow?96:170;
+  const off=document.createElement('canvas'), o=off.getContext('2d',{willReadFrequently:true});
+  let size=100; const txt='خيط الحكاية', fnt=s=>`700 ${s}px "El Messiri",Tahoma,sans-serif`;
+  o.font=fnt(size); size=size*(cols*.98)/o.measureText(txt).width;
+  const rows=Math.ceil(size*1.34); off.width=cols; off.height=rows;
+  o.font=fnt(size); o.direction='rtl'; o.textAlign='center'; o.textBaseline='alphabetic'; o.fillStyle='#000'; o.fillText(txt,cols/2,size*1.0);
+  const d=o.getImageData(0,0,cols,rows).data, cells=[];
+  for(let y=0;y<rows;y++) for(let x=0;x<cols;x++) if(d[(y*cols+x)*4+3]>120) cells.push([x,y]);
+  cells.sort((a,b)=>(b[0]-a[0])||(a[1]-b[1]));
+  const dpr=Math.min(devicePixelRatio||1,2), c=W/cols*dpr;
+  cv.width=Math.round(cols*c); cv.height=Math.round(rows*c);
+  const ctx=cv.getContext('2d');
+  ctx.fillStyle='#CDB995'; for(let y=0;y<rows;y+=2)for(let x=y%4?1:0;x<cols;x+=2){ctx.globalAlpha=.32;ctx.fillRect(x*c+c/2,y*c+c/2,Math.max(1,dpr),Math.max(1,dpr));}
+  ctx.globalAlpha=1;
+  const color=(x,y)=>((x*7+y*3)%23===0?'#7F1620':'#A81E2A');
+  if(REDUCED){ cells.forEach(([x,y])=>xStitch(ctx,x*c,y*c,c,color(x,y))); return; }
+  let i=0; const t0=performance.now(), dur=1700;
+  (function step(t){ const n=Math.min(cells.length,Math.floor((t-t0)/dur*cells.length));
+    for(;i<n;i++){const [x,y]=cells[i]; xStitch(ctx,x*c,y*c,c,color(x,y));}
+    if(i<cells.length) requestAnimationFrame(step); })(t0);
+  /* يبقى العنوان ظاهراً حتى إذا توقفت الحركة في علامة تبويب خلفية */
+  setTimeout(()=>{ for(;i<cells.length;i++){const [x,y]=cells[i]; xStitch(ctx,x*c,y*c,c,color(x,y));} },dur+900);
+}
+
+/* ========= الخيط الأحمر ========= */
+let threadLen=0;
+function buildThread(){
+  const story=$('story'), svg=$('threadSvg'), W=story.clientWidth, H=story.offsetHeight;
+  svg.setAttribute('viewBox',`0 0 ${W} ${H}`);
+  const gut=Math.max(8,Math.min((W-1160)/2+11,W*.5)), right=W-Math.min(gut,Math.max(8,(W-1112)/2-6)), left=W-right;
+  const secs=[...story.querySelectorAll('section.ch')];
+  const hero=$('top').offsetHeight;
+  let d=`M${W*.62} ${hero-6} C ${W*.8} ${hero+12}, ${right} ${hero-4}, ${right} ${hero+36}`;
+  let side=right;
+  secs.forEach((s,i)=>{
+    const bottom=s.offsetTop+s.offsetHeight;
+    const amp=W<700?2:7; let y=s.offsetTop+40;
+    while(y<bottom-90){ const n=Math.min(y+150,bottom-40); d+=` C ${side-amp} ${y+50}, ${side+amp} ${n-50}, ${side} ${n}`; y=n; }
+    if(i<secs.length-1){ const other=side===right?left:right, cy=bottom-2; d+=` C ${side} ${cy+16}, ${other} ${cy-16}, ${other} ${cy+32}`; side=other; }
+  });
+  $('threadBase').setAttribute('d',d); const live=$('threadLive'); live.setAttribute('d',d);
+  threadLen=live.getTotalLength(); live.style.strokeDasharray=threadLen; onScrollThread();
+}
+function onScrollThread(){
+  const st=$('story'), r=st.getBoundingClientRect(), vh=innerHeight;
+  const p=REDUCED?1:Math.max(0,Math.min(1,(vh*.72-r.top)/r.height));
+  $('threadLive').style.strokeDashoffset=threadLen*(1-p);
+}
+addEventListener('scroll',onScrollThread,{passive:true});
+
+/* ========= العرض المرئي ========= */
+function makeFilm(el){
+  const imgs=[...el.querySelectorAll('img.sl')]; let cur=0, last=null;
+  return {
+    show(src,dur){ if(src===last) return; last=src; const n=imgs[1-cur], o=imgs[cur];
+      n.classList.remove('kb'); n.src=src; n.style.setProperty('--kbd',(dur||12)+'s'); n.style.setProperty('--ox',(20+Math.random()*60)+'%'); n.style.setProperty('--oy',(25+Math.random()*50)+'%'); void n.offsetWidth; if(!REDUCED) n.classList.add('kb'); n.classList.add('on'); o.classList.remove('on'); cur=1-cur; },
+    clear(){ imgs.forEach(i=>i.classList.remove('on')); last=null; }
+  };
+}
+const imgFor=sc=>{ const p=(Data.photos||[]).find(x=>x.id===sc); return p&&/^[0-9a-f]{32}$/.test(p.asset||'')?'/_blob/'+p.asset:'img/'+sc+'.webp'; };
+
+/* ========= الأردن في دقيقة ========= */
+const MIN=[{k:'hijaz',t:'سكة الحجاز',src:'gov'},{k:'ain',t:'تماثيل عين غزال',src:'ain'},{k:'petra',t:'البترا والأنباط',src:'petra'},{k:'state',t:'من الإمارة إلى الاستقلال',src:'trans'}];
+let mSel=-1, mPart=0; const vid=$('mVid');
+const VID=k=>'video/'+k+'_v2.mp4';
+const curFilm=()=>MIN[mSel<0?mPart:mSel];
+function mLoad(autoplay){
+  const s=curFilm(); vid.src=VID(s.k); vid.poster=imgFor('poster_'+s.k);
+  $('mTitle').textContent=(mSel<0?`الفيلم كاملاً · الجزء ${mPart+1} من 4 · `:'')+s.t; $('dialNum').textContent='';
+  $('mSrc').replaceChildren('المصدر: ',srcLink(s.src));
+  [...$('mTabs').children].forEach((b,i)=>b.setAttribute('aria-pressed',(i-1)===mSel));
+  if(autoplay) vid.play().catch(()=>{ $('mStart').hidden=false; });
+}
+function mEnd(){
+  const out=h('button',{class:'btn onblack out',type:'button',text:'عودي إلى الحكاية',onclick(){ov.remove();mPart=0;mLoad(false);$('mStart').hidden=false;$('mStart').focus();}});
+  const ov=h('div',{id:'blackout',role:'dialog','aria-label':'انتهى الفيلم'},h('div',null,h('p',{class:'say',text:'انتهت الدقيقة. الحكاية لم تنتهِ.'}),out));
+  document.body.append(ov);
+}
+vid.addEventListener('timeupdate',()=>{ if(vid.duration){ $('dialNum').textContent=Math.max(0,Math.ceil(vid.duration-vid.currentTime-.1)); if(vid.currentTime>=50) stamp('film_'+curFilm().k); } });
+vid.addEventListener('play',()=>{ $('mStart').hidden=true; stopPiece(); });
+vid.addEventListener('error',()=>{ if(vid.getAttribute('src')){ $('mStart').hidden=false; toast('تعذّر تحميل الفيلم. تحققي من الاتصال وحاولي مرة أخرى.'); } });
+vid.addEventListener('loadedmetadata',()=>{ $('dialNum').textContent=Math.round(vid.duration); });
+vid.addEventListener('ended',()=>{ if(mSel<0&&mPart<3){ mPart++; mLoad(true); } else mEnd(); });
+$('mStart').onclick=()=>{ vid.play().catch(()=>{}); };
+[{t:'الفيلم كاملاً',i:-1},...MIN.map((m,i)=>({t:m.t,i}))].forEach(o=>$('mTabs').append(h('button',{class:'tab',type:'button',text:o.t,onclick(){ mSel=o.i; mPart=0; $('mStart').hidden=true; mLoad(true); }})));
+$('mSave').onclick=async()=>{ const s=curFilm(), m=$('mSaveMsg'); m.textContent='جارٍ التجهيز...'; try{ const r=await fetch(VID(s.k)); const b=await r.blob(); await Data.dl.save({filename:s.k+'.mp4',data:b}); m.textContent='حُفظ الفيلم.'; }catch(e){ m.textContent='لم يُحفظ الفيلم.'; } };
+
+/* ========= الخرائط ========= */
+const proj=(lat,lon)=>[(lon-GEO.minx)*GEO.k*GEO.s+10,(GEO.maxy-lat)*GEO.s+10];
+function initMap(svg,onPick,vb){
+  svg.setAttribute('viewBox',vb||`0 0 ${GEO.w} ${GEO.h}`);
+  const gs=svgEl('g'); svg.append(gs); const paths={};
+  const tones=[1,.86,.95,.8,.9,1,.84,.93,.82,.97,.88,.92]; let ti=0;
+  for(const id in GEO.g){
+    const p=svgEl('path',{d:GEO.g[id].d,class:'g','data-id':id,tabindex:'0',role:'button','aria-label':GEO.g[id].ar,'fill-opacity':tones[ti++]}); gs.append(p); paths[id]=p;
+    p.addEventListener('click',()=>onPick(id));
+    p.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); onPick(id);} });
+  }
+  const over=svgEl('g'); svg.append(over);
+  return {paths,over};
+}
+const C={ain:[31.988,35.977,'عين غزال'],dhiban:[31.50,35.78,'ذيبان'],petra:[30.329,35.444,'البترا'],jerash:[32.275,35.896,'جرش'],amman:[31.954,35.934,'عمّان'],qais:[32.656,35.678,'أم قيس'],pella:[32.45,35.62,'طبقة فحل'],madaba:[31.716,35.794,'مادبا'],amra:[31.802,36.586,'قصير عمرة'],aqaba:[29.53,35.0,'العقبة'],maan:[30.19,35.73,'معان'],zarqa:[32.07,36.09,'الزرقاء'],mafraq:[32.34,36.21,'المفرق'],jimal:[32.33,36.37,'أم الجمال'],salt:[32.04,35.73,'السلط'],rum:[29.58,35.42,'وادي رم'],bapt:[31.84,35.55,'المغطس'],rasas:[31.50,35.92,'أم الرصاص'],karameh:[31.95,35.58,'الكرامة'],mudaw:[29.31,36.0,'المدورة'],qatr:[31.25,36.04,'القطرانة'],ajl:[32.325,35.727,'عجلون'],kar:[31.18,35.70,'الكرك'],dana:[30.68,35.6,'ضانا']};
+const ICON={
+ treasury:'M14 46H46M16 46V28M23 46V28M37 46V28M44 46V28M13 28H47M15 28L30 21L45 28M24 21V10M36 21V10M22 10H38M26 10C26 5 34 5 34 10M27 46V34H33V46',
+ arch:'M10 46V16H50V46M10 16H50M10 22H50M24 46V34C24 28 36 28 36 34V46M13 46V36C13 32 20 32 20 36V46M40 46V36C40 32 47 32 47 36V46',
+ theatre:'M8 40C8 14 52 14 52 40M14 40C14 22 46 22 46 40M20 40C20 29 40 29 40 40M8 46H52M26 46V40M34 46V40',
+ vaults:'M8 46V30H52V46M8 46H52M8 30C8 20 21 20 21 30M21 30C21 20 39 20 39 30M39 30C39 20 52 20 52 30M16 46V38H22V46M38 46V38H44V46',
+ tower:'M22 48V10H38V48M18 48H42M22 10L24 6H36L38 10M28 16H32V21H28ZM28 27H32V32H28ZM28 38H32V43H28ZM8 48V36H18M42 40H52V48',
+ house:'M12 48V20H48V48M12 48H48M9 20H51M18 48V36C18 31 26 31 26 36V48M34 40V32C34 28 42 28 42 32V40ZM18 26H24M36 25H42',
+ cols:'M10 48H50M14 48V16M26 48V16M38 48V16M10 16H18M22 16H30M34 16H42M46 48V30M44 30H48M12 12H44',
+ castle:'M10 48V20H16V24H22V20H28V24H32V20H38V24H44V20H50V48M10 48H50M26 48V38C26 32 34 32 34 38V48M16 30H20M40 30H44',
+ long:'M4 48C14 40 46 40 56 48M10 42V24H15V28H21V24H27V28H33V24H39V28H45V24H50V42M20 34H24M36 34H40',
+ mosaic:'M30 8L52 30L30 52L8 30ZM30 18L42 30L30 42L18 30ZM30 8V18M52 30H42M30 52V42M8 30H18M19 19L24 24M41 19L36 24M19 41L24 36M41 41L36 36',
+ mount:'M4 48L20 22L28 34L38 14L56 48ZM38 14L34 26L40 24L44 30M16 48C16 42 22 42 22 48M42 48C42 40 50 40 50 48',
+ rock:'M6 48L12 26H24L28 48M26 48L32 18H48L54 48M36 28V40M44 26V38M18 32V42M12 14A5 5 0 1 0 12.1 14'
+};
+const MON={
+ irbid:{n:'أم قيس',ic:'cols',im:'ph_qais',t:'جدارا القديمة',x:'إحدى مدن الديكابولس، أطلق عليها شاعر قديم اسم أثينا الجديدة. تشرف على شمال الأردن، ويبقى منها مدرج من البازلت الأسود وأعمدة قائمة.',src:'qais',p:'qais',side:'l',y:46},
+ ajloun:{n:'قلعة عجلون',ic:'castle',im:'ph_ajloun',t:'قلعة عجلون',x:'أعاد بناءها عز الدين أسامة، أحد قادة صلاح الدين، عام 1184 على قمة جبل مكسو بالغابات.',src:'ajloun',p:'ajl',side:'l',y:132},
+ jerash:{n:'جراسا',ic:'arch',im:'ph_jerash',t:'جراسا، مدينة الأعمدة',x:'ألحقها بومبي برابطة الديكابولس. بقيت ساحتها البيضاوية بأعمدتها الأيونية، وقوس هادريان الذي شُيّد لزيارة الإمبراطور شتاء 129–130م.',src:'jerash',p:'jerash',side:'l',y:218},
+ balqa:{n:'السلط',ic:'house',im:'ph_salt',t:'السلط، مدينة التسامح',x:'بيوت الحجر الأصفر ونسيج مدني نما في أواخر العهد العثماني. أُدرجت على قائمة التراث العالمي عام 2021.',src:'whs',p:'salt',side:'l',y:304},
+ madaba:{n:'خريطة الفسيفساء',ic:'mosaic',im:'ph_madaba',t:'خريطة مادبا',x:'أقدم خريطة فسيفسائية معروفة للمنطقة، من القرن السادس، على أرضية كنيسة القديس جاورجيوس.',src:'madaba',p:'madaba',side:'l',y:390},
+ karak:{n:'قلعة الكرك',ic:'long',im:'ph_karak',t:'قلعة الكرك',x:'بدأ بناؤها عام 1142، وهي من أكبر قلاع المشرق، تشرف من مرتفعها على طريق الملوك القديم.',src:'kerak',p:'kar',side:'l',y:476},
+ tafilah:{n:'محمية ضانا',ic:'mount',im:'ph_dana',t:'محمية ضانا',x:'تأسست عام 1989، وهي المحمية الأردنية الوحيدة التي تجمع ثلاثة أقاليم حيوية كبرى، من قمم 1500 متر حتى ما دون سطح البحر.',src:'dana',p:'dana',side:'l',y:562},
+ aqaba:{n:'وادي رم',ic:'rock',im:'ph_rum',t:'وادي رم',x:'جبال من الحجر الرملي وصحراء حمراء ونقوش عمرها آلاف السنين. موقع تراث عالمي منذ 2011، وتجاوره العقبة، ثغر الأردن على البحر.',src:'whs',p:'rum',side:'l',y:648},
+ mafraq:{n:'أم الجمال',ic:'tower',im:'ph_jimal',t:'أم الجمال',x:'بلدة من البازلت الأسود، استمرت من العصور الرومانية والبيزنطية إلى الإسلامية المبكرة. موقع تراث عالمي منذ 2024.',src:'whs',p:'jimal',side:'r',y:70},
+ zarqa:{n:'قصير عمرة',ic:'vaults',im:'ph_amra',t:'قصير عمرة',x:'مبنى أموي من مطلع القرن الثامن في البادية الشرقية، تغطي جدرانه رسوم نادرة. موقع تراث عالمي منذ 1985.',src:'amra',p:'amra',side:'r',y:230},
+ amman:{n:'المدرج الروماني',ic:'theatre',im:'ph_theatre',t:'المدرج الروماني في عمّان',x:'يعود إلى القرن الثاني الميلادي، ويتسع لنحو 6000 متفرج، وما زال يستضيف الفعاليات في قلب العاصمة.',src:'theatre',p:'amman',side:'r',y:390},
+ maan:{n:'البترا',ic:'treasury',im:'ph_petra',t:'الخزنة في البترا',x:'واجهة منحوتة في الصخر الوردي بعاصمة الأنباط. موقع تراث عالمي منذ 1985، ومن أشهر معالم الأردن في العالم.',src:'petra',p:'petra',side:'r',y:560}
+};
+const STOPS=[
+ {w:'الألف السابع ق.م',s:'عين غزال',t:'قرية التماثيل الأولى',im:'ain6',x:'قرب عمّان، صنع سكان قرية من العصر الحجري الحديث تماثيل بشرية من الجص الجيري فوق حزم من القصب. عُثر على حفرة منها عام 1985.',g:['amman'],p:['ain'],tone:'#DCC9A3',src:'ain'},
+ {w:'منتصف القرن 9 ق.م',s:'مؤاب',t:'مسلة ميشع',im:'stele',x:'نقش مؤابي من 34 سطراً، عُثر عليه في ذيبان عام 1868. يسجل فيه الملك ميشع حملاته وأعماله من طرق وآبار. والمسلة محفوظة اليوم في متحف اللوفر.',g:['madaba'],p:['dhiban'],tone:'#D9C299',src:'mesha'},
+ {w:'ق 4 ق.م حتى 106م',s:'الأنباط',t:'مملكة نحتت عاصمتها في الصخر',im:'ph_petra',x:'أصبحت البترا مركزاً للتجارة، ثم عاصمة مزدهرة للأنباط، إلى أن ضمّ تراجان مملكتهم إلى روما عام 106 للميلاد.',g:['maan'],p:['petra'],tone:'#E5C4A8',src:'petra'},
+ {w:'من 63 ق.م',s:'جرش',t:'مدن الديكابولس',im:'ph_jerash',x:'بعد وصول بومبي عام 63 ق.م، أُلحقت جراسا برابطة الديكابولس. بقيت ساحتها البيضاوية، وبُني قوس هادريان لزيارة الإمبراطور شتاء 129–130م.',g:['jerash','irbid'],p:['jerash','qais','pella'],tone:'#DAD0B4',src:'jerash'},
+ {w:'القرن 6 م',s:'مادبا',t:'خريطة من فسيفساء',im:'ph_madaba',x:'على أرضية كنيسة القديس جاورجيوس في مادبا، خريطة تمتد من لبنان إلى دلتا النيل وتضم نحو 150 موقعاً مسمّى.',g:['madaba'],p:['madaba'],tone:'#DCCDAE',src:'madaba'},
+ {w:'القرن 8 م',s:'الأمويون',t:'قصير عمرة',im:'ph_amra',x:'مبنى أموي صغير في البادية الشرقية، تغطي جدرانه رسوم نادرة من الفن الإسلامي المبكر. أُدرج على قائمة التراث العالمي عام 1985.',g:['zarqa'],p:['amra'],tone:'#E1D2AC',src:'amra'},
+ {w:'1901 – 1908',s:'سكة الحجاز',t:'خط حديدي يختصر الأسابيع',im:'hijaz4',x:'وصل الخط إلى عمّان في أيلول 1903، وإلى معان في أيلول 1904، وإلى المدينة المنورة في أيلول 1908. والمسار المرسوم هنا تقريبي.',g:['mafraq','zarqa','amman','maan'],p:['mafraq','zarqa','amman','qatr','maan','mudaw'],route:['mafraq','zarqa','amman','qatr','maan','mudaw'],tone:'#D8C7A4',src:'gov'},
+ {w:'1917 – 1921',s:'قيام الإمارة',t:'من العقبة ومعان إلى عمّان',im:'state1',x:'انسحبت القوات العثمانية من العقبة عام 1917 خلال الثورة العربية. وصل الأمير عبدالله إلى معان في تشرين الثاني 1920، ثم إلى عمّان في آذار 1921، وقامت الإمارة في 11 نيسان.',g:['aqaba','maan','amman'],p:['aqaba','maan','amman'],route:['aqaba','maan','amman'],tone:'#E2CFA6',src:'trans'},
+ {w:'25 أيار 1946',s:'الاستقلال',t:'عيد الاستقلال',im:'state5',x:'بعد توقيع معاهدة لندن في 22 آذار، نودي بالأمير عبدالله ملكاً في 25 أيار 1946.',g:['amman'],p:['amman'],tone:'#E5D6B2',src:'trans'},
+ {w:'21 آذار 1968',s:'الكرامة',t:'معركة الكرامة',im:'state5',x:'عند نهر الأردن، تصدت المدفعية والمدرعات الأردنية مع الفدائيين الفلسطينيين لهجوم إسرائيلي. انسحبت القوات المهاجمة بعد نحو 15 ساعة، ويحيي الأردن ذكراها كل عام.',g:['balqa'],p:['karameh'],tone:'#DDCBA6',src:'karameh'},
+ {w:'اليوم',s:'اليوم',t:'الأرض نفسها، والحكاية مستمرة',im:'ph_citadel',x:'12 محافظة، وسبعة مواقع على قائمة التراث العالمي. والنقاط على الخريطة هي هذه المواقع السبعة.',g:[],p:['petra','amra','rasas','rum','bapt','salt','jimal'],all:true,tone:'#E3D3AF',src:'whs'}
+];
+let storyMap, stopI=0, mapPlay=null, medals={};
+let cardArgs=null;
+function setCard(im,when,title,text,src,note){
+  cardArgs=[im,when,title,text,src,note]; const real=(Data.photos||[]).some(p=>p.id===im);
+  const tx=h('div',{class:'tx'},h('div',{class:'when',text:when}),h('h3',{text:title}),h('p',{text:text}),h('p',{class:'src'},'المصدر: ',srcLink(src)),h('p',{class:'art',hidden:(real||im.startsWith('ph_')||im.startsWith('icon:'))?'':null,text:note||'المشهد تصوّر من عمل الحاسوب.'}));
+  if(Data.canEdit&&Data.assets&&Data.db){ const inp=h('input',{type:'file',accept:'image/*',class:'sr',id:'cardPhoto'}); const lb=h('label',{class:'btn ghost small',for:'cardPhoto',text:'ضعي صورة حقيقية لهذا المعلم'}); inp.addEventListener('change',async()=>{ const f=inp.files[0]; if(!f)return; lb.textContent='جارٍ الرفع...'; try{ const a=await Data.assets.upload(f); await Data.db.collection('photos').doc(im).set({asset:a.id,createdAt:Date.now()}); }catch(e){ lb.textContent='تعذّر الرفع'; } }); tx.append(h('div',null,inp,lb)); }
+  let pic; if(im.startsWith('icon:')){ pic=h('div',{style:'aspect-ratio:16/9;background:radial-gradient(ellipse at center,#3A2A1F,#1D1410);display:grid;place-items:center'}); const sv=svgEl('svg',{viewBox:'0 0 60 60',width:'38%'}); sv.append(svgEl('path',{d:ICON[im.slice(5)],fill:'none',stroke:'#D9B14A','stroke-width':'1.15','stroke-linecap':'round','stroke-linejoin':'round'})); pic.append(sv); } else pic=h('img',{src:imgFor(im),alt:title}); $('stopCard').replaceChildren(pic,tx);
+}
+function showStop(i){
+  stopI=i; $('timeRange').style.setProperty('--p',i/(STOPS.length-1)*100+'%'); const st=STOPS[i], {paths,over}=storyMap, svg=$('storyMap');
+  svg.style.setProperty('--land',st.tone);
+  for(const k in medals) medals[k].classList.remove('on');
+  for(const id in paths) paths[id].classList.toggle('hot',st.g.includes(id));
+  over.replaceChildren();
+  const seen=new Set(st.p);
+  for(let j=0;j<i;j++) STOPS[j].p.forEach(k=>{ if(seen.has(k))return; seen.add(k); const [x,y]=proj(C[k][0],C[k][1]); over.append(svgEl('circle',{cx:x,cy:y,r:3.5,class:'pin old'})); });
+  if(st.route){ const pts=st.route.map(k=>proj(C[k][0],C[k][1])); const r=svgEl('path',{class:'route',d:'M'+pts.map(p=>p.join(',')).join('L')}); over.append(r);
+    if(!REDUCED){ const L=r.getTotalLength(); r.style.strokeDasharray=L; r.style.strokeDashoffset=L; r.getBoundingClientRect(); r.style.transition='stroke-dashoffset 1.6s ease'; r.style.strokeDashoffset=0; } }
+  st.p.forEach(k=>{ const [x,y]=proj(C[k][0],C[k][1]); over.append(svgEl('circle',{cx:x,cy:y,r:6.5,class:'pin'})); });
+  const placed=[];
+  [...st.p].sort((m,n)=>C[m][0]<C[n][0]?1:-1).forEach(k=>{ const [x,y]=proj(C[k][0],C[k][1]); let ly=y+5; while(placed.some(q=>Math.abs(q-ly)<16)) ly+=16; placed.push(ly); const t=svgEl('text',{x:x+10,y:ly,class:'big',direction:'ltr'}); t.textContent=C[k][2]; over.append(t); });
+  setCard(st.im,st.w,st.t,st.x,st.src);
+  $('timeRange').value=i;
+  [...$('stops').children].forEach((b,j)=>{b.classList.toggle('on',j===i);b.classList.toggle('past',j<i);b.setAttribute('aria-current',j===i?'true':'false');});
+  const cur=$('stops').children[i]; if(cur){ const box=$('stops'); box.scrollLeft+=(cur.getBoundingClientRect().left+cur.offsetWidth/2)-(box.getBoundingClientRect().left+box.clientWidth/2); }
+}
+function showMon(id){
+  noteSeen('mons',id,12,'map');
+  if(mapPlay) toggleMapPlay();
+  const m=MON[id]; if(!m) return; const {paths,over}=storyMap; $('storyMap').style.setProperty('--land','#E3D3AF');
+  for(const g in paths) paths[g].classList.toggle('hot',g===id);
+  for(const k in medals) medals[k].classList.toggle('on',k===id);
+  over.replaceChildren(); const [x,y]=proj(C[m.p][0],C[m.p][1]); over.append(svgEl('circle',{cx:x,cy:y,r:6.5,class:'pin'}));
+  setCard(m.im,'محافظة '+GEO.g[id].ar,m.t,m.x,m.src);
+  if(innerWidth<980) $('stopCard').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'});
+}
+function buildAtlas(){
+  const svg=$('storyMap'); const narrow=matchMedia('(max-width:640px)').matches;
+  const vb=narrow?`-120 -8 860 ${GEO.h+16}`:`-186 -10 980 ${GEO.h+22}`;
+  /* طبقة التضاريس */
+  const defs=svgEl('defs'); defs.innerHTML=`<filter id="relief" x="0" y="0" width="100%" height="100%"><feTurbulence type="fractalNoise" baseFrequency="0.011 0.016" numOctaves="6" seed="8" result="n"/><feDiffuseLighting in="n" lighting-color="#fff" surfaceScale="10" diffuseConstant="1.05"><feDistantLight azimuth="235" elevation="58"/></feDiffuseLighting></filter><clipPath id="landclip">${Object.values(GEO.g).map(g=>`<path d="${g.d}"/>`).join('')}</clipPath>`;
+  svg.append(defs);
+  storyMap=initMap(svg,id=>pickGov(id),vb);
+  const rel=svgEl('rect',{x:0,y:0,width:GEO.w,height:GEO.h,filter:'url(#relief)','clip-path':'url(#landclip)',style:'mix-blend-mode:multiply;pointer-events:none',opacity:'.5'});
+  svg.insertBefore(rel,svg.children[2]);
+  const poly=a=>'M'+a.map(p=>proj(p[0],p[1]).map(v=>v.toFixed(1)).join(',')).join('L')+'Z';
+  const water=svgEl('g'); 
+  water.append(svgEl('path',{class:'water',d:poly([[31.77,35.56],[31.7,35.59],[31.5,35.59],[31.3,35.565],[31.1,35.5],[31.02,35.44],[31.1,35.39],[31.45,35.43],[31.7,35.47]])}));
+  water.append(svgEl('path',{class:'water',d:poly([[29.545,34.985],[29.5,34.96],[29.3,34.9],[29.19,34.875],[29.19,34.93],[29.33,34.965],[29.47,34.985]])}));
+  const rv=[[32.63,35.57],[32.42,35.6],[32.25,35.56],[32.1,35.54],[31.95,35.55],[31.77,35.56]].map(p=>proj(p[0],p[1])); water.append(svgEl('path',{class:'river',d:'M'+rv.map(p=>p.map(v=>v.toFixed(1)).join(',')).join('L')}));
+  svg.insertBefore(water,storyMap.over);
+  const ml=svgEl('text',{x:proj(31.3,35.5)[0]-12,y:proj(31.3,35.5)[1]+4,'text-anchor':'end',class:'gname'}); ml.textContent='البحر الميت'; svg.insertBefore(ml,storyMap.over);
+  const lbl=svgEl('g',{style:'pointer-events:none'}); for(const id in GEO.g){ const G=GEO.g[id], t=svgEl('text',{x:G.lp[0],y:G.lp[1]+4,'text-anchor':'middle',class:'gname',style:`font-size:${G.r>34?14:(G.r>18?11:8.5)}px;stroke-width:2.4px`}); t.textContent=G.ar; lbl.append(t); } svg.insertBefore(lbl,storyMap.over);
+  const kn=svgEl('text',{x:430,y:232,'text-anchor':'middle',class:'gname',style:'font-size:17px;letter-spacing:.4px'}); kn.textContent='المملكة الأردنية الهاشمية'; 
+  /* الأوسمة */
+  const layer=svgEl('g'); medals={};
+  const lx=narrow?-68:-112, rx=narrow?676:722, rad=narrow?38:30; let li=0;
+  const scaleY=y=>narrow?Math.round(y*1.0):y;
+  for(const id in MON){
+    const m=MON[id], cx=m.side==='l'?lx:rx, cy=m.side==='l'?(narrow?40+(li++)*88:32+(li++)*88):scaleY(m.y), [sx,sy]=proj(C[m.p][0],C[m.p][1]);
+    const start=m.side==='l'?cx+rad:cx-rad;
+    layer.append(svgEl('path',{class:'leader',d:`M${start},${cy} C${(start+sx)/2},${cy} ${(start+sx)/2},${sy} ${sx},${sy}`}));
+    layer.append(svgEl('circle',{class:'leader-dot',cx:sx,cy:sy,r:3}));
+    const g=svgEl('g',{class:'medal',tabindex:'0',role:'button','aria-label':m.t+' في '+GEO.g[id].ar,transform:`translate(${cx},${cy})`});
+    g.append(svgEl('circle',{class:'disc',r:rad}),svgEl('circle',{class:'ring',r:rad-4}));
+    const ic=svgEl('g',{class:'ico',transform:`translate(${-rad*.62},${-rad*.62}) scale(${rad*1.24/60})`}); ic.append(svgEl('path',{d:ICON[m.ic]})); g.append(ic);
+    if(!narrow){ const t=svgEl('text',{y:rad+15}); t.textContent=m.n; g.append(t); }
+    
+    g.addEventListener('click',()=>showMon(id)); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showMon(id);} });
+    layer.append(g); medals[id]=g;
+  }
+  svg.append(layer);
+}
+
+/* ========= طبقات الخريطة ========= */
+Object.assign(C,{karakc:[31.185,35.705,'الكرك'],husn:[32.488,35.881,'الحصن'],tafc:[30.837,35.604,'الطفيلة'],muta:[31.087,35.700,'مؤتة'],mazar:[31.066,35.695,'المزار الجنوبي'],adhruh:[30.326,35.598,'أذرح'],yarmuk:[32.672,35.780,'وادي اليرموك'],abuub:[32.198,35.616,'ضريح أبي عبيدة'],muadh:[32.610,35.612,'ضريح معاذ بن جبل'],shurb:[32.425,35.598,'ضريح شرحبيل'],irb:[32.556,35.850,'إربد'],bozrah:[30.735,35.607,'بُصيرا'],arava:[29.640,35.020,'وادي عربة'],raqim:[31.898,35.968,'كهف الرقيم'],safi:[31.040,35.470,'غور الصافي'],nahr:[32.200,35.560,'نهر الأردن'],dsea:[31.450,35.500,'البحر الميت'],shuayb:[32.020,35.715,'وادي شعيب'],citadel:[31.954,35.934,'ربة عمون']});
+Object.assign(ICON,{crown:'M12 44H48M14 44L10 20L22 30L30 14L38 30L50 20L46 44M30 14V10M10 20V17M50 20V17M20 38H40',swords:'M14 14L44 44M46 14L16 44M38 48L48 38M12 38L22 48M10 10L19 12L16 18ZM50 10L41 12L44 18Z',person:'M30 9A7.5 7.5 0 1 1 29.9 9ZM15 51C15 37 21 29 30 29C39 29 45 37 45 51M22 51V43M38 51V43',star:'M30 8L35 23H51L38 32L43 48L30 38L17 48L22 32L9 23H25Z',book:'M30 16C24 11 15 11 8 13V46C15 44 24 44 30 49C36 44 45 44 52 46V13C45 11 36 11 30 16ZM30 16V49M14 22H24M14 28H24M36 22H46M36 28H46'});
+const LAYERS=[['trip','رحلة الزمن','لكل محافظة أثر يحكي عنها. اضغطي الوسام لتري المعلم، وحرّكي شريط الزمن لتري الأرض نفسها تتغير.'],['kings','الممالك القديمة','ممالك العصر الحديدي التي قامت على أرض الأردن، ثم مملكة الأنباط وحلف مدن الديكابولس. الحدود المرسومة تقريبية بحسب المحافظات الحالية.'],['events','أبرز الأحداث','أحداث صنعت تاريخ هذه الأرض، كل حدث في مكانه.'],['battles','المعارك الإسلامية','معارك وأحداث من صدر الإسلام وقعت على أرض الأردن أو عند حدوده.'],['people','أبرز الشخصيات','شخصيات ارتبطت أسماؤها بأماكن في الأردن.']];
+const LD={
+ kings:[
+  {n:'مملكة عمّون',w:'العصر الحديدي',g:['amman','zarqa','balqa'],col:'#C9A25E',p:['citadel'],im:'ph_citadel',x:'قامت حول منابع نهر الزرقاء، وعاصمتها «ربة عمون» على جبل القلعة. ومن اسمها جاء اسم عمّان.',src:'ammon'},
+  {n:'مملكة مؤاب',w:'العصر الحديدي',g:['madaba','karak'],col:'#B9714F',p:['dhiban'],im:'stele',x:'امتدت على الهضبة شرق البحر الميت، وعاصمتها ديبون، وهي ذيبان اليوم. ومن أشهر ملوكها ميشع صاحب المسلة.',src:'moab',note:'صورة المسلة تصوّر من عمل الحاسوب.'},
+  {n:'مملكة أدوم',w:'العصر الحديدي',g:['tafilah','maan','aqaba'],col:'#8E5A44',p:['bozrah'],im:'icon:crown',x:'جنوب وادي الحسا حتى خليج العقبة، وعاصمتها بُصيرا في الطفيلة. اشتهرت بتعدين النحاس في وادي فينان.',src:'edom'},
+  {n:'مملكة الأنباط',w:'ق4 ق.م – 106 م',g:['maan','aqaba','tafilah','karak'],col:'#C4836F',p:['petra'],im:'ph_petra',x:'مملكة عربية جعلت البترا عاصمتها، وتحكمت بطرق القوافل والبخور، حتى ضمّها الرومان عام 106م.',src:'nabk'},
+  {n:'مدن الديكابولس',w:'من 63 ق.م',g:['irbid','jerash'],col:'#7E8A5C',p:['jerash','qais','pella'],im:'ph_jerash',x:'حلف مدن لا مملكة: مدن يونانية رومانية منها جراسا وجدارا وبيلا وفيلادلفيا، عمّان القديمة.',src:'deca'}],
+ events:[
+  {n:'ضمّ مملكة الأنباط إلى روما',w:'106 م',p:['petra'],im:'ph_petra',x:'ضمّ الإمبراطور تراجان مملكة الأنباط وأنشأ «الولاية العربية»، فانتهى عهد المملكة التي حكمت من البترا.',src:'nabk'},
+  {n:'زلزال سنة 749',w:'749 م',p:['pella','jerash','qais'],im:'icon:star',x:'ضرب المنطقة زلزال كبير دمّر أجزاء واسعة من جرش وطبقة فحل وأم قيس، وما زالت أعمدة جرش المتساقطة تشهد عليه.',src:'eq749'},
+  {n:'بناء قلعة عجلون',w:'1184 م',p:['ajl'],im:'ph_ajloun',x:'بناها عز الدين أسامة، أحد قادة صلاح الدين، على جبل عوف لتشرف على المنطقة وطرقها.',src:'ajloun'},
+  {n:'بوركهارت يصل البترا',w:'1812',p:['petra'],im:'ph_petra',x:'دخل الرحالة السويسري يوهان لودفيغ بوركهارت البترا متنكراً، فكان أول من عرّف بها في أوروبا الحديثة.',src:'burck'},
+  {n:'العثور على مسلة ميشع',w:'1868',p:['dhiban'],im:'stele',x:'عُثر عليها في ذيبان، ثم كُسرت، وأنقذت نسخةٌ ورقية مطبوعة عنها نصَّها. وهي اليوم في متحف اللوفر.',src:'mesha',note:'صورة المسلة تصوّر من عمل الحاسوب.'},
+  {n:'دخول الثورة العربية العقبة',w:'6 تموز 1917',p:['aqaba'],im:'icon:star',x:'دخلت قوات الثورة العربية الكبرى العقبة بعد معركة مع الحامية العثمانية، فانفتح لها الطريق شمالاً.',src:'aqaba17'},
+  {n:'قيام إمارة شرق الأردن',w:'11 نيسان 1921',p:['amman'],im:'ph_citadel',x:'تشكّلت أول حكومة للإمارة بقيادة الأمير عبدالله بن الحسين، وصارت عمّان عاصمتها.',src:'trans'},
+  {n:'الاستقلال',w:'25 أيار 1946',p:['amman'],im:'state5',x:'أُعلن استقلال المملكة الأردنية الهاشمية، ونودي بالأمير عبدالله ملكاً.',src:'trans'},
+  {n:'معركة الكرامة',w:'21 آذار 1968',p:['karameh'],im:'icon:swords',x:'عند نهر الأردن، تصدت القوات الأردنية مع الفدائيين الفلسطينيين لهجوم إسرائيلي انسحب بعد نحو 15 ساعة.',src:'karameh'},
+  {n:'معاهدة وادي عربة',w:'26 تشرين الأول 1994',p:['arava'],im:'icon:star',x:'وُقّعت معاهدة السلام بين الأردن وإسرائيل في وادي عربة جنوب البلاد.',src:'treaty'},
+  {n:'المغطس على قائمة التراث العالمي',w:'2015',p:['bapt'],im:'icon:star',x:'أُدرج موقع المعمودية «بيت عنيا عبر الأردن» قرب نهر الأردن على قائمة التراث العالمي.',src:'bapt'}],
+ battles:[
+  {n:'معركة مؤتة',w:'جمادى الأولى 8 هـ / 629 م',p:['muta','mazar'],im:'icon:swords',x:'أول مواجهة كبيرة بين المسلمين والروم. استشهد فيها القادة الثلاثة زيد بن حارثة وجعفر بن أبي طالب وعبد الله بن رواحة، ثم انسحب خالد بن الوليد بالجيش. وأضرحتهم اليوم في المزار الجنوبي.',src:'mutahB'},
+  {n:'صلح أيلة وأذرح',w:'9 هـ / 630 م',p:['aqaba','adhruh'],im:'icon:book',x:'في غزوة تبوك صالح النبي ﷺ أهل أيلة، وهي العقبة اليوم، وأهل أذرح والجرباء، وكتب لهم كتاب أمان مقابل الجزية.',src:'tabuk'},
+  {n:'معركة فحل',w:'ذو القعدة 13 هـ / 635 م',p:['pella'],im:'icon:swords',x:'انتصر فيها المسلمون بقيادة أبي عبيدة بن الجراح قرب طبقة فحل في الأغوار الشمالية، فانفتح الطريق إلى بلاد الشام.',src:'fahl'},
+  {n:'معركة اليرموك',w:'رجب 15 هـ / 636 م',p:['yarmuk'],im:'icon:swords',x:'من أكبر معارك التاريخ الإسلامي، على ضفاف وادي اليرموك عند حدود الأردن الشمالية. انتصر فيها المسلمون بقيادة خالد بن الوليد، فانتهى حكم الروم لبلاد الشام.',src:'yarmuk'}],
+ people:[
+  {e:'old',n:'ميشع ملك مؤاب',w:'القرن 9 ق.م',p:['dhiban'],im:'stele',x:'ترك مسلته الشهيرة التي سجّل فيها حروبه وما بناه من طرق وآبار.',src:'mesha',note:'صورة المسلة تصوّر من عمل الحاسوب.'},
+  {e:'old',n:'الحارث الرابع',w:'9 ق.م – 40 م',p:['petra'],im:'ph_petra',x:'ملك الأنباط الذي بلغت البترا في عهده ذروة ازدهارها، ولقّب نفسه «محب شعبه».',src:'aretas'},
+  {e:'isl',n:'شهداء مؤتة',w:'8 هـ / 629 م',p:['mazar'],im:'icon:person',x:'جعفر بن أبي طالب وزيد بن حارثة وعبد الله بن رواحة، قادة جيش مؤتة، وأضرحتهم في المزار الجنوبي بمحافظة الكرك.',src:'mutah'},
+  {e:'isl',n:'أبو عبيدة عامر بن الجراح',w:'توفي 18 هـ / 639 م',p:['abuub'],im:'icon:person',x:'لقّبه النبي ﷺ «أمين هذه الأمة»، وقاد فتوح الشام. توفي في طاعون عمواس، وضريحه في الأغوار الوسطى.',src:'abuub'},
+  {e:'isl',n:'معاذ بن جبل',w:'توفي 18 هـ / 639 م',p:['muadh'],im:'icon:person',x:'صحابي عُرف بعلمه بالحلال والحرام، توفي في طاعون عمواس، وضريحه في الشونة الشمالية.',src:'muadh'},
+  {e:'isl',n:'شرحبيل بن حسنة',w:'توفي 18 هـ / 639 م',p:['shurb'],im:'icon:person',x:'من قادة فتوح الشام، وضريحه في الأغوار الشمالية.',src:'shur'},
+  {e:'isl',n:'عز الدين أسامة',w:'القرن 12 م',p:['ajl'],im:'ph_ajloun',x:'أحد قادة صلاح الدين، بنى قلعة عجلون عام 1184 على جبل عوف.',src:'ajloun'},
+  {e:'mod',n:'الملك عبدالله الأول بن الحسين',w:'1882 – 1951',p:['amman'],im:'icon:crown',x:'مؤسس إمارة شرق الأردن عام 1921، وأول ملوك المملكة عند استقلالها عام 1946.',src:'abd1'},
+  {e:'mod',n:'عرار، مصطفى وهبي التل',w:'1899 – 1949',p:['irb'],im:'icon:person',x:'شاعر الأردن، وُلد في إربد، وكتب عن أهله وأرضه بلغة قريبة من الناس.',src:'arar'},
+  {e:'mod',n:'الملك طلال بن عبدالله',w:'1909 – 1972',p:['amman'],im:'icon:crown',x:'تولى العرش عام 1951، وصدر في عهده دستور المملكة عام 1952.',src:'talal'},
+  {e:'mod',n:'حابس المجالي',w:'1914 – 2001',p:['karakc'],im:'icon:person',x:'من الكرك، قاد الكتيبة الرابعة في معارك باب الواد واللطرون عام 1948، وتولى لاحقاً قيادة الجيش.',src:'habis'},
+  {e:'mod',n:'هزاع المجالي',w:'1918 – 1960',p:['karakc'],im:'icon:person',x:'من الكرك، تولى رئاسة الحكومة الأردنية عام 1955، ثم عام 1959 حتى وفاته.',src:'hazza'},
+  {e:'mod',n:'توفيق النمري',w:'1918 – 2011',p:['husn'],im:'icon:person',x:'من الحصن في محافظة إربد، يُعدّ من رواد الأغنية الأردنية، وجمع كثيراً من ألحان التراث وأغانيه.',src:'nimri'},
+  {e:'mod',n:'وصفي التل',w:'1919 – 1971',p:['irb'],im:'icon:person',x:'من أبرز رجال الدولة الأردنية، ترأس الحكومة عدة مرات في الستينيات ومطلع السبعينيات.',src:'wasfi'},
+  {e:'mod',n:'مشهور حديثة الجازي',w:'1928 – 2001',p:['karameh'],im:'icon:person',x:'قائد الفرقة الأولى في الجيش العربي خلال معركة الكرامة في 21 آذار 1968.',src:'jazi'},
+  {e:'mod',n:'الملك الحسين بن طلال',w:'1935 – 1999',p:['amman'],im:'icon:crown',x:'تولى العرش عام 1952، وحكم الأردن حتى وفاته عام 1999.',src:'hussein'},
+  {e:'mod',n:'تيسير سبول',w:'1939 – 1973',p:['tafc'],im:'icon:person',x:'كاتب وشاعر من الطفيلة، ومن أشهر أعماله رواية «أنت منذ اليوم».',src:'subol'},
+  {e:'mod',n:'إنعام المفتي',w:'وزيرة عام 1979',p:['amman'],im:'icon:person',x:'أول امرأة تتولى حقيبة وزارية في الأردن، وزيرةً للتنمية الاجتماعية عام 1979.',src:'mufti'},
+  {e:'mod',n:'الملك عبدالله الثاني ابن الحسين',w:'تولى العرش 1999',p:['amman'],im:'icon:crown',x:'ملك المملكة الأردنية الهاشمية منذ 7 شباط 1999.',src:'abd2'},
+  {e:'mod',n:'ولي العهد الأمير الحسين بن عبدالله الثاني',w:'ولي العهد منذ 2009',p:['amman'],im:'icon:crown',x:'وُلد عام 1994، وسُمّي ولياً للعهد عام 2009.',src:'cp'},
+  {e:'mod',n:'أحمد أبو غوش',w:'ريو 2016',p:['amman'],im:'icon:star',x:'لاعب تايكوندو، أحرز أول ميدالية ذهبية أولمبية في تاريخ الأردن في دورة ريو دي جانيرو عام 2016.',src:'ghosh'}]
+};
+let layer='trip', lyrI=0, pEra='all';
+const PERAS=[['all','الكل'],['old','العصور القديمة'],['isl','العصور الإسلامية'],['mod','من الإمارة إلى اليوم']];
+const curL=()=>layer==='people'&&pEra!=='all'?LD.people.filter(x=>x.e===pEra):LD[layer];
+function lyrPins(L,i){ const {over}=storyMap; over.replaceChildren(); const seen={};
+  L.forEach((it,k)=>it.p.forEach(key=>{ if(seen[key]!=null&&k!==i) return; seen[key]=k; }));
+  L.forEach((it,k)=>{ if(k===i) return; it.p.forEach(key=>{ if(seen[key]!==k) return; const [x,y]=proj(C[key][0],C[key][1]); const c=svgEl('circle',{cx:x,cy:y,r:6,class:'pin lp',role:'button',tabindex:'0','aria-label':it.n,'stroke-width':'10','stroke-opacity':'0'}); c.addEventListener('click',()=>showItem(k)); c.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); showItem(k);} }); over.append(c); }); });
+  const cur=L[i]; const placed=[]; cur.p.forEach(key=>{ const [x,y]=proj(C[key][0],C[key][1]); over.append(svgEl('circle',{cx:x,cy:y,r:7.5,class:'pin lp on'})); });
+  [...cur.p].sort((m,n)=>C[m][0]<C[n][0]?1:-1).forEach(key=>{ const [x,y]=proj(C[key][0],C[key][1]); let ly=y+5; while(placed.some(q=>Math.abs(q-ly)<16)) ly+=16; placed.push(ly); const t=svgEl('text',{x:x+11,y:ly,class:'big',direction:'ltr'}); t.textContent=C[key][2]; over.append(t); });
+}
+function showItem(i){ const L=curL(); lyrI=i; const it=L[i], {paths}=storyMap;
+  for(const id in paths){ const p=paths[id]; p.classList.remove('hot'); p.classList.add('kg'); p.style.fill=''; p.style.fillOpacity=''; }
+  if(layer==='kings'){ const base={}; L.slice(0,3).forEach(k=>k.g.forEach(g=>base[g]=k)); for(const id in paths){ const own=it.g.includes(id)?it:null, b=base[id]; if(own){ paths[id].style.fill=own.col; paths[id].style.fillOpacity=1; } else if(b){ paths[id].style.fill=b.col; paths[id].style.fillOpacity=.28; } } }
+  else it.p.forEach(key=>{ let best=null,bd=1e9; const [x,y]=proj(C[key][0],C[key][1]); for(const id in GEO.g){ const G=GEO.g[id], d=(G.lp[0]-x)**2+(G.lp[1]-y)**2; if(d<bd){bd=d;best=id;} } });
+  lyrPins(L,i);
+  setCard(it.im,it.w,it.n,it.x,it.src,it.note);
+  $('lyrList').querySelectorAll('button[data-i]').forEach(b=>{ const j=+b.dataset.i; b.classList.toggle('on',j===i); b.setAttribute('aria-current',j===i?'true':'false'); });
+
+}
+function setLayer(k){ if(mapPlay) toggleMapPlay(); layer=k; const def=LAYERS.find(x=>x[0]===k);
+  [...$('mapLayers').children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k===k?'true':'false'));
+  $('mapIntro').textContent=def[2]; const trip=k==='trip'; $('tripCtl').hidden=!trip; $('lyrList').hidden=trip; $('storyMap').classList.toggle('lyr',!trip);
+  const {paths}=storyMap; for(const id in paths){ paths[id].style.fill=''; paths[id].style.fillOpacity=''; }
+  if(trip){ showStop(stopI); return; }
+  buildList(); showItem(0);
+}
+const ENAME={old:'العصور القديمة',isl:'العصور الإسلامية',mod:'من الإمارة إلى اليوم'};
+function buildList(){ const L=curL(), kids=[];
+  if(layer==='people') kids.push(h('div',{class:'erachips',role:'group','aria-label':'اختاري العصر'},...PERAS.map(([k,n])=>h('button',{type:'button',class:'echip'+(pEra===k?' on':''),'aria-pressed':pEra===k?'true':'false',text:n,onclick(){ pEra=k; buildList(); showItem(0); }}))));
+  let last=null; L.forEach((it,i)=>{ if(layer==='people'&&pEra==='all'&&it.e!==last){ last=it.e; kids.push(h('div',{class:'lgh',text:ENAME[it.e]})); }
+    kids.push(h('button',{type:'button','data-i':i,onclick(){ showItem(i); if(innerWidth<980) $('stopCard').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'}); }},it.col?h('i',{class:'sw',style:`background:${it.col}`}):null,h('span',{text:it.n,style:'flex:1'}),h('small',{text:it.w}))); });
+  $('lyrList').replaceChildren(...kids); }
+const inGov=(key,id)=>{ const [x,y]=proj(C[key][0],C[key][1]), p=storyMap.paths[id]; try{ if(p.isPointInFill) return p.isPointInFill(new DOMPoint(x,y)); }catch(e){} let best=null,bd=1e9; for(const g in GEO.g){ const G=GEO.g[g], d=(G.lp[0]-x)**2+(G.lp[1]-y)**2; if(d<bd){bd=d;best=g;} } return best===id; };
+function pickGov(id){ if(layer==='trip'){ showMon(id); return; }
+  const L=curL(); let hits=layer==='kings'?L.map((k,i)=>k.g.includes(id)?i:-1).filter(i=>i>=0):L.map((it,i)=>it.p.some(key=>inGov(key,id))?i:-1).filter(i=>i>=0);
+  if(!hits.length){ const p=storyMap.paths[id]; p.classList.add('miss'); setTimeout(()=>p.classList.remove('miss'),700); toast(`لا يوجد في محافظة ${GEO.g[id].ar} شيء في هذه الطبقة${layer==='people'&&pEra!=='all'?' ضمن هذا العصر':''}. جرّبي محافظة أخرى.`); return; }
+  const k=hits.indexOf(lyrI); const i=hits[(k+1)%hits.length]; showItem(i);
+  if(hits.length>1) toast(`في محافظة ${GEO.g[id].ar} ${hits.length} ${hits.length>10?'عنصراً':'عناصر'}. اضغطي المحافظة مرة أخرى للتالي.`);
+  if(innerWidth<980) $('stopCard').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'}); }
+/* ========= الأردن في القرآن الكريم ========= */
+const QUR=[
+ {n:'قوم لوط',v:'فَلَمَّا جَاءَ أَمْرُنَا جَعَلْنَا عَالِيَهَا سَافِلَهَا وَأَمْطَرْنَا عَلَيْهَا حِجَارَةً مِّن سِجِّيلٍ مَّنضُودٍ',r:'سورة هود، الآية 82',q:'q11_82',p:['safi'],tag:'قول أكثر المفسرين والمؤرخين',x:'يرى كثير من المفسرين والمؤرخين أن قرى قوم لوط كانت في منطقة البحر الميت. وفي غور الصافي بمحافظة الكرك موقع يُعرف بكهف النبي لوط عليه السلام.'},
+ {n:'أصحاب الكهف والرقيم',v:'أَمْ حَسِبْتَ أَنَّ أَصْحَابَ الْكَهْفِ وَالرَّقِيمِ كَانُوا مِنْ آيَاتِنَا عَجَبًا',r:'سورة الكهف، الآية 9',q:'q18_9',p:['raqim'],tag:'أحد الأقوال',dis:1,x:'من الأقوال المشهورة أن الكهف هو كهف الرقيم في منطقة أبو علندا جنوب شرق عمّان، وللمفسرين والمؤرخين أقوال أخرى تضعه في أماكن غيرها.'},
+ {n:'القرية التي كانت حاضرة البحر',v:'وَاسْأَلْهُمْ عَنِ الْقَرْيَةِ الَّتِي كَانَتْ حَاضِرَةَ الْبَحْرِ إِذْ يَعْدُونَ فِي السَّبْتِ',r:'سورة الأعراف، من الآية 163',q:'q7_163',p:['aqaba'],tag:'قول عدد من المفسرين',x:'نقل ابن كثير عن ابن عباس وغيره أن هذه القرية هي أيلة، وهي العقبة اليوم على ساحل البحر الأحمر.'},
+ {n:'نهر طالوت',v:'فَلَمَّا فَصَلَ طَالُوتُ بِالْجُنُودِ قَالَ إِنَّ اللَّهَ مُبْتَلِيكُم بِنَهَرٍ',r:'سورة البقرة، من الآية 249',q:'q2_249',p:['nahr'],tag:'قول ابن عباس',x:'نقل المفسرون عن ابن عباس أن النهر الذي ابتُلي به جنود طالوت نهر بين الأردن وفلسطين، وهو نهر الأردن المعروف بالشريعة.'},
+ {n:'أدنى الأرض',v:'غُلِبَتِ الرُّومُ ۝ فِي أَدْنَى الْأَرْضِ وَهُم مِّن بَعْدِ غَلَبِهِمْ سَيَغْلِبُونَ',r:'سورة الروم، الآيتان 2 و3',q:'q30_2',p:['dsea'],tag:'محل خلاف',dis:1,x:'قيل إن «أدنى الأرض» هي أذرعات وبصرى في حوران قرب حدود الأردن الشمالية، وقيل غير ذلك. ورأى بعض المعاصرين أنها منطقة البحر الميت، أخفض بقعة يابسة على الأرض.'},
+ {n:'الأرض المباركة',v:'سُبْحَانَ الَّذِي أَسْرَىٰ بِعَبْدِهِ لَيْلًا مِّنَ الْمَسْجِدِ الْحَرَامِ إِلَى الْمَسْجِدِ الْأَقْصَى الَّذِي بَارَكْنَا حَوْلَهُ',r:'سورة الإسراء، من الآية 1',q:'q17_1',p:[],all:1,tag:'قول المفسرين',x:'فسّر المفسرون البركة حول المسجد الأقصى ببلاد الشام، والأردن جزء منها: بركة الأنهار والزروع والثمار، وكثرة الأنبياء الذين عاشوا فيها.'},
+ {n:'مدين ونبي الله شعيب',v:'وَإِلَىٰ مَدْيَنَ أَخَاهُمْ شُعَيْبًا',r:'سورة الأعراف، من الآية 85',q:'q7_85',p:['shuayb'],tag:'نسبة متداولة',dis:1,x:'تقع مدين في شمال غرب الجزيرة العربية قرب خليج العقبة. وفي الأردن مقام منسوب إلى النبي شعيب عليه السلام في وادي شعيب قرب السلط.'}
+];
+let qrMap=null, qSel=-1;
+function qrShow(i){ qSel=i; const it=QUR[i], {paths,over}=qrMap; over.replaceChildren();
+  for(const id in paths) paths[id].classList.toggle('hot',!!it.all);
+  QUR.forEach((q,k)=>q.p.forEach(key=>{ const [x,y]=proj(C[key][0],C[key][1]); over.append(svgEl('circle',{cx:x,cy:y,r:k===i?8:5,class:'pin lp'+(k===i?' on':'')})); }));
+  it.p.forEach(key=>{ const [x,y]=proj(C[key][0],C[key][1]); const t=svgEl('text',{x:x+12,y:y+5,class:'big',direction:'ltr'}); t.textContent=C[key][2]; over.append(t); });
+  [...$('qrList').children].forEach((c,k)=>{ c.classList.toggle('on',k===i); c.setAttribute('aria-pressed',k===i?'true':'false'); });
+
+}
+function buildQuran(){ const svg=$('quranMap'); qrMap=initMap(svg,()=>{},`-20 -10 ${GEO.w+40} ${GEO.h+20}`);
+  $('qrList').replaceChildren(...QUR.map((q,i)=>h('div',{class:'qcard',role:'button',tabindex:'0','aria-pressed':'false',onclick(e){ if(e.target.closest('a'))return; qrShow(i); if(innerWidth<860) $('quranMap').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'nearest'}); },onkeydown(e){ if(e.target===e.currentTarget&&(e.key==='Enter'||e.key===' ')){ e.preventDefault(); qrShow(i);} }},
+    h('div',{class:'qh'},h('h3',{text:q.n}),h('span',{class:'tag'+(q.dis?' dis':''),text:q.tag})),
+    h('blockquote',{text:'﴿'+q.v+'﴾'}),h('div',{class:'ref',text:q.r}),h('p',{text:q.x}),h('p',{class:'src'},'نص الآية: ',srcLink(q.q)))));
+  qrShow(0); }
+function toggleMapPlay(){
+  const b=$('playMap'); if(layer!=='trip'&&!mapPlay) setLayer('trip');
+  if(mapPlay){ clearInterval(mapPlay); mapPlay=null; b.textContent='شغّلي الرحلة'; return; }
+  b.textContent='أوقفي الرحلة';
+  const start=(stopI>=STOPS.length-1||Object.values(medals).some(m=>m.classList.contains('on')))?0:stopI+1;
+  showStop(start); $('mapch').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'start'});
+  mapPlay=setInterval(()=>{ if(stopI>=STOPS.length-1){ toggleMapPlay(); return; } showStop(stopI+1); },3800);
+}
+
+/* ========= التحدي ========= */
+const ERAS=['ما قبل التاريخ','الممالك القديمة','الرومان والبيزنطيون','العصور الإسلامية','أواخر العثمانيين','من الثورة العربية إلى اليوم'];
+const Q=[
+ {g:'amman',e:0,c:'تمثال بشري من الجص الجيري فوق حزم من القصب، عيناه محددتان بالقار، وعمره نحو 8500 عام.',a:'تماثيل عين غزال، قرب عمّان.',src:'ain'},
+ {g:'madaba',e:1,c:'حجر أسود عليه 34 سطراً باللغة المؤابية، يروي فيه ملك حملاته وما شقّ من طرق وحفر من آبار.',a:'مسلة ميشع، وُجدت في ذيبان عام 1868.',src:'mesha'},
+ {g:'maan',e:1,c:'واجهات ومقابر منحوتة في صخر رملي وردي، وعاصمة تجارية لمملكة ضمّتها روما عام 106م.',a:'البترا، عاصمة الأنباط.',src:'petra'},
+ {g:'jerash',e:2,c:'ساحة بيضاوية تقارب 90 في 80 متراً تحيط بها الأعمدة الأيونية، وقوس شُيّد لزيارة الإمبراطور هادريان.',a:'جراسا، مدينة جرش.',src:'jerash'},
+ {g:'irbid',e:2,c:'مدينة على هضبة في أقصى الشمال، عُرفت قديماً باسم جدارا، وكانت من مدن الديكابولس.',a:'أم قيس في محافظة إربد.',src:'qais'},
+ {g:'mafraq',e:2,c:'بلدة ريفية بيوتها وكنائسها من البازلت الأسود، استمرت من العصور الرومانية والبيزنطية إلى الإسلامية المبكرة، وأُدرجت على قائمة التراث العالمي عام 2024.',a:'أم الجمال في محافظة المفرق.',src:'whs'},
+ {g:'zarqa',e:3,c:'جدران مغطاة برسوم من القرن الثامن في مبنى صغير وسط البادية.',a:'قصير عمرة، من آثار الأمويين.',src:'amra'},
+ {g:'ajloun',e:3,c:'قلعة أُعيد بناؤها عام 1184 على قمة جبل، بأمر أحد قادة صلاح الدين.',a:'قلعة عجلون الأيوبية.',src:'ajloun'},
+ {g:'karak',e:3,c:'بلدة شهدت معركة في السنة الثامنة للهجرة، وفيها مقام الصحابي جعفر بن أبي طالب في المزار.',a:'مؤتة والمزار في محافظة الكرك.',src:'mutah'},
+ {g:'balqa',e:4,c:'بيوت من الحجر الأصفر ونسيج مدني نما في العقود الأخيرة من الحكم العثماني، وصار موقع تراث عالمي عام 2021.',a:'مدينة السلط.',src:'whs'},
+ {g:'aqaba',e:5,c:'الميناء الذي انسحبت منه القوات العثمانية عام 1917 خلال الثورة العربية الكبرى.',a:'العقبة.',src:'trans'},
+ {g:'tafilah',e:5,c:'المحافظة التي شدّد ولي العهد خلال زيارته لها عام 2025 على توثيق السردية الأردنية بمشاركة المواطنين والمؤسسات.',a:'الطفيلة.',src:'tafila'}
+];
+let qMap, qState={i:0,gov:null,era:null,done:false}, lit=new Set(mem.get('khayt.lit',[]).filter(g=>GEO.g[g]));
+function qPaint(){
+  for(const id in qMap.paths){ const p=qMap.paths[id]; p.classList.toggle('lit',lit.has(id)); p.classList.toggle('pick',qState.gov===id&&!lit.has(id)); }
+}
+const NARROW=matchMedia('(max-width:860px)');
+function qRender(){
+  const q=Q[qState.i], box=$('clue');
+  const eras=h('div',{class:'eras',role:'group','aria-label':'الزمن'},ERAS.map((e,i)=>h('button',{class:'tab',type:'button','aria-pressed':qState.era===i,text:e,disabled:qState.done?'':null,onclick(){ qState.era=i; qRender(); }})));
+  const place=qState.gov?GEO.g[qState.gov].ar:'لم تحددي بعد، اضغطي على الخريطة';
+  const kids=[h('div',{class:'qtag',text:`الدليل ${(qState.i+1)} من ${Q.length} · أضأتِ ${lit.size} من 12 محافظة`}),h('p',{class:'evi',text:q.c}),h('div',{class:'qtag',text:'المكان: '+place}),h('div',{class:'qtag',text:'الزمن:'}),eras];
+  if(!qState.done){ kids.push(h('div',null,h('button',{class:'btn',type:'button',id:'qCheck',text:'تحققي',disabled:(qState.gov&&qState.era!==null)?null:'',onclick:qCheck}))); }
+  else{
+    const okG=qState.gov===q.g, okE=qState.era===q.e;
+    kids.push(h('div',{class:'verdict'},h('b',{text:okG&&okE?'أصبتِ. أضاءت '+GEO.g[q.g].ar+' على الخريطة.':(okG?'المكان صحيح، والزمن يحتاج إلى مراجعة.':okE?'الزمن صحيح، والمكان يحتاج إلى مراجعة.':'لم تصيبي هذه المرة.')}),h('p',{text:q.a+' المحافظة: '+GEO.g[q.g].ar+'. الزمن: '+ERAS[q.e]+'.'}),h('p',{class:'src'},'المصدر: ',srcLink(q.src))));
+    kids.push(h('div',{class:'row'},h('button',{class:'btn',type:'button',text:qState.i<Q.length-1?'الدليل التالي':'ابدئي من جديد',onclick:qNext})));
+    if(lit.size===12) kids.push(h('p',{class:'evi',text:'أضأتِ خريطة الأردن كاملة.'}));
+  }
+  const qEl=document.querySelector('.qmap'); if(NARROW.matches) kids.splice(2,0,qEl); else if(qEl.parentElement!==document.querySelector('.quiz')) document.querySelector('.quiz').append(qEl);
+  box.replaceChildren(...kids); qPaint();
+}
+function qCheck(){ const q=Q[qState.i]; qState.done=true; if(qState.gov===q.g&&qState.era===q.e){ lit.add(q.g); mem.set('khayt.lit',[...lit]); if(lit.size>=6) stamp('quiz'); } qRender(); }
+function qNext(){ const end=qState.i>=Q.length-1; qState={i:end?0:qState.i+1,gov:null,era:null,done:false}; if(end&&lit.size===12){lit=new Set();mem.set('khayt.lit',[]);} qRender(); }
+
+/* ========= قطعة تحكي ========= */
+const PIECES=[
+ {k:'dallah',n:'الدلّة',src:'coffee',ch:[
+  {t:'من أنا',x:'أنا الدلّة. لا أُصبّ على عجل. شهدت صلحة بين عشيرتين، حين وُضع الفنجان أمام الضيف ولم يشربه حتى قُضيت حاجته.'},
+  {t:'أين كنت',im:'dallah_place',x:'مكاني قرب النار في بيت الشعر، وفي صدر الديوان حيث يجلس الضيوف. أبقى على الجمر دافئة، فلا يدخل ضيف إلا وأنا جاهزة.'},
+  {t:'كيف أُستخدم',im:'dallah_use',x:'تُغلى القهوة في داخلي مع الهيل. ثم أُصبّ باليد اليمنى، قليلاً في كل فنجان، ويُبدأ بالضيوف وكبار السن. ومن اكتفى هزّ فنجانه.'}]},
+ {k:'mahbash',n:'المهباش',src:'coffee',ch:[
+  {t:'من أنا',x:'أنا المهباش. صوتي أوصل من أي دعوة. إذا دققت القهوة عرف الجيران أن في البيت ضيفاً، فجاؤوا دون أن يناديهم أحد.'},
+  {t:'أين كنت',im:'mahbash_place',x:'مكاني في بيت الشعر قرب الموقد، بجانب الدلال. صنعني نجّار من خشب صلب، وزيّن جسمي بالمسامير النحاسية.'},
+  {t:'كيف أُستخدم',im:'mahbash_use',x:'تُحمّص حبات القهوة على النار، ثم توضع في جوفي. يضرب الرجل بالمدق على جدراني بإيقاع يتوارثه الأبناء، حتى تصير القهوة ناعمة.'}]},
+ {k:'jar',n:'الجرّة',src:'nab',ch:[
+  {t:'من أنا',x:'أنا الجرّة. جئت من طين هذه الأرض، وحملت ماء العين إلى البيت. انكسرت أخواتي، فصارت شظاياهن كتاباً يقرأ فيه علماء الآثار.'},
+  {t:'أين كنت',im:'jar_place',x:'مكاني قرب العين والبئر، وفي زاوية البيت الباردة. مسامي تجعل الماء في داخلي أبرد من الهواء حولي.'},
+  {t:'كيف أُستخدم',im:'jar_use',x:'تملؤني النساء من العين، ويحملنني على الكتف أو الرأس. يُغطّى فمي بقطعة قماش، ويُشرب مني الماء بالفنجان.'}]}
+];
+let P3=null, pSel=0;
+function canvasTex(w,h_,draw){ const c=document.createElement('canvas'); c.width=w;c.height=h_; draw(c.getContext('2d'),w,h_); const t=new THREE.CanvasTexture(c); t.wrapS=THREE.RepeatWrapping; t.encoding=THREE.sRGBEncoding; t.anisotropy=4; return t; }
+function taperTube(curve,seg,rad,r0,r1,bell){
+  const g=new THREE.TubeGeometry(curve,seg,1,rad,false), pos=g.attributes.position, nrm=[], v=new THREE.Vector3();
+  for(let i=0;i<=seg;i++){ const t=i/seg, c=curve.getPointAt(t), r=r0+(r1-r0)*t+(bell&&t>.85?(t-.85)*bell:0);
+    for(let j=0;j<=rad;j++){ const idx=i*(rad+1)+j; v.fromBufferAttribute(pos,idx).sub(c).multiplyScalar(r).add(c); pos.setXYZ(idx,v.x,v.y,v.z); } }
+  g.computeVertexNormals(); return g;
+}
+function lathe(pts,seg){ return new THREE.LatheGeometry(pts.map(p=>new THREE.Vector2(p[0],p[1])),seg||72); }
+function buildDallah(){
+  const G=new THREE.Group();
+  const tex=canvasTex(1024,1024,(c,W,H)=>{ const g=c.createLinearGradient(0,0,0,H); g.addColorStop(0,'#D9AE57'); g.addColorStop(1,'#B07F2F'); c.fillStyle=g; c.fillRect(0,0,W,H);
+    c.strokeStyle='#6E4A17'; c.lineWidth=5; [.30,.34,.56,.60].forEach(y=>{c.beginPath();c.moveTo(0,y*H);c.lineTo(W,y*H);c.stroke();});
+    c.lineWidth=4; for(let i=0;i<32;i++){const x=i*W/32,w=W/32; c.beginPath(); c.moveTo(x,.54*H); c.lineTo(x+w/2,.36*H); c.lineTo(x+w,.54*H); c.stroke();} });
+  const m=new THREE.MeshStandardMaterial({map:tex,metalness:.45,roughness:.32,side:THREE.DoubleSide});
+  const plain=new THREE.MeshStandardMaterial({color:0xC9983F,metalness:.5,roughness:.3,side:THREE.DoubleSide});
+  G.add(new THREE.Mesh(lathe([[0,0],[.74,0],[.82,.05],[.86,.28],[.82,.62],[.62,.9],[.42,1.1],[.33,1.32],[.34,1.5],[.47,1.62],[.5,1.68]]),m));
+  const lid=new THREE.Mesh(lathe([[.5,1.68],[.46,1.74],[.26,1.98],[.1,2.2],[.05,2.26],[.1,2.32],[.1,2.4],[.05,2.46],[0,2.48]]),plain); G.add(lid);
+  const spout=new THREE.CatmullRomCurve3([new THREE.Vector3(.5,.72,0),new THREE.Vector3(.9,.92,0),new THREE.Vector3(1.02,1.42,0),new THREE.Vector3(1.24,1.8,0),new THREE.Vector3(1.6,2.0,0)]);
+  G.add(new THREE.Mesh(taperTube(spout,44,18,.2,.055,.25),plain));
+  const hd=new THREE.CatmullRomCurve3([new THREE.Vector3(-.38,1.44,0),new THREE.Vector3(-.95,1.56,0),new THREE.Vector3(-1.22,1.16,0),new THREE.Vector3(-1.05,.72,0),new THREE.Vector3(-.78,.45,0)]);
+  G.add(new THREE.Mesh(new THREE.TubeGeometry(hd,44,.055,12,false),plain));
+  G.position.y=-1.2; return G;
+}
+function buildMahbash(){
+  const G=new THREE.Group();
+  const tex=canvasTex(1024,1024,(c,W,H)=>{ c.fillStyle='#6B4023'; c.fillRect(0,0,W,H);
+    for(let i=0;i<220;i++){ c.strokeStyle=`rgba(${30+Math.random()*50},${14+Math.random()*25},8,.28)`; c.lineWidth=1+Math.random()*2.5; const x=Math.random()*W; c.beginPath(); c.moveTo(x,0); c.bezierCurveTo(x+18,H*.3,x-18,H*.7,x+6,H); c.stroke(); }
+    c.strokeStyle='#E0BC73'; c.lineWidth=5;
+    [[.25,.40],[.60,.75]].forEach(([a,b])=>{ for(let i=0;i<20;i++){const x=i*W/20,w=W/20; c.beginPath(); c.moveTo(x,(a+b)/2*H); c.lineTo(x+w/2,a*H); c.lineTo(x+w,(a+b)/2*H); c.lineTo(x+w/2,b*H); c.closePath(); c.stroke();} c.beginPath();c.moveTo(0,a*H-8);c.lineTo(W,a*H-8);c.moveTo(0,b*H+8);c.lineTo(W,b*H+8);c.stroke(); }); });
+  const m=new THREE.MeshStandardMaterial({map:tex,metalness:.02,roughness:.62,side:THREE.DoubleSide});
+  G.add(new THREE.Mesh(lathe([[0,0],[.62,0],[.66,.06],[.54,.22],[.42,.45],[.40,.68],[.46,.9],[.6,1.3],[.72,1.72],[.75,1.86],[.68,1.9],[.46,1.8],[.24,1.0],[0,.9]]),m));
+  const wood=new THREE.MeshStandardMaterial({color:0x4A2C17,roughness:.6});
+  const pestle=new THREE.Mesh(lathe([[0,0],[.13,0],[.16,.08],[.12,.25],[.07,.4],[.06,1.5],[.08,2.0],[.1,2.08],[.0,2.14]],28),wood);
+  pestle.position.set(.05,1.0,0); pestle.rotation.z=-.42; G.add(pestle);
+  G.position.y=-1.3; return G;
+}
+function buildJar(){
+  const G=new THREE.Group();
+  const tex=canvasTex(1024,1024,(c,W,H)=>{ c.fillStyle='#B97B4C'; c.fillRect(0,0,W,H);
+    for(let i=0;i<1400;i++){ c.fillStyle=`rgba(${70+Math.random()*80},${40+Math.random()*40},20,.09)`; c.fillRect(Math.random()*W,Math.random()*H,2+Math.random()*7,2); }
+    c.strokeStyle='#3C2416'; c.lineWidth=6; [.42,.46,.60,.64].forEach(y=>{c.beginPath();c.moveTo(0,y*H);c.lineTo(W,y*H);c.stroke();});
+    c.fillStyle='#3C2416'; for(let i=0;i<22;i++){const x=i*W/22,w=W/22;c.beginPath();c.moveTo(x+w*.1,.585*H);c.lineTo(x+w/2,.475*H);c.lineTo(x+w*.9,.585*H);c.closePath();c.fill();} });
+  const m=new THREE.MeshStandardMaterial({map:tex,metalness:0,roughness:.86,side:THREE.DoubleSide});
+  G.add(new THREE.Mesh(lathe([[0,0],[.34,0],[.42,.06],[.68,.5],[.88,1.08],[.84,1.5],[.56,1.86],[.3,2.04],[.27,2.24],[.36,2.36],[.32,2.4],[.24,2.26],[.2,2.0],[0,1.95]]),m));
+  const clay=new THREE.MeshStandardMaterial({color:0xB17647,roughness:.85});
+  [-1,1].forEach(s=>{ const c=new THREE.CatmullRomCurve3([new THREE.Vector3(s*.28,2.16,0),new THREE.Vector3(s*.72,2.2,0),new THREE.Vector3(s*.86,1.88,0),new THREE.Vector3(s*.76,1.6,0)]); G.add(new THREE.Mesh(new THREE.TubeGeometry(c,28,.06,10,false),clay)); });
+  G.position.y=-1.2; return G;
+}
+function init3D(){
+  const box=$('viewer');
+  if(typeof THREE==='undefined'){ box.querySelector('.hint').textContent='تعذّر تحميل المجسّم على هذا الجهاز. النص يبقى متاحاً.'; return; }
+  let r; try{ r=new THREE.WebGLRenderer({antialias:true,alpha:true,preserveDrawingBuffer:false}); }catch(e){ box.querySelector('.hint').textContent='هذا الجهاز لا يعرض المجسّمات. النص يبقى متاحاً.'; return; }
+  r.outputEncoding=THREE.sRGBEncoding; r.setPixelRatio(Math.min(devicePixelRatio||1,2)); box.prepend(r.domElement);
+  const scene=new THREE.Scene(), cam=new THREE.PerspectiveCamera(32,1,.1,50); cam.position.set(0,.5,7.4); cam.lookAt(0,.05,0);
+  scene.add(new THREE.HemisphereLight(0xFFF3DC,0x9A7B52,.85));
+  const k=new THREE.DirectionalLight(0xFFFFFF,1.25); k.position.set(3,5,4); scene.add(k);
+  const f=new THREE.DirectionalLight(0xFFE2BC,.55); f.position.set(-4,1.5,2); scene.add(f);
+  const shadowTex=canvasTex(256,256,(c,W)=>{ const g=c.createRadialGradient(W/2,W/2,6,W/2,W/2,W/2); g.addColorStop(0,'rgba(50,30,15,.42)'); g.addColorStop(1,'rgba(50,30,15,0)'); c.fillStyle=g; c.fillRect(0,0,W,W); });
+  const sh=new THREE.Mesh(new THREE.PlaneGeometry(3.8,3.8),new THREE.MeshBasicMaterial({map:shadowTex,transparent:true,depthWrite:false})); sh.rotation.x=-Math.PI/2; sh.position.y=-1.3; scene.add(sh);
+  const models={dallah:buildDallah(),mahbash:buildMahbash(),jar:buildJar()};
+  const root=new THREE.Group(); scene.add(root); for(const k2 in models){ models[k2].visible=false; root.add(models[k2]); }
+  let rotY=.55, rotX=.06, vel=.0035, drag=null, visible=true;
+  const size=()=>{ const w=box.clientWidth,h2=box.clientHeight; r.setSize(w,h2,false); cam.aspect=w/h2; cam.updateProjectionMatrix(); };
+  new ResizeObserver(size).observe(box); size();
+  box.addEventListener('pointerdown',e=>{ drag={x:e.clientX,y:e.clientY}; box.setPointerCapture(e.pointerId); box.style.cursor='grabbing'; });
+  box.addEventListener('pointermove',e=>{ if(!drag)return; rotY+=(e.clientX-drag.x)*.011; rotX=Math.max(-.4,Math.min(.5,rotX+(e.clientY-drag.y)*.005)); drag={x:e.clientX,y:e.clientY}; });
+  const up=()=>{ drag=null; box.style.cursor='grab'; }; box.addEventListener('pointerup',up); box.addEventListener('pointercancel',up);
+  new IntersectionObserver(es=>{ visible=es[0].isIntersecting; }).observe(box);
+  const draw=()=>{ root.rotation.set(rotX,rotY,0); r.render(scene,cam); };
+  (function loop(){ requestAnimationFrame(loop); if(!visible)return; if(!drag&&!REDUCED) rotY+=vel; draw(); })();
+  P3={show(k3){ for(const m2 in models) models[m2].visible=m2===k3; draw(); }};
+  P3.show(PIECES[pSel].k);
+}
+let pFilm=null, pCh=0, pPlaying=false; const pAudio=new Audio(); pAudio.preload='auto';
+function pShow(c,dur){
+  pCh=c; const P=PIECES[pSel], ch=P.ch[c]; $('pLine').textContent=ch.x; $('pLine').classList.remove('fade'); void $('pLine').offsetWidth; $('pLine').classList.add('fade');
+  if(ch.im) pFilm.show(imgFor(ch.im),(dur||16)+2); else { pFilm.clear(); }
+  $('viewer').querySelector('.hint').hidden=!!ch.im;
+  [...$('pCards').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===c));
+  [...$('pBeats').children].forEach((b,j)=>{ b.firstChild.style.transform=j<c?'scaleX(1)':'scaleX(0)'; });
+}
+function pSelect(i){
+  stopPiece(); pSel=i; const P=PIECES[i]; [...$('pTabs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+  $('pSrc').replaceChildren('مرجع: ',srcLink(P.src));
+  $('pBeats').replaceChildren(...P.ch.map((c,j)=>{ const e=h('i',{style:`flex-basis:0;flex-grow:${DUR[P.k+j]||15}`}); e.append(h('b')); return e; }));
+  $('pCards').replaceChildren(...P.ch.map((c,j)=>h('button',{class:'pcard',type:'button','aria-pressed':j===0,onclick(){ if(pPlaying) pPlay(j); else pShow(j); }},h('b',{text:c.t}),h('span',{text:c.x}))));
+  pShow(0); P3&&P3.show(P.k);
+  P.ch.forEach(c=>{ if(c.im){ const im=new Image(); im.src='img/'+c.im+'.webp'; } });
+}
+function pPlay(c){
+  vid.pause(); const P=PIECES[pSel]; pPlaying=true; $('pPlay').textContent='أوقفي الصوت';   pShow(c,DUR[P.k+c]); pAudio.src='audio/'+P.k+c+'.mp3'; pAudio.play().catch(e=>{ if(e&&e.name==='AbortError')return; stopPiece(); toast('تعذّر تشغيل الصوت. تحققي من الاتصال وحاولي مرة أخرى.'); });
+  pAudio.onended=()=>{ if(c<2) pPlay(c+1); else { stopPiece(true); stamp('piece'); } };
+}
+function stopPiece(done){ pPlaying=false; pAudio.pause(); pAudio.onended=null; $('pPlay').textContent=done?'استمعي مرة أخرى':'استمعي إليها'; }
+pAudio.addEventListener('timeupdate',()=>{ const b=$('pBeats').children[pCh]; if(b&&pAudio.duration) b.firstChild.style.transform=`scaleX(${pAudio.currentTime/pAudio.duration})`; });
+$('pPlay').onclick=()=>{ if(pPlaying) stopPiece(); else pPlay(pCh===2?0:pCh); };
+PIECES.forEach((p,i)=>$('pTabs').append(h('button',{class:'tab',type:'button',text:p.n,onclick(){pSelect(i);}})));
+
+/* ========= أدوات الغرزة ========= */
+const N=11;
+function drawTile(ctx,cells,x,y,c){ for(let j=0;j<N;j++)for(let i=0;i<N;i++){ const v=+cells[j*N+i]; if(!v)continue; if(c<2.2){ctx.fillStyle=THREADS[v]||THREADS[1]; ctx.fillRect(x+i*c,y+j*c,c,c);} else xStitch(ctx,x+i*c,y+j*c,c,THREADS[v]||THREADS[1]); } }
+function tpl(fn){ let s=''; for(let y=0;y<N;y++)for(let x=0;x<N;x++) s+=fn(x-5,y-5,Math.abs(x-5),Math.abs(y-5)); return s; }
+const TPL={
+ 'نجمة':tpl((x,y,a,b)=>(a===b&&a<=4)?1:(a+b===5?3:((a===0&&b<=5)||(b===0&&a<=5)?1:0))),
+ 'معيّن':tpl((x,y,a,b)=>a+b===5?1:a+b===3?4:a+b===1?3:a+b===0?1:0),
+ 'شجرة':tpl((x,y,a,b)=>a===0?4:((y<=2&&(a===-y+2||a===-y+1)&&a<=4)?4:(y>=3&&a===y-3&&a<=2?2:0))),
+ 'سلسلة':tpl((x,y,a,b)=>(a+b===5||a+b===4)?1:(a===b&&a===1?3:0))
+};
+const padState={cells:TPL['نجمة'].split('').map(Number),color:1,mirror:true,drag:false};
+const validCells=s=>typeof s==='string'&&/^[0-6]{121}$/.test(s);
+function renderPad(){
+  const cv=$('stitchPad'), c=cv.getContext('2d'), s=cv.width/N;
+  c.fillStyle='#241A16'; c.fillRect(0,0,cv.width,cv.width);
+  c.fillStyle='#4a382d'; for(let j=0;j<=N;j++)for(let i=0;i<=N;i++) c.fillRect(i*s-1,j*s-1,2.4,2.4);
+  drawTile(c,padState.cells.join(''),0,0,s);
+}
+function paint(e){
+  const cv=$('stitchPad'), r=cv.getBoundingClientRect();
+  const i=Math.floor((e.clientX-r.left)/r.width*N), j=Math.floor((e.clientY-r.top)/r.height*N);
+  if(i<0||j<0||i>=N||j>=N) return;
+  const set=(a,b)=>{padState.cells[b*N+a]=padState.color;};
+  set(i,j); if(padState.mirror){ set(N-1-i,j); set(i,N-1-j); set(N-1-i,N-1-j); } renderPad();
+}
+(function(){
+  const pad=$('stitchPad');
+  pad.addEventListener('pointerdown',e=>{ padState.drag=true; pad.setPointerCapture(e.pointerId); paint(e); });
+  pad.addEventListener('pointermove',e=>{ if(padState.drag) paint(e); });
+  pad.addEventListener('pointerup',()=>padState.drag=false); pad.addEventListener('pointercancel',()=>padState.drag=false);
+  const names=['ممحاة','أحمر','برتقالي','ذهبي','أخضر','أزرق','رملي'];
+  THREADS.forEach((col,i)=>{ const b=h('button',{class:'swatch',type:'button','aria-label':names[i],'aria-pressed':i===1,title:names[i],style:`background:${col||'#241A16'}`,onclick(){ padState.color=i; [...$('swatches').children].forEach((x,j)=>x.setAttribute('aria-pressed',j===i)); }}); $('swatches').append(b); });
+  for(const k in TPL) $('tpls').append(h('button',{class:'tab',type:'button',text:k,style:'font-size:13.5px;padding:4px 10px',onclick(){padState.cells=TPL[k].split('').map(Number);renderPad();}}));
+  $('mirror').addEventListener('change',e=>padState.mirror=e.target.checked);
+  $('clearPad').onclick=()=>{padState.cells=Array(121).fill(0);renderPad();};
+  renderPad();
+})();
+
+/* ========= الطبقة المشتركة ========= */
+const Data={db:null,user:null,dl:null,assets:null,canWrite:null,canEdit:false,stitches:[],fazaa:[],museum:[],photos:[],memories:[],progress:[],ready:false,
+  local:{stitches:mem.get('khayt.stitches',[]),fazaa:mem.get('khayt.fazaa',[]),museum:mem.get('khayt.museum',[]),memories:mem.get('khayt.memories',[])}};
+const clean=(s,n)=>String(s==null?'':s).slice(0,n);
+const newId=p=>p+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+function statusLine(){
+  const shared=!!(Data.db&&Data.canWrite!==false);
+  const txt=!Data.db?'تُحفظ مساهماتك على هذا الجهاز':shared?'متصل بالسجل المشترك':'يمكنك القراءة، ومساهماتك تُحفظ على جهازك';
+  ['gStatus','fStatus','museumStatus'].forEach(id=>{ $(id).textContent=txt; $(id).classList.toggle('on',shared); });
+  $('teacher').hidden=!(Data.db&&Data.canEdit); renderPending();
+  $('mPhotoWrap').hidden=!(Data.assets&&Data.canWrite!==false); $('mSave').hidden=!Data.dl; if(cardArgs) setCard(...cardArgs);
+}
+function encodeCode(o){ const b=new TextEncoder().encode(JSON.stringify(o)); let s=''; b.forEach(x=>s+=String.fromCharCode(x)); return 'KH1.'+btoa(s).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''); }
+function decodeCode(t){ t=String(t).trim(); if(!t.startsWith('KH1.'))throw 0; const s=atob(t.slice(4).replace(/-/g,'+').replace(/_/g,'/')); return JSON.parse(new TextDecoder().decode(Uint8Array.from(s,c=>c.charCodeAt(0)))); }
+function showCode(boxId,code){
+  const box=$(boxId), inner=h('code',{text:code});
+  const b=h('button',{class:'btn ghost small',type:'button',text:'انسخي الرمز',onclick(){ const ok=()=>b.textContent='نُسخ الرمز'; const fb=()=>{ const r=document.createRange(); r.selectNodeContents(inner); const sel=getSelection(); sel.removeAllRanges(); sel.addRange(r); b.textContent='حددي النص وانسخيه'; }; if(navigator.clipboard&&navigator.clipboard.writeText) navigator.clipboard.writeText(code).then(ok,fb); else fb(); }});
+  box.replaceChildren(h('p',{class:'note',text:'أرسلي هذا الرمز إلى معلمتك لتضيف مساهمتك إلى السجل المشترك.'}),inner,h('div',null,b)); box.hidden=false;
+}
+async function saveShared(coll,id,doc){
+  if(Data.db&&Data.canWrite!==false){
+    try{ await Data.db.collection(coll).doc(id).set(doc); return true; }
+    catch(e){ if(e&&e.code==='invalid_argument'&&Data.canWrite===null){ Data.canWrite=false; statusLine(); } return false; }
+  }
+  return false;
+}
+function saveLocal(coll,doc){ Data.local[coll]=[...Data.local[coll],doc].slice(-30); mem.set('khayt.'+coll,Data.local[coll]); }
+function subscribe(coll,render){
+  const timer=setTimeout(()=>{ ['gStatus','fStatus','museumStatus'].forEach(i=>{ if(!Data.ready) $(i).textContent='لم يصل السجل المشترك بعد'; }); },10000);
+  Data.db.collection(coll).orderBy('createdAt').limit(600).onSnapshot(snap=>{
+    if(!snap.metadata.fromCache){ clearTimeout(timer); Data.ready=true; statusLine(); }
+    Data[coll]=snap.docs.map(d=>({id:d.id,...d.data()})); render();
+  },()=>{ clearTimeout(timer); statusLine(); });
+}
+async function initCaps(){
+  if(!window.claude||!claude.use) { statusLine(); return; }
+  statusLine();
+  const [db,user,dl,assets]=await Promise.all(['db','user','downloads','assets'].map(n=>claude.use(n).catch(()=>null)));
+  Data.db=db; Data.user=user; Data.dl=dl; Data.assets=assets;
+  if(user){ try{ Data.canWrite=await user.can('data.write'); }catch(e){} try{ Data.canEdit=await user.canEdit(); }catch(e){} }
+  else if(db) Data.canWrite=null;
+  statusLine();
+  if(db){ subscribe('stitches',()=>{Data.sl=(Data.sl||0)+1;renderGown();renderClasses();renderMyPiece();}); subscribe('fazaa',()=>{renderFazaa();renderClasses();}); subscribe('memories',()=>{renderMem();renderPending();renderClasses();}); subscribe('progress',renderClasses); subscribe('museum',renderShelf); subscribe('photos',()=>{ if(cardArgs) setCard(...cardArgs); renderShelf();  }); }
+}
+
+/* ========= الثوب المشترك ========= */
+const GMAX=100, GW=1100, GH=1290, GT=46;
+/* مئة موضع: الصدر، ثم الكمّان، ثم جانبا الثوب، ثم الذيل */
+const GSLOTS=(function(){
+  const out=[], T=GT;
+  const chest=[]; for(let r=0;r<4;r++)for(let c=0;c<5;c++) chest.push({cx:550-2*T+c*T,cy:193+r*T,rot:0}); chest.sort((a,b)=>Math.hypot(a.cx-550,a.cy-262)-Math.hypot(b.cx-550,b.cy-262)); out.push(...chest);
+  const rot=15*Math.PI/180;
+  for(let c=0;c<5;c++)for(let r=0;r<2;r++)for(const sd of[1,-1]){ const dx=(c-2)*T, dy=(r-.5)*T; const X=dx*Math.cos(rot)-dy*Math.sin(rot), Y=dx*Math.sin(rot)+dy*Math.cos(rot); out.push({cx:550+sd*(310+X),cy:252+Y,rot:sd*rot}); }
+  for(let r=0;r<9;r++)for(let c=0;c<2;c++)for(const sd of[1,-1]) out.push({cx:550+sd*(116+c*T),cy:583+r*T,rot:0});
+  const hem=[]; for(let r=0;r<2;r++)for(let c=0;c<12;c++) hem.push({cx:550-5.5*T+c*T,cy:1072+r*T,rot:0}); hem.sort((a,b)=>Math.abs(a.cx-550)-Math.abs(b.cx-550)); out.push(...hem);
+  return out;
+})();
+const normName=t=>String(t||'').normalize('NFKC').replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').replace(/\s+/g,'').toLowerCase();
+const nameKey=(f,a)=>normName(f)+'|'+normName(a);
+function hashId(t){ let h1=0x811c9dc5,h2=0x1b873593; for(let i=0;i<t.length;i++){ const c=t.charCodeAt(i); h1=Math.imul(h1^c,16777619); h2=Math.imul(h2+c,2654435761); } return 's'+(h1>>>0).toString(36)+(h2>>>0).toString(36); }
+const validStitch=x=>x&&validCells(x.cells)&&typeof x.first==='string'&&typeof x.father==='string';
+const displayName=it=>clean(it.first,20)+' '+clean(it.father,20);
+function allStitches(){ const shared=Data.stitches.filter(validStitch), keys=new Set(shared.map(x=>nameKey(x.first,x.father))); const seen=new Set(), uniq=[]; shared.forEach(x=>{ const k=nameKey(x.first,x.father); if(!seen.has(k)){ seen.add(k); uniq.push(x); } }); const local=Data.local.stitches.filter(validStitch).filter(l=>!keys.has(nameKey(l.first,l.father))).map(l=>({...l,mine:true})); return [...uniq,...local].slice(0,GMAX); }
+function thobPath(c){
+  c.beginPath(); c.moveTo(490,86); c.bezierCurveTo(510,124,590,124,610,86);
+  c.bezierCurveTo(690,84,850,128,1052,216); c.quadraticCurveTo(1064,224,1058,238);
+  c.lineTo(1010,428); c.quadraticCurveTo(1004,442,990,438); c.bezierCurveTo(900,410,810,392,738,398);
+  c.bezierCurveTo(738,470,738,510,742,560); c.bezierCurveTo(780,800,850,1060,890,1216); c.quadraticCurveTo(720,1262,550,1262); c.quadraticCurveTo(380,1262,210,1216);
+  c.bezierCurveTo(250,1060,320,800,358,560); c.bezierCurveTo(362,510,362,470,362,398); c.bezierCurveTo(290,392,200,410,110,438); c.quadraticCurveTo(96,442,90,428);
+  c.lineTo(42,238); c.quadraticCurveTo(36,224,48,216); c.bezierCurveTo(250,128,410,84,490,86); c.closePath();
+}
+function stitchRun(c,pts,col,size,step){
+  step=step||size; for(let i=0;i<pts.length-1;i++){ const [x0,y0]=pts[i],[x1,y1]=pts[i+1], L=Math.hypot(x1-x0,y1-y0), n=Math.max(1,Math.floor(L/step)); for(let k=0;k<n;k++){ const t=k/n; xStitch(c,x0+(x1-x0)*t-size/2,y0+(y1-y0)*t-size/2,size,col); } }
+}
+function bezPts(p0,p1,p2,p3,n){ const o=[]; for(let i=0;i<=n;i++){ const t=i/n,u=1-t; o.push([u*u*u*p0[0]+3*u*u*t*p1[0]+3*u*t*t*p2[0]+t*t*t*p3[0],u*u*u*p0[1]+3*u*u*t*p1[1]+3*u*t*t*p2[1]+t*t*t*p3[1]]); } return o; }
+const G_GOLD='#D9B14A';
+function drawMotif(c,cx,cy,sz,col,col2){ for(let j=-5;j<=5;j++)for(let i=-5;i<=5;i++){ const a=Math.abs(i),b=Math.abs(j); const on=a+b===5||(a+b===2)||(a+b===0); if(on) xStitch(c,cx+i*sz-sz/2,cy+j*sz-sz/2,sz,(a+b===5)?col:col2); } }
+const gownImg=new Image(); gownImg.src='img/gown.webp'; gownImg.onload=()=>renderGown();
+let gownMap=[];
+function renderGown(){
+  const items=allStitches(), cv=$('gown'), W=Math.min(cv.parentElement.clientWidth||640,720), dpr=Math.min(devicePixelRatio||1,2), px=Math.round(W*dpr);
+  if(cv.width!==px){ cv.width=px; cv.height=Math.round(px*GH/GW); cv.style.aspectRatio=`${GW}/${GH}`; }
+  const c=cv.getContext('2d'); c.clearRect(0,0,cv.width,cv.height); if(gownImg.complete&&gownImg.naturalWidth) c.drawImage(gownImg,0,0,cv.width,cv.height);
+  const sc=px/GW; c.save(); c.scale(sc,sc); gownMap=[];
+  GSLOTS.forEach((o,i)=>{ if(i<items.length) return; c.save(); c.translate(o.cx,o.cy); c.rotate(o.rot); c.strokeStyle='rgba(216,174,69,.22)'; c.lineWidth=.8; c.strokeRect(-GT/2+2.5,-GT/2+2.5,GT-5,GT-5); c.beginPath(); c.moveTo(0,-8); c.lineTo(8,0); c.lineTo(0,8); c.lineTo(-8,0); c.closePath(); c.strokeStyle='rgba(216,174,69,.32)'; c.stroke(); c.restore(); });
+  items.forEach((it,i)=>{ const o=GSLOTS[i]; c.save(); c.translate(o.cx,o.cy); c.rotate(o.rot); c.fillStyle='#14100F'; c.fillRect(-GT/2,-GT/2,GT,GT); drawTile(c,it.cells,-GT/2+.8,-GT/2+.8,(GT-1.6)/N); if(it.mine){ c.strokeStyle=G_GOLD; c.lineWidth=2; c.strokeRect(-GT/2+1,-GT/2+1,GT-2,GT-2); } c.restore(); gownMap.push({o,it}); });
+  const done=items.length>=GMAX; check100(items.length);
+  if(done){ c.font='700 40px "El Messiri",Tahoma,sans-serif'; c.textAlign='center'; c.direction='rtl'; c.fillStyle=G_GOLD; c.fillText('اكتمل الثوب',550,1018); }
+  c.restore();
+  const mine=items.filter(i=>i.mine).length;
+  $('gCount').textContent=done?'100 من 100 قطعة':`${items.length} من 100 قطعة`+(mine?` (${mine} على جهازك)`:'');
+  $('gBar').style.width=items.length+'%'; $('gDone').hidden=!done;
+  $('addStitch').disabled=done; if(done) $('addStitch').textContent='اكتمل الثوب';
+  $('names').replaceChildren(...items.map(it=>h('button',{type:'button',text:`${displayName(it)} · ${clean(it.grade,14)}`,onclick(){showStitch(it);}})));
+}
+function drawCell(c,x,y,s,col){ if(s<3){c.fillStyle=col;c.fillRect(x,y,s,s);} else xStitch(c,x,y,s,col); }
+function showStitch(it){
+  $('gCard').classList.add('has');
+  const g=$('gThumb').getContext('2d'); g.clearRect(0,0,88,88); g.fillStyle='#241A16'; g.fillRect(0,0,88,88); drawTile(g,it.cells,0,0,8);
+  $('gWho').textContent=displayName(it)+' · الصف '+clean(it.grade,14); $('gWhat').textContent=clean(it.story,120)||'لم تكتب حكاية بعد.';
+  const old=$('gCard').querySelector('.mini'); old&&old.remove();
+  if(Data.canEdit&&it.id&&!it.mine) $('gCard').lastElementChild.append(confirmDelete('stitches',it.id));
+}
+function confirmDelete(coll,id){ const b=h('button',{class:'mini',type:'button',text:'احذفي'}); let armed=false; b.onclick=async()=>{ if(!armed){armed=true;b.textContent='اضغطي مرة أخرى للتأكيد';return;} try{ await Data.db.collection(coll).doc(id).delete(); b.textContent='حُذف'; }catch(e){ b.textContent='تعذّر الحذف'; } }; return b; }
+$('gown').addEventListener('click',e=>{ const cv=$('gown'), r=cv.getBoundingClientRect(), x=(e.clientX-r.left)/r.width*GW, y=(e.clientY-r.top)/r.height*GH;
+  let hit=null; GSLOTS.forEach((o,i)=>{ const dx=x-o.cx,dy=y-o.cy, a=-o.rot, X=dx*Math.cos(a)-dy*Math.sin(a), Y=dx*Math.sin(a)+dy*Math.cos(a); if(Math.abs(X)<=GT/2&&Math.abs(Y)<=GT/2) hit=i; });
+  if(hit===null) return; const m=gownMap[hit]; if(m) showStitch(m.it); else { $('gWho').textContent='قطعة تنتظر صاحبتها'; $('gWhat').textContent=`هذا الموضع رقم ${hit+1} من 100.`; const o=$('gCard').querySelector('.mini'); o&&o.remove(); } });
+$('addStitch').onclick=async()=>{
+  const cells=padState.cells.join(''), first=$('sFirst').value.trim(), father=$('sFather').value.trim(), grade=$('sGrade').value, msg=$('sMsg'), word=/^[\p{L}\p{M}]{2,20}$/u;
+  $('sCode').hidden=true;
+  if(!/[1-6]/.test(cells)){ msg.textContent='طرّزي مربعاً واحداً على الأقل.'; return; }
+  if(!word.test(first)){ msg.textContent='اكتبي اسمك الأول كلمة واحدة.'; $('sFirst').focus(); return; }
+  if(!word.test(father)){ msg.textContent='اكتبي اسم الأب كلمة واحدة.'; $('sFather').focus(); return; }
+  if(!grade){ msg.textContent='اختاري صفك.'; $('sGrade').focus(); return; }
+  const items=allStitches(), key=nameKey(first,father);
+  if(items.length>=GMAX){ msg.textContent='اكتمل الثوب بمئة قطعة.'; return; }
+  if(items.some(i=>nameKey(i.first,i.father)===key)){ msg.textContent=`الاسم ${first} ${father} له قطعة في الثوب، ولكل اسم قطعة واحدة.`; return; }
+  const id=hashId(key), doc={cells,first,father,grade,story:clean($('sStory').value.trim(),120),createdAt:Date.now()}, btn=$('addStitch'); btn.disabled=true;
+  if(Data.db&&Data.canWrite!==false){ try{ const ex=await Data.db.collection('stitches').doc(id).get(); if(ex.exists){ btn.disabled=false; msg.textContent=`الاسم ${first} ${father} له قطعة في الثوب، ولكل اسم قطعة واحدة.`; return; } }catch(e){} }
+  const ok=await saveShared('stitches',id,doc); btn.disabled=false;
+  if(ok) msg.textContent='أضيفت قطعتك إلى الثوب المشترك.';
+  else { saveLocal('stitches',{id,...doc}); msg.textContent='أضيفت قطعتك إلى الثوب على جهازك.'; showCode('sCode',encodeCode({k:'stitches',cells,first,father,grade,story:doc.story})); }
+  mem.set('khayt.my',{key,first,father,grade,cells,story:doc.story}); stamp('stitch'); $('sStory').value=''; if(!ok) renderGown(); showStitch({...doc,id}); renderMyPiece(); zoomMyPiece();
+};
+
+/* ========= سجل الفزعة ========= */
+const FEX=[{kind:'فزعة',text:'مثال: انقطعت الكهرباء عن بيت جارتنا المسنّة ليلاً، فبقيت أمي وأنا عندها حتى عادت.',cls:'مثال توضيحي',ex:true},{kind:'مواطنة',text:'مثال: نظّفت مجموعتنا ساحة المدرسة وزرعنا فيها شتلات زيتون.',cls:'مثال توضيحي',ex:true}];
+function renderFazaa(){
+  const shared=Data.fazaa.filter(f=>typeof f.text==='string');
+  const local=Data.local.fazaa.filter(l=>!shared.some(s=>s.id===l.id)).map(l=>({...l,mine:true}));
+  const all=[...shared,...local].sort((a,b)=>(b.createdAt||0)-(a.createdAt||0));
+  $('fCount').textContent=all.length?`${all.length} موقف موثق`:'السجل ينتظر موقفه الأول';
+  const rows=(all.length?all:FEX).map(f=>{
+    const meta=h('div',{class:'m'},h('span',{text:f.ex?clean(f.cls,20):(clean(f.cls,20)?'الصف '+clean(f.cls,20):'')}));
+    if(f.createdAt) meta.append(h('span',{text:new Date(f.createdAt).toLocaleDateString('ar-JO',{day:'numeric',month:'long',year:'numeric'})}));
+    if(f.mine) meta.append(h('span',{text:'على جهازك'}));
+    if(Data.canEdit&&f.id&&!f.mine) meta.append(confirmDelete('fazaa',f.id));
+    return h('div',{class:'entry'},h('div',{class:'stamp',text:clean(f.kind,14)}),h('div',null,h('p',{class:'t',text:clean(f.text,240)}),meta));
+  });
+  $('fList').replaceChildren(...rows);
+}
+$('fForm').addEventListener('submit',async e=>{
+  e.preventDefault(); const text=$('fText').value.trim(); if(!text)return;
+  const doc={id:newId('f'),kind:$('fKind').value,text:clean(text,240),cls:clean($('fClass').value.trim(),20),createdAt:Date.now()};
+  $('fCode').hidden=true;
+  const ok=await saveShared('fazaa',doc.id,{kind:doc.kind,text:doc.text,cls:doc.cls,createdAt:doc.createdAt});
+  if(ok) $('fMsg').textContent='دُوّن الموقف في السجل المشترك.';
+  else{ saveLocal('fazaa',doc); $('fMsg').textContent='دُوّن الموقف على جهازك.'; showCode('fCode',encodeCode({k:'fazaa',kind:doc.kind,text:doc.text,cls:doc.cls})); }
+  $('fText').value=''; stamp('fazaa'); renderFazaa(); renderClasses();
+});
+
+/* ========= المتحف ========= */
+const MEX=[
+ {id:'ex-ain',title:'تماثيل عين غزال',by:'نحو 6500 ق.م · قرب عمّان',photoSc:'ain6',story:'تماثيل من الجص الجيري فوق حزم القصب، عُثر عليها عام 1985. نُقلت إلى مختبرات سميثسونيان للترميم سبع سنوات، ثم عادت إلى الأردن للعرض في متحف الآثار على جبل القلعة.',src:'ain',real:true},
+ {id:'ex-mesha',title:'مسلة ميشع',by:'منتصف القرن 9 ق.م · ذيبان',photoSc:'stele',story:'حجر نقش عليه ملك مؤاب 34 سطراً باللغة المؤابية، يروي حملاته وما شق من طرق وحفر من آبار. عُثر عليها في ذيبان عام 1868، وهي محفوظة اليوم في متحف اللوفر.',src:'mesha',real:true},
+ {id:'ex-nab',title:'فخار نبطي رقيق',by:'الأنباط · البترا',photoSc:'bowl',story:'أوانٍ رقيقة الجدران مزينة بزخارف نباتية مرسومة، صنعها الأنباط من طين محلي مائل إلى الوردي. انتشرت في العالم اليوناني الروماني، وتدل كثرة كسرها على استخدامها اليومي.',src:'nab',real:true},
+ {id:'ex-coffee',title:'دلّة القهوة العربية',by:'تراث حي · الأردن',photoSc:'dallah_use',story:'أدرجت اليونسكو القهوة العربية رمزاً للكرم في قائمة التراث غير المادي، والأردن من الدول المشاركة في الملف. تُصب باليد اليمنى، ويُبدأ بكبار السن والضيوف.',src:'coffee',real:true}
+];
+function allPieces(){ const s=Data.museum.filter(p=>typeof p.title==='string'); const l=Data.local.museum.filter(x=>!s.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
+function pieceThumb(id){ const c=h('canvas',{width:400,height:300,class:'pic','aria-hidden':'true'}); const g=c.getContext('2d'); g.fillStyle='#241A16'; g.fillRect(0,0,400,300); const k=Object.keys(TPL); let n=0; for(const ch of String(id)) n=(n*31+ch.charCodeAt(0))%997; const cells=TPL[k[n%k.length]], t=66; for(let y=0;y<5;y++)for(let x=0;x<7;x++) drawTile(g,cells,x*t-31,y*t-15,t/N); return c; }
+const assetOk=id=>typeof id==='string'&&/^[0-9a-f]{32}$/.test(id);
+const pieceImg=p=>p.photoSc?imgFor(p.photoSc):(assetOk(p.photo)?'/_blob/'+p.photo:null);
+/* ترميز القطعة داخل الرابط، لتفتح حكايتها حتى لمن لم يسجل الدخول */
+const B32='abcdefghijklmnopqrstuvwxyz234567';
+function packPiece(p){
+  const txt=[clean(p.title,60),clean(p.by,40),clean(p.story,200)].join('\n'); const bytes=[]; for(const ch of txt){ const c=ch.codePointAt(0); if(c<0x80) bytes.push(c); else if(c>=0x600&&c<0x680) bytes.push(0x80+c-0x600); else bytes.push(63); }
+  let bits=0,val=0,out=''; for(const b of bytes){ val=(val<<8)|b; bits+=8; while(bits>=5){ out+=B32[(val>>>(bits-5))&31]; bits-=5; } val&=(1<<bits)-1; } if(bits) out+=B32[(val<<(5-bits))&31]; return out;
+}
+function unpackPiece(sx){ let bits=0,val=0,out=''; for(const ch of sx){ const i=B32.indexOf(ch); if(i<0)continue; val=(val<<5)|i; bits+=5; if(bits>=8){ const b=(val>>>(bits-8))&255; bits-=8; val&=(1<<bits)-1; out+=b<0x80?String.fromCharCode(b):String.fromCharCode(0x600+b-0x80); } } const [title,by,...r]=out.split('\n'); return {title:title||'',by:by||'',story:r.join(' ')}; }
+const pieceUrl=p=>SHARE_URL+'#piece-'+p.id+(p.real?'':'--'+packPiece(p));
+function qrInto(cv,url){
+  if(typeof qrcode==='undefined') return false;
+  const q=qrcode(0,'L'); q.addData(url); q.make(); const n=q.getModuleCount(), s=6, m=3; cv.width=cv.height=(n+m*2)*s; const g=cv.getContext('2d'); g.fillStyle='#fff'; g.fillRect(0,0,cv.width,cv.height); g.fillStyle='#000';
+  for(let r=0;r<n;r++)for(let c=0;c<n;c++) if(q.isDark(r,c)) g.fillRect((c+m)*s,(r+m)*s,s,s); return true;
+}
+function renderShelf(){
+  const list=[...allPieces().slice().reverse(),...MEX];
+  $('shelf').replaceChildren(...list.map(p=>{
+    const src=pieceImg(p), pic=src?h('img',{class:'pic',src,alt:clean(p.title,60),loading:p.photoSc?'eager':'lazy'}):pieceThumb(p.id);
+    const qr=h('canvas',{class:'miniqr','aria-hidden':'true'}); const ok=SHARE_URL&&qrInto(qr,pieceUrl(p));
+    return h('button',{class:'exhibit',type:'button',onclick(){openPiece(p);}},pic,h('span',{class:'cap'},h('span',{class:'ex-tag',text:p.real?'من تراث الأردن':(p.mine?'من الطالبات · على جهازك':'من الطالبات')}),h('h3',{text:clean(p.title,60)}),h('span',{class:'note',text:clean(p.by,40)})),ok?qr:null);
+  }));
+  routePiece();
+}
+function routePiece(){
+  const m=location.hash.match(/^#piece-([a-z0-9-]+?)(?:--([a-z2-7]+))?$/); if(!m||$('pieceDlg').open) return;
+  const f=[...allPieces(),...MEX].find(p=>p.id===m[1]); if(f) openPiece(f); else if(m[2]) openPiece({id:m[1],...unpackPiece(m[2]),fromLink:true});
+}
+function labelCanvas(p,qr){
+  const W=600,H=820,c=h('canvas',{width:W,height:H}),g=c.getContext('2d'); g.fillStyle='#F4ECDC'; g.fillRect(0,0,W,H); g.strokeStyle='#A81E2A'; g.lineWidth=5; g.strokeRect(14,14,W-28,H-28);
+  g.direction='rtl'; g.textAlign='center'; g.fillStyle='#2B1F18'; g.font='700 40px "El Messiri",Tahoma,sans-serif'; g.fillText(clean(p.title,40),W/2,84); g.font='24px "Noto Naskh Arabic",Tahoma,serif'; g.fillStyle='#655141'; g.fillText(clean(p.by,50),W/2,128);
+  g.imageSmoothingEnabled=false; g.drawImage(qr,75,160,450,450); g.fillStyle='#2B1F18'; g.font='28px "Noto Naskh Arabic",Tahoma,serif'; g.fillText('امسحي الرمز لتسمعي حكايتها',W/2,668); g.fillStyle='#A81E2A'; g.font='700 30px "El Messiri",Tahoma,sans-serif'; g.fillText('خيط الحكاية',W/2,752); return c;
+}
+function openPiece(p){
+  noteSeen('pieces',p.id,3,'museum');
+  const dlg=$('pieceDlg'), kids=[], src=pieceImg(p);
+  if(src) kids.push(h('img',{class:'ph',src,alt:clean(p.title,60)}));
+  kids.push(h('h3',{id:'dTitle',text:clean(p.title,60)}),h('p',{class:'note',text:clean(p.by,40)}),h('p',{style:'font-family:var(--voice);font-size:21px;line-height:1.7',text:clean(p.story,500)}));
+  if(p.real) kids.push(h('p',{class:'src'},'المصدر: ',srcLink(p.src),' · الصورة تصوّر فني مولّد بالحاسوب.'));
+  if(SHARE_URL&&!p.fromLink){
+    const cv=h('canvas',{'aria-label':'باركود هذه القطعة'});
+    if(qrInto(cv,pieceUrl(p))){
+      const info=h('div',{style:'display:grid;gap:8px'},h('p',{class:'note',text:'هذا باركود القطعة. اطبعيه وألصقيه بجانبها في المعرض، ويعمل بعد مشاركة رابط المنصة.'}));
+      if(Data.dl) info.append(h('div',null,h('button',{class:'btn small',type:'button',text:'احفظي بطاقة الباركود',onclick(ev){ labelCanvas(p,cv).toBlob(b=>Data.dl.save({filename:`barcode-${p.id}.png`,data:b}).then(()=>{ev.target.textContent='حُفظت البطاقة';}).catch(()=>{ev.target.textContent='لم تُحفظ البطاقة';})); }})));
+      else info.append(h('p',{class:'note',text:'لحفظه، اضغطي عليه مطولاً أو خذي لقطة شاشة.'}));
+      kids.push(h('div',{class:'qr'},cv,info));
+    }
+  }
+  const row=h('div',{class:'row'},h('button',{class:'btn ghost small',type:'button',text:'أغلقي',onclick(){dlg.close();}}));
+  if(Data.canEdit&&!p.real&&!p.mine&&!p.fromLink) row.append(confirmDelete('museum',p.id));
+  kids.push(row);
+  $('dlgBody').replaceChildren(...kids);
+  if(!dlg.open) dlg.showModal();
+}
+$('pieceDlg').addEventListener('click',e=>{ if(e.target===$('pieceDlg')) $('pieceDlg').close(); });
+$('museumForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const doc={id:newId('p'),title:clean($('mTitleIn').value.trim(),60),by:clean($('mByIn').value.trim(),40),story:clean($('mStoryIn').value.trim(),500),createdAt:Date.now()};
+  $('mCode').hidden=true; $('mMsg').textContent='جارٍ الحفظ...';
+  const file=$('mPhotoIn').files[0];
+  if(file&&Data.assets&&Data.canWrite!==false){ try{ const a=await Data.assets.upload(file); doc.photo=a.id; }catch(err){ $('mMsg').textContent='تعذّر رفع الصورة، فحُفظت القطعة دونها.'; } }
+  const {id,...body}=doc; const ok=await saveShared('museum',id,body);
+  if(ok){ $('mMsg').textContent='أضيفت القطعة، وهذا باركودها.'; if(!Data.museum.some(x=>x.id===id)) Data.museum=[...Data.museum,doc]; }
+  else { saveLocal('museum',doc); $('mMsg').textContent='حُفظت القطعة على جهازك، وهذا باركودها.'; showCode('mCode',encodeCode({k:'museum',title:doc.title,by:doc.by,story:doc.story})); }
+  $('museumForm').reset(); stamp('museum'); renderShelf(); openPiece(ok?doc:{...doc,mine:true});
+});
+addEventListener('hashchange',routePiece);
+
+/* ========= لوحة المعلمة ========= */
+$('tAdd').onclick=async()=>{
+  const msg=$('tMsg'); let o; try{ o=decodeCode($('tCode').value); }catch(e){ msg.textContent='الرمز غير صحيح. تأكدي من نسخه كاملاً.'; return; }
+  const now=Date.now(); let coll,doc;
+  if(o.k==='stitches'&&validCells(o.cells)&&o.first&&o.father){ if(allStitches().filter(x=>!x.mine).length>=GMAX){ msg.textContent='اكتمل الثوب بمئة قطعة.'; return; } const key=nameKey(o.first,o.father); if(Data.stitches.some(x=>validStitch(x)&&nameKey(x.first,x.father)===key)){ msg.textContent='هذا الاسم له قطعة في الثوب.'; return; } coll='stitches'; doc={cells:o.cells,first:clean(o.first,20),father:clean(o.father,20),grade:clean(o.grade,14),story:clean(o.story,120),createdAt:now}; var fixedId=hashId(key); }
+  else if(o.k==='fazaa'&&o.text){ coll='fazaa'; doc={kind:clean(o.kind,14),text:clean(o.text,240),cls:clean(o.cls,20),createdAt:now}; }
+  else if(o.k==='memories'&&o.text){ coll='memories'; doc={q:clean(o.q,120),text:clean(o.text,400),who:clean(o.who,20),grade:clean(o.grade,14),gov:clean(o.gov,12),x:+o.x||0,y:+o.y||0,ok:true,createdAt:now}; }
+  else if(o.k==='museum'&&o.title){ coll='museum'; doc={title:clean(o.title,60),by:clean(o.by,40),story:clean(o.story,500),createdAt:now}; }
+  else { msg.textContent='الرمز لا يخص هذه المنصة.'; return; }
+  const ok=await saveShared(coll,(typeof fixedId!=='undefined'&&coll==='stitches')?fixedId:newId('t'),doc);
+  msg.textContent=ok?'أضيفت المساهمة.':'تعذّرت الإضافة. جرّبي مرة أخرى.'; if(ok) $('tCode').value='';
+};
+
+/* ========= الجواز ========= */
+const GRADES=['الأول','الثاني','الثالث','الرابع','الخامس','السادس','السابع','الثامن','التاسع','العاشر','الحادي عشر','الثاني عشر'];
+const STAMPS=[
+ {k:'film_hijaz',n:'سكة الحجاز',t:'شاهدي 50 ثانية من فيلم سكة الحجاز.'},{k:'film_ain',n:'عين غزال',t:'شاهدي 50 ثانية من فيلم تماثيل عين غزال.'},{k:'film_petra',n:'البترا',t:'شاهدي 50 ثانية من فيلم البترا والأنباط.'},{k:'film_state',n:'الاستقلال',t:'شاهدي 50 ثانية من فيلم من الإمارة إلى الاستقلال.'},
+ {k:'map',n:'الخريطة',t:'افتحي معالم المحافظات الـ12 كلها على الخريطة.'},{k:'piece',n:'قطعة تحكي',t:'استمعي إلى حكاية قطعة كاملة حتى آخرها.'},{k:'museum',n:'المتحف',t:'افتحي 3 قطع من المتحف، أو أضيفي قطعة.'},{k:'stitch',n:'غرزة تحكي',t:'أضيفي قطعتك إلى الثوب.'},
+ {k:'grandma',n:'اسألي الجدة',t:'أضيفي جواباً إلى خريطة ذاكرة المدرسة.'},{k:'quiz',n:'التحدي',t:'أضيئي 6 محافظات في تحدي «ماذا تعرفين عن الأردن؟».'},{k:'guess',n:'المعلم',t:'أجيبي 3 إجابات صحيحة في «مين هاد المعلم؟».'},{k:'fazaa',n:'الفزعة',t:'دوّني موقفاً في سجل الفزعة.'}];
+const STAMP_GO={'film_hijaz': 'minute', 'film_ain': 'minute', 'film_petra': 'minute', 'film_state': 'minute', 'map': 'mapch', 'piece': 'piece', 'museum': 'museum', 'stitch': 'stitch', 'grandma': 'grandma', 'quiz': 'quizch', 'guess': 'guess', 'fazaa': 'fazaa'};
+let stampPick=null;
+const Pass=mem.get('khayt.pass',{first:'',father:'',grade:'',stamps:{},seen:{}});
+Pass.stamps=Pass.stamps||{}; Pass.seen=Pass.seen||{};
+const savePass=()=>{ mem.set('khayt.pass',Pass); syncProgress(); };
+let toastT=null;
+function toast(t){ const e=$('toast'); e.textContent=t; e.classList.add('on'); clearTimeout(toastT); toastT=setTimeout(()=>e.classList.remove('on'),3400); }
+function stamp(k){ if(Pass.stamps[k]) return; const S0=STAMPS.find(x=>x.k===k); if(!S0) return; Pass.stamps[k]=Date.now(); savePass(); renderPass(); toast('حصلتِ على ختم: '+S0.n); }
+function noteSeen(group,id,n,k){ const a=new Set(Pass.seen[group]||[]); a.add(id); Pass.seen[group]=[...a]; mem.set('khayt.pass',Pass); if(a.size>=n) stamp(k); }
+const pCount=()=>STAMPS.filter(x=>Pass.stamps[x.k]).length;
+function goStamp(k){ const m=/^film_(.+)$/.exec(k); if(m){ const i=MIN.findIndex(f=>f.k===m[1]); if(i>=0){ vid.pause(); mSel=i; mPart=0; mLoad(false); $('mStart').hidden=false; } } }
+function renderNext(){ const n=pCount(), box=$('pNext'), x=STAMPS.find(y=>y.k===stampPick)||STAMPS.find(y=>!Pass.stamps[y.k]); const bar=h('div',{class:'gbar'},h('i',{style:`width:${n/12*100}%`})); if(!x){ box.replaceChildren(bar,h('p',null,h('b',{text:'أكملتِ الجواز. '}),'شهادتك جاهزة، أصدريها من الأسفل.')); return; } const done=Pass.stamps[x.k]; box.replaceChildren(bar,h('div',{class:'row'},h('p',null,h('b',{text:done?'نلتِ هذا الختم: ':(x.k===stampPick?'مهمة هذا الختم: ':'المهمة التالية: ')}),done?x.n:x.t),done?null:h('a',{class:'btn small',href:'#'+STAMP_GO[x.k],text:'خذيني إليها',onclick(){goStamp(x.k);}}))); }
+function renderPass(){
+  $('pName').textContent=[Pass.first,Pass.father].filter(Boolean).join(' ')||'اكتبي اسمك هنا';
+  $('stamps').replaceChildren(...STAMPS.map(x=>{ const on=Pass.stamps[x.k]; const b=h('button',{class:'stampc'+(on?' on':'')+(stampPick===x.k?' pick':''),type:'button',title:x.t,'aria-label':x.n+(on?' (نلتِه)':' (لم يكتمل بعد)'),style:on?`transform:rotate(${(x.k.length*7)%13-6}deg)`:null,onclick(){ stampPick=x.k; renderPass(); }},x.n); if(on) b.append(h('small',{text:new Date(on).toLocaleDateString('ar-JO',{day:'numeric',month:'short'})})); return b; }));
+  const n=pCount(); $('pCount').textContent=`${n} من 12 ختماً`; $('certBtn').disabled=n<12; $('navPass').textContent=`جوازي ${n}/12`; $('navPass').setAttribute('aria-label',`جوازي: ${n} من 12 ختماً`); renderNext();
+}
+function fillIdentity(){ for(const [id,v] of [['sFirst',Pass.first],['sFather',Pass.father],['sGrade',Pass.grade],['memGrade',Pass.grade],['fClass',Pass.grade]]){ const e=$(id); if(e&&!e.value&&v) e.value=v; } }
+function syncProgress(){ if(!Data.db||Data.canWrite===false||!Pass.first||!Pass.father||!Pass.grade) return; const id=hashId(nameKey(Pass.first,Pass.father)); Data.db.collection('progress').doc(id).set({grade:Pass.grade,stamps:pCount(),createdAt:Date.now()}).catch(()=>{}); }
+function myCells(){ const m=mem.get('khayt.my',null); return m&&validCells(m.cells)?m.cells:TPL['نجمة']; }
+function drawCert(){
+  const W=1600,H=1130,c=$('certView'); c.width=W;c.height=H; const g=c.getContext('2d'); g.fillStyle='#F4ECDC'; g.fillRect(0,0,W,H);
+  for(let x=30;x<W-30;x+=22){ xStitch(g,x,30,18,'#A81E2A'); xStitch(g,x,H-48,18,'#A81E2A'); } for(let y=52;y<H-48;y+=22){ xStitch(g,30,y,18,'#A81E2A'); xStitch(g,W-48,y,18,'#A81E2A'); }
+  g.direction='rtl'; g.textAlign='center'; g.fillStyle='#A81E2A'; g.font='700 56px "El Messiri",Tahoma,sans-serif'; g.fillText('خيط الحكاية',W/2,140);
+  g.fillStyle='#2B1F18'; g.font='700 92px "Amiri",serif'; g.fillText('شهادة حكاية',W/2,265); g.font='400 40px "Noto Naskh Arabic",serif'; g.fillText('تُمنح هذه الشهادة إلى',W/2,350);
+  g.fillStyle='#A81E2A'; g.font='700 96px "Amiri",serif'; g.fillText(`${Pass.first} ${Pass.father}`,W/2,475); g.fillStyle='#2B1F18'; g.font='400 38px "Noto Naskh Arabic",serif'; g.fillText(`من الصف ${Pass.grade}، لأنها جمعت اثني عشر ختماً من أختام السردية الأردنية`,W/2,560); g.fillText('وأضافت غرزتها إلى خيط الحكاية.',W/2,620);
+  g.fillStyle='#241A16'; g.fillRect(W/2-120,670,240,240); drawTile(g,myCells(),W/2-110,680,220/N);
+  g.fillStyle='#655141'; g.font='400 30px "Noto Naskh Arabic",serif'; g.fillText(new Date().toLocaleDateString('ar-JO',{day:'numeric',month:'long',year:'numeric'}),W/2,975); g.font='400 24px "Noto Naskh Arabic",serif'; g.fillText('نشاط مدرسي، وليست وثيقة رسمية',W/2,1030);
+}
+async function saveCanvas(cv,filename,btn,msg){ const b=await new Promise(r=>cv.toBlob(r,'image/png')); if(!Data.dl){ msg.textContent='لحفظها، اضغطي على الصورة مطولاً أو خذي لقطة شاشة.'; return; } try{ await Data.dl.save({filename,data:b}); msg.textContent='حُفظت الصورة.'; }catch(e){ msg.textContent='لم تُحفظ الصورة.'; } }
+
+/* ========= كلمة اليوم ========= */
+const WORDS=[
+ ['الفزعة','أن يهبّ الناس لنجدة من يحتاجهم دون أن يطلب.'],['العونة','يجتمع الجيران لإنجاز عمل واحد، كبناء بيت أو موسم حصاد، بلا أجر.'],['الجاهة','وفد من الوجهاء يذهب لطلب يد عروس أو للإصلاح بين الناس.'],['العطوة','هدنة في العرف العشائري تُعطى حتى يُحل الخلاف.'],['النخوة','استجابة الإنسان لنداء أهله وقومه حين يحتاجون إليه.'],['المنسف','طبق اللحم والجميد والأرز، يُقدَّم للضيوف وفي المناسبات.'],['الجميد','لبن مجفف يُحفظ طويلاً، ومنه يُصنع مرق المنسف.'],['الدحية','رقصة جماعية بدوية يصطف فيها الرجال ويتجاوبون بالشعر.'],['الشماغ','غطاء الرأس الأحمر والأبيض المعروف في الأردن.'],['بيت الشعر','خيمة البادية المنسوجة من شعر الماعز.'],
+ ['«الجار قبل الدار»','اختر جيرانك قبل أن تختار بيتك، فالجار الطيب نعمة يومية.'],['«إيد لحالها ما بتصفق»','لا ينجح العمل الكبير إلا بالتعاون.'],['«القرش الأبيض لليوم الأسود»','ادخر من وقت السعة لوقت الحاجة.'],['«اللي ما له كبير يشتري له كبير»','لا غنى عن حكمة الكبار ومشورتهم.']];
+const WORD_AUDIO={}; /* يضاف هنا اسم ملف التسجيل الحقيقي لكل كلمة */
+function renderWord(){ const d=Math.floor(Date.now()/864e5), i=d%WORDS.length, [w,x]=WORDS[i]; const kids=[h('div',{class:'k',text:'كلمة اليوم الأردنية'}),h('div',{class:'w',text:w}),h('p',null,x),null];
+  const box=$('wordBar'); box.replaceChildren(h('div',null,kids[0],kids[1]),h('p',{text:x}));
+  if(WORD_AUDIO[i]){ const a=new Audio(WORD_AUDIO[i]); box.append(h('button',{class:'btn small',type:'button',text:'استمعي',onclick(){a.play().catch(()=>{});}})); }  }
+
+/* ========= قطعتي ========= */
+function renderMyPiece(){ const m=mem.get('khayt.my',null), on=!!(m&&allStitches().some(i=>nameKey(i.first,i.father)===m.key)); $('myPiece').hidden=!on; $('mySave').hidden=!on; }
+function mySlot(){ const m=mem.get('khayt.my',null); if(!m) return -1; return allStitches().findIndex(i=>nameKey(i.first,i.father)===m.key); }
+let zoomT=null;
+function zoomMyPiece(){ const i=mySlot(); if(i<0)return; const o=GSLOTS[i], cv=$('gown'); cv.style.transformOrigin=`${o.cx/GW*100}% ${o.cy/GH*100}%`; cv.style.transform='scale(3.4)'; $('gownWrap').scrollIntoView({behavior:REDUCED?'auto':'smooth',block:'center'}); clearTimeout(zoomT); zoomT=setTimeout(()=>{cv.style.transform='none';},4200); }
+$('myPiece').onclick=zoomMyPiece;
+$('mySave').onclick=async()=>{ const m=mem.get('khayt.my',null), i=mySlot(); if(!m||i<0)return; const S0=1080,c=h('canvas',{width:S0,height:S0}),g=c.getContext('2d'); g.fillStyle='#EADDC5'; g.fillRect(0,0,S0,S0); const gw=470,gh=gw*GH/GW; if(gownImg.naturalWidth) g.drawImage($('gown'),540,(S0-gh)/2,gw,gh); const o=GSLOTS[i],sx=540+o.cx/GW*gw,sy=(S0-gh)/2+o.cy/GH*gh; g.strokeStyle='#D9B14A'; g.lineWidth=5; g.beginPath(); g.arc(sx,sy,24,0,7); g.stroke(); g.fillStyle='#241A16'; g.fillRect(70,300,400,400); drawTile(g,m.cells,85,315,370/N); g.direction='rtl'; g.textAlign='center'; g.fillStyle='#A81E2A'; g.font='700 82px "Amiri",serif'; g.fillText('هاي قطعتي',270,190); g.fillStyle='#2B1F18'; g.font='700 50px "Amiri",serif'; g.fillText(`${m.first} ${m.father}`,270,790); g.font='400 32px "Noto Naskh Arabic",serif'; g.fillText(`القطعة رقم ${i+1} من 100`,270,850); g.fillStyle='#A81E2A'; g.font='700 40px "El Messiri",Tahoma,sans-serif'; g.fillText('خيط الحكاية',270,950); await saveCanvas(c,'my-piece.png',$('mySave'),$('myMsg')); };
+
+/* ========= معالم اللعبة ========= */
+const THEN={irbid:['أم قيس','ph_qais'],ajloun:['قلعة عجلون','ph_ajloun'],jerash:['جرش','ph_jerash'],mafraq:['أم الجمال','ph_jimal'],zarqa:['قصير عمرة','ph_amra'],balqa:['السلط','ph_salt'],amman:['المدرج الروماني','ph_theatre'],madaba:['الفسيفساء','ph_madaba'],karak:['قلعة الكرك','ph_karak'],tafilah:['ضانا','ph_dana'],maan:['البترا','ph_petra'],aqaba:['وادي رم','ph_rum']};
+
+/* ========= اسألي الجدة ========= */
+const QS=['شو الأكلة اللي كنتو تعملوها بالعيد وما عاد حدا يعملها؟','احكيلي عن أول مدرسة رحتي عليها.','شو كانت لعبتكم المفضلة وأنتو صغار؟','شو أول مرة شفتي فيها عمّان؟','كيف كان الجيران يفزعوا لبعض؟','شو المثل الشعبي اللي بتحبيه، وليش؟','شو أحلى ذكرى من موسم الزيتون أو الحصاد؟','كيف كان شكل العرس زمان؟'];
+const weekQ=()=>QS[Math.floor(Date.now()/(7*864e5))%QS.length];
+let memMap=null, memPick=null;
+function memAll(){ const s=Data.memories.filter(m=>typeof m.text==='string'&&m.ok); const l=Data.local.memories.filter(x=>!Data.memories.some(y=>y.id===x.id)).map(x=>({...x,mine:true})); return [...s,...l]; }
+function memCard(m){ const meta=h('div',{class:'m'},h('span',{text:clean(m.who,20)+(m.grade?' · الصف '+clean(m.grade,14):'')}),h('span',{text:GEO.g[m.gov]?GEO.g[m.gov].ar:''})); if(m.mine) meta.append(h('span',{text:'على جهازك'})); return h('div',{class:'memcard'},m.q?h('div',{class:'note',text:clean(m.q,120)}):null,h('p',{class:'t',text:clean(m.text,400)}),meta); }
+function renderMem(){ if(!memMap)return; const o=memMap.over; o.replaceChildren(); const list=memAll(); list.forEach(m=>{ if(!(m.x>=0&&m.x<=GEO.w&&m.y>=0&&m.y<=GEO.h))return; const d=svgEl('circle',{class:'memdot',cx:m.x,cy:m.y,r:7,tabindex:'0',role:'button','aria-label':'ذكرى'}); d.addEventListener('click',e=>{e.stopPropagation();$('memList').replaceChildren(memCard(m));}); o.append(d); }); if(memPick) o.append(svgEl('circle',{class:'memnew',cx:memPick.x,cy:memPick.y,r:8})); $('memList').replaceChildren(...(list.length?list.slice(-5).reverse().map(memCard):[h('p',{class:'note',style:'padding:12px',text:'لا توجد ذكريات بعد. كوني أول من يضع نقطة على الخريطة.'})])); }
+function memInit(){ const svg=$('memMap'); memMap=initMap(svg,()=>{}); svg.addEventListener('click',e=>{ const t=e.target; if(!t.classList||!t.classList.contains('g'))return; const pt=svg.createSVGPoint(); pt.x=e.clientX; pt.y=e.clientY; const p=pt.matrixTransform(svg.getScreenCTM().inverse()); memPick={x:Math.round(p.x),y:Math.round(p.y),gov:t.dataset.id}; $('memPlace').textContent='المكان: '+GEO.g[t.dataset.id].ar; renderMem(); }); for(const id in GEO.g){ const G=GEO.g[id],l=svgEl('text',{x:G.lp[0],y:G.lp[1]+4,'text-anchor':'middle',class:'gname',style:`font-size:${G.r>34?15:(G.r>18?11:9)}px;pointer-events:none`}); l.textContent=G.ar; svg.insertBefore(l,memMap.over); } $('qWeek').replaceChildren(h('small',{text:'سؤال هذا الأسبوع'}),weekQ()); }
+$('memForm').addEventListener('submit',async e=>{ e.preventDefault(); const msg=$('memMsg'); $('memCode').hidden=true; if(!memPick){ msg.textContent='اضغطي على الخريطة لتحديد مكان القصة.'; return; } const text=$('memText').value.trim(); if(!text)return; const doc={id:newId('m'),q:weekQ(),text:clean(text,400),who:$('memWho').value,grade:$('memGrade').value,gov:memPick.gov,x:memPick.x,y:memPick.y,ok:!!Data.canEdit,createdAt:Date.now()}; const {id,...body}=doc; const ok=await saveShared('memories',id,body);
+  if(ok) msg.textContent=doc.ok?'أضيفت الذكرى إلى الخريطة.':'وصلت الذكرى، وتظهر بعد موافقة المعلمة.'; else { saveLocal('memories',doc); msg.textContent='حُفظت الذكرى على جهازك.'; showCode('memCode',encodeCode({k:'memories',q:doc.q,text:doc.text,who:doc.who,grade:doc.grade,gov:doc.gov,x:doc.x,y:doc.y})); }
+  $('memText').value=''; memPick=null; $('memPlace').textContent='اضغطي على الخريطة لتحديد المكان.'; stamp('grandma'); renderMem(); renderClasses(); });
+function renderPending(){ const box=$('pendBox'); if(!box)return; const p=Data.memories.filter(m=>typeof m.text==='string'&&!m.ok); $('pendTitle').textContent=`ذكريات بانتظار الموافقة: ${p.length}`; box.replaceChildren(...p.map(m=>{ const a=h('button',{class:'btn small',type:'button',text:'وافقي',onclick:async()=>{ const {id,...rest}=m; await Data.db.collection('memories').doc(id).set({...rest,ok:true}); }}); const c=memCard(m); c.append(h('div',{class:'row'},a,confirmDelete('memories',m.id))); return c; })); }
+
+/* ========= تحدي الصفوف ========= */
+let clsMap=null;
+function classPoints(){ const P={}; GRADES.forEach(g=>P[g]=0); Data.stitches.filter(validStitch).forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5; }); Data.fazaa.forEach(x=>{ if(P[x.cls]!==undefined) P[x.cls]+=3; }); Data.memories.filter(m=>m.ok).forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=5; }); Data.progress.forEach(x=>{ if(P[x.grade]!==undefined) P[x.grade]+=Math.min(12,+x.stamps||0); }); return P; }
+function classRows(all){ const P=classPoints(), max=Math.max(25,...Object.values(P)); return GRADES.filter(g=>all||P[g]>0).map(g=>{ const t=h('div',{class:'ctrack'}),i=h('i',{style:`width:${P[g]/max*100}%`}); t.append(i); return h('div',{class:'crow'+(P[g]?'':' zero')},h('span',{text:g}),t,h('span',{text:P[g]+' نقطة'})); }); }
+function renderClasses(){ const r=classRows(true), P=classPoints(), total=Object.values(P).reduce((a,b)=>a+b,0), n=Math.min(12,Math.floor(total/25)); $('classes').replaceChildren(...r); $('classEmpty').textContent=total?`مجموع المدرسة ${total} نقطة.`+(n<12?` باقي ${25-total%25} نقطة لتضيء محافظة جديدة.`:' أضاءت الخريطة كلها.'):'كل 25 نقطة تضيء محافظة. تبدأ النقاط مع أول مشاركة في السجل المشترك.'; $('clsLit').textContent=`أضاءت المدرسة ${n} من 12 محافظة`; if(clsMap) Object.keys(GEO.g).forEach((id,i)=>clsMap.paths[id].classList.toggle('lit',i<n)); }
+
+/* ========= مين هاد المعلم؟ ========= */
+const GAME=Object.entries(THEN).map(([id,[n,im]])=>({id,n,im}));
+let gm={i:0,st:0,done:false,t:null,img:null,opts:[],score:mem.get('khayt.gameScore',0),right:mem.get('khayt.gameRight',0),order:[]};
+function gameShuffle(a){ a=a.slice(); for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];} return a; }
+function gameDraw(){ const c=$('gameCv').getContext('2d'),im=gm.img; if(!im||!im.naturalWidth)return; const lv=gm.done?4:gm.st, zoom=[3.4,2.4,1.6,1.15,1][lv], W=im.naturalWidth,H=im.naturalHeight,sw=W/zoom,sh=H/zoom,sx=(W-sw)*.5,sy=(H-sh)*.5, px=[20,34,64,140,960][lv]; const o=document.createElement('canvas'); o.width=px;o.height=Math.round(px*9/16); o.getContext('2d').drawImage(im,sx,sy,sw,sh,0,0,o.width,o.height); c.imageSmoothingEnabled=lv===4; $('gameCv').style.imageRendering=lv===4?'auto':'pixelated'; c.drawImage(o,0,0,960,540); }
+function gameTick(){ clearTimeout(gm.t); if(gm.done||gm.st>=3||!gm.vis)return; gm.t=setTimeout(()=>{ gm.st++; gameDraw(); gameInfo(); gameTick(); },3000); }
+function gameInfo(){ $('gameInfo').textContent=gm.done?'':`قيمة الإجابة الآن: ${4-gm.st} نقاط`; $('gameScore').textContent=`نقاطك ${gm.score}`; }
+function gameNew(){ if(!gm.order.length) gm.order=gameShuffle(GAME); const q=gm.order.pop(); gm.cur=q; gm.st=0; gm.done=false; $('gameMsg').textContent=''; gm.img=new Image(); gm.img.onload=()=>{gameDraw();gameTick();}; gm.img.src='img/'+q.im+'.webp'; const others=gameShuffle(GAME.filter(x=>x.id!==q.id)).slice(0,3); $('gameOpts').replaceChildren(...gameShuffle([q,...others]).map(o=>h('button',{type:'button',text:o.n,onclick(ev){gameAnswer(o,ev.target);}}))); gameInfo(); }
+function gameAnswer(o,btn){ if(gm.done)return; gm.done=true; clearTimeout(gm.t); const ok=o.id===gm.cur.id; [...$('gameOpts').children].forEach(b=>{ b.disabled=true; if(b.textContent===gm.cur.n) b.classList.add('good'); }); if(!ok) btn.classList.add('bad'); if(ok){ gm.score+=4-gm.st; gm.right++; mem.set('khayt.gameScore',gm.score); mem.set('khayt.gameRight',gm.right); if(gm.right>=3) stamp('guess'); } $('gameMsg').textContent=(ok?'أصبتِ. ':'الجواب الصحيح: ')+gm.cur.n+' في محافظة '+GEO.g[gm.cur.id].ar+'.'; gameDraw(); gameInfo(); }
+$('gameMore').onclick=()=>{ if(gm.done||gm.st>=3)return; gm.st++; gameDraw(); gameInfo(); gameTick(); };
+$('gameNext').onclick=gameNew;
+
+/* ========= شاشة المدرسة ========= */
+let showI=0, showT=null, prev100=null;
+function showSlides(){ const items=allStitches(), slides=[];
+  slides.push(()=>{ const c=h('canvas',{}); const g=$('gown'); c.width=g.width;c.height=g.height; c.getContext('2d').drawImage(g,0,0); c.style.height='100%'; c.style.background='radial-gradient(ellipse at center,#EADDC5 0,#BCA888 70%)'; c.style.borderRadius='4px'; const b=h('div',{class:'ssl'},c,h('div',null,h('div',{class:'big',text:String(items.length)}),h('h2',{text:'من 100 قطعة'}),h('p',{text:items.length>=100?'اكتمل الثوب.':'ثوب واحد تطرّزه المدرسة كلها.'}))); return b; });
+  const f=Data.fazaa.filter(x=>typeof x.text==='string').slice(-1)[0]; if(f) slides.push(()=>h('div',{class:'ssl one'},h('h2',{text:'من سجل الفزعة: '+clean(f.kind,14)}),h('p',{text:clean(f.text,240)})));
+  slides.push(()=>{ const k=MIN[Math.floor(Date.now()/40000)%4]; const v=h('video',{src:VID(k.k),autoplay:'',muted:'',playsinline:'',loop:''}); v.muted=true; v.style.height='100%'; v.play&&v.play().catch(()=>{}); return h('div',{class:'ssl one',style:'grid-template-rows:minmax(0,1fr)'},v); });
+  const [w,x]=WORDS[Math.floor(Date.now()/864e5)%WORDS.length]; slides.push(()=>h('div',{class:'ssl one'},h('p',{text:'كلمة اليوم الأردنية'}),h('h2',{text:w}),h('p',{text:x})));
+  const m=memAll().filter(x=>!x.mine).slice(-1)[0]; if(m) slides.push(()=>h('div',{class:'ssl one'},h('p',{text:'من ذاكرة المدرسة'}),h('h2',{text:clean(m.text,180)}),h('p',{text:clean(m.who,20)+' · '+(GEO.g[m.gov]?GEO.g[m.gov].ar:'')})));
+  const r=classRows(); if(r.length) slides.push(()=>{ const box=h('div',{class:'classes',style:'width:min(100%,1100px)'},...r); return h('div',{class:'ssl one'},h('h2',{text:'تحدي الصفوف'}),box); });
+  return slides; }
+function showNext(){ const b=$('showBody'); if(!b)return; const sl=showSlides(); b.querySelectorAll('video').forEach(v=>v.pause()); b.replaceChildren(sl[showI%sl.length]()); showI++; clearTimeout(showT); showT=setTimeout(showNext,12000); }
+function showOpen(){ if($('show'))return; vid.pause(); stopPiece(); const ov=h('div',{id:'show',role:'dialog','aria-label':'شاشة المدرسة'},h('div',{class:'top'},h('span',{text:'خيط الحكاية'}),h('span',{text:'حكاية وطن... يرويها جيل'})),h('div',{id:'showBody'}),h('div',{class:'ctl'},h('button',{class:'btn onblack small',type:'button',text:'التالي',onclick:showNext}),h('button',{class:'btn onblack small',type:'button',text:'ملء الشاشة',onclick(){ const d=document.documentElement; (document.fullscreenElement?document.exitFullscreen():ov.requestFullscreen&&ov.requestFullscreen())?.catch?.(()=>{}); }}),Data.canEdit?h('button',{class:'btn onblack small',type:'button',text:'جرّبي لحظة القطعة 100',onclick(){celebrate();}}):null,h('button',{class:'btn onblack small',type:'button',text:'خروج',onclick:showClose})));
+  document.body.append(ov); showI=0; showNext(); const f=ov.querySelector('.ctl button'); f&&f.focus(); }
+function showClose(){ clearTimeout(showT); const o=$('show'); if(o){ if(document.fullscreenElement) document.exitFullscreen().catch(()=>{}); o.querySelectorAll('video').forEach(v=>v.pause()); o.remove(); $('showOpen').focus(); } }
+function check100(n){ if(Data.db&&!Data.sl) return; if(prev100===null||(Data.db&&Data.sl===1)){ prev100=n; return; } if(prev100<100&&n>=100) celebrate(); prev100=n; }
+function celebrate(){ if($('c100'))return; const cv=h('canvas',{}),ov=h('div',{id:'c100',role:'dialog','aria-label':'اكتمل الثوب'},cv,h('div',null,h('h2',{text:'اكتمل الثوب'}),h('p',{text:'مئة قطعة، ومئة اسم، وحكاية واحدة.'}),h('button',{class:'btn onblack',type:'button',text:'أغلقي',style:'margin-top:22px',onclick(){cancelAnimationFrame(rf);ov.remove();}}))); document.body.append(ov); cv.width=innerWidth; cv.height=innerHeight; const g=cv.getContext('2d'); const P=Array.from({length:220},()=>({x:Math.random()*cv.width,y:-Math.random()*cv.height,s:10+Math.random()*22,v:1.2+Math.random()*3,c:THREADS[1+Math.floor(Math.random()*6)]})); let rf=0; (function loop(){ g.fillStyle='rgba(18,12,9,.25)'; g.fillRect(0,0,cv.width,cv.height); P.forEach(p=>{ xStitch(g,p.x,p.y,p.s,p.c); p.y+=p.v; if(p.y>cv.height) p.y=-30; }); if(!REDUCED) rf=requestAnimationFrame(loop); })(); }
+
+/* ========= التشغيل ========= */
+pFilm=makeFilm($('pFilm')); mPart=0; mLoad(false);
+buildAtlas();
+$('timeRange').max=STOPS.length-1;
+STOPS.forEach((s,i)=>$('stops').append(h('button',{type:'button',text:s.s,onclick(){showStop(i);}})));
+$('timeRange').addEventListener('input',e=>showStop(+e.target.value));
+$('playMap').onclick=toggleMapPlay;
+$('mapLayers').replaceChildren(...LAYERS.map(([k,n])=>h('button',{class:'tab',type:'button',role:'tab','data-k':k,'aria-selected':k==='trip'?'true':'false',text:n,onclick(){ setLayer(k); }})));
+buildQuran();
+showStop(0);
+qMap=initMap($('quizMap'),id=>{ if(qState.done)return; qState.gov=id; qRender(); });
+qRender();
+Object.keys(S).forEach(k=>$('srcs').append(h('li',null,srcLink(k)))); $('srcN').textContent=Object.keys(S).length; $('srcBox').open=innerWidth>760;
+pSelect(0);
+['pGrade','memGrade'].forEach(id=>{ $(id).replaceChildren(h('option',{value:'',text:'اختاري الصف'}),...GRADES.map(g=>h('option',{text:g}))); }); $('fClass').replaceChildren(h('option',{value:'',text:'اختاري الصف'}),...GRADES.map(g=>h('option',{text:g})));
+$('pFirst').value=Pass.first||''; $('pFather').value=Pass.father||''; $('pGrade').value=Pass.grade||'';
+['pFirst','pFather','pGrade'].forEach(id=>$(id).addEventListener('input',()=>{ Pass.first=$('pFirst').value.trim(); Pass.father=$('pFather').value.trim(); Pass.grade=$('pGrade').value; savePass(); renderPass(); fillIdentity(); }));
+$('certBtn').onclick=()=>{ if(pCount()<12)return; if(!Pass.first||!Pass.father||!Pass.grade){ $('certMsg').textContent='اكتبي اسمك الأول واسم الأب والصف أولاً.'; return; } $('certMsg').textContent=''; drawCert(); $('certView').hidden=false; $('certSave').hidden=!Data.dl; if(!Data.dl) $('certMsg').textContent='لحفظها، اضغطي على الصورة مطولاً أو خذي لقطة شاشة.'; };
+$('certSave').onclick=()=>saveCanvas($('certView'),'certificate.png',$('certSave'),$('certMsg'));
+$('showOpen').onclick=showOpen;
+function placeMemMap(){ const m=$('memMap'); if(NARROW.matches) $('memForm').insertBefore(m,$('memPlace')); else if(m.parentElement.id==='memForm') $('memList').parentElement.prepend(m); }
+NARROW.addEventListener('change',()=>{ placeMemMap(); qRender(); });
+placeMemMap();
+document.documentElement.lang='ar'; document.documentElement.dir='rtl';
+new IntersectionObserver(es=>{ gm.vis=es[0].isIntersecting; if(gm.vis) gameTick(); else clearTimeout(gm.t); },{threshold:.35}).observe($('gameCv'));
+(function navWatch(){ const links={}; document.querySelectorAll('.bar a[href^="#"]').forEach(a=>links[a.getAttribute('href').slice(1)]=a); const nav=document.querySelector('.bar nav');
+  const io=new IntersectionObserver(es=>{ es.forEach(e=>{ const a=links[e.target.id]; if(!a)return; a.classList.toggle('on',e.isIntersecting); if(a.classList.contains('passchip')&&e.isIntersecting) a.setAttribute('aria-current','true'); else a.removeAttribute('aria-current'); if(e.isIntersecting&&a.parentElement===nav) nav.scrollTo({left:a.offsetLeft-(nav.clientWidth-a.offsetWidth)/2,behavior:REDUCED?'auto':'smooth'}); }); },{rootMargin:'-45% 0px -50% 0px'});
+  document.querySelectorAll('section.ch').forEach(s=>io.observe(s)); })();
+$('pieceDlg').addEventListener('click',e=>{ if(e.target===e.currentTarget) e.currentTarget.close(); });
+addEventListener('hashchange',routePiece);
+document.addEventListener('keydown',e=>{
+  if($('c100')){ if(e.key==='Escape') $('c100').querySelector('button').click(); return; }
+  if($('show')){ if(e.key==='Escape') showClose(); else if(e.key==='ArrowLeft'||e.key===' '){ if(e.target.tagName!=='BUTTON'||e.key==='ArrowLeft'){ e.preventDefault(); showNext(); } } return; }
+  if($('blackout')&&e.key==='Escape'){ const b=$('blackout').querySelector('button'); b&&b.click(); }
+});
+let resetArm=null;
+$('pReset').onclick=()=>{ const b=$('pReset'); if(!resetArm){ b.textContent='اضغطي مرة ثانية للتأكيد: يُمسح الجواز من هذا الجهاز'; resetArm=setTimeout(()=>{ resetArm=null; b.textContent='جهاز مشترك؟ ابدئي جوازاً جديداً'; },6000); return; }
+  clearTimeout(resetArm); resetArm=null; Pass.first=''; Pass.father=''; Pass.grade=''; Pass.stamps={}; Pass.seen={}; stampPick=null; savePass(); mem.set('khayt.my',null); gm.score=0; gm.right=0; mem.set('khayt.gameScore',0); mem.set('khayt.gameRight',0);
+  ['pFirst','pFather','pGrade','sFirst','sFather','sGrade','memGrade','fClass'].forEach(i=>{ $(i).value=''; }); $('certView').hidden=true; $('certSave').hidden=true; $('certMsg').textContent=''; b.textContent='جهاز مشترك؟ ابدئي جوازاً جديداً'; renderPass(); renderMyPiece(); gameInfo(); toast('بدأ جواز جديد على هذا الجهاز.'); };
+
+memInit(); clsMap=initMap($('clsMap'),()=>{}); for(const id in clsMap.paths){ clsMap.paths[id].removeAttribute('tabindex'); clsMap.paths[id].removeAttribute('role'); clsMap.paths[id].style.cursor='default'; }
+renderPass(); fillIdentity(); renderWord(); renderMem(); renderClasses(); gameNew();
+renderGown(); renderFazaa(); renderShelf(); renderMyPiece();
+stitchTitle().then(buildThread);
+init3D(); P3&&P3.show(PIECES[pSel].k);
+initCaps();
+new ResizeObserver(()=>{ clearTimeout(window.__rt); window.__rt=setTimeout(buildThread,150); }).observe($('story'));
+let gw=0; new ResizeObserver(es=>{ const w=es[0].contentRect.width; if(Math.abs(w-gw)>4){ gw=w; renderGown(); } }).observe($('gown').parentElement);
+if(document.fonts&&document.fonts.ready) document.fonts.ready.then(()=>{ buildThread(); if(allStitches().length>=GMAX) renderGown(); });
+</script>

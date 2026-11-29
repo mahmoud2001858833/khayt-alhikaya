@@ -3,7 +3,14 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="description" content="خيط الحكاية: منصة مدرسية تفاعلية عن السردية الأردنية.">
+<meta name="description" content="خيط الحكاية: منصة مدرسية تفاعلية عن السردية الأردنية، فيها أفلام وخريطة وقطع تراثية تحكي وثوب تطرّزه المدرسة كلها.">
+<meta name="theme-color" content="#E8DCC4">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23A81E2A'/%3E%3Cpath d='M14 46L50 18M14 18l36 28' stroke='%23F7E7BC' stroke-width='5' stroke-linecap='round'/%3E%3C/svg%3E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="خيط الحكاية">
+<meta property="og:description" content="منصة مدرسية تفاعلية عن السردية الأردنية.">
+<meta property="og:image" content="/img/poster_promo.webp">
+<meta property="og:locale" content="ar_JO">
 <title>خيط الحكاية</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -384,6 +391,79 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
 .echip.on{background:var(--thread);border-color:var(--thread);color:#FBF3E4}
 .lgh{font-family:var(--display);font-weight:700;font-size:14px;color:var(--thread);padding:12px 6px 4px;border-bottom:2px solid var(--thread)}
 .lyrlist{max-height:420px}
+
+.cinegrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px;align-items:start}
+.cine{margin:0}
+.cine figcaption{padding:14px 2px 0;display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:baseline}
+.cine h3{font-size:clamp(22px,2.4vw,28px)}
+.cine .clen{font-family:var(--display);font-size:14px;color:var(--ink-2);white-space:nowrap}
+.cine p{grid-column:1/-1;font-size:16px;line-height:1.75;color:var(--ink-2)}
+.cine .film video{object-fit:contain}
+.cine .film.playing .cplay{display:none}
+.cine .cplay{top:auto;bottom:clamp(10px,2.4vw,22px);right:auto;left:clamp(10px,2.4vw,22px);transform:none;margin:0}
+@media (max-width:620px){.cine .cplay{padding:8px 16px;font-size:15px}}
+@media (max-width:860px){.cinegrid{grid-template-columns:minmax(0,1fr)}}
+.credit{margin-top:clamp(36px,6vw,64px);padding-top:26px;border-top:1px solid rgba(233,207,140,.28);text-align:center;display:grid;gap:6px}
+.credit .cl{font-family:var(--display);font-size:15px;letter-spacing:.04em;color:#CDB98F}
+.credit .cn{font-family:Amiri,serif;font-weight:700;font-size:clamp(26px,3.4vw,36px);color:#F2DDA6}
+
+/* ===== صنع في مدرسة عنبة ===== */
+.madeby{position:relative;z-index:1;padding-block:clamp(26px,5vw,60px)}
+.mb-card{position:relative;overflow:hidden;isolation:isolate;text-align:center;color:var(--night-fg);
+ background:radial-gradient(120% 90% at 50% 0%,#3A1C1A 0%,#241210 55%,#160B09 100%);border-radius:10px;padding:clamp(54px,8vw,96px) clamp(22px,6vw,90px) clamp(48px,7vw,80px);box-shadow:0 30px 80px rgba(40,15,10,.35)}
+.mb-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:.13;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='44' height='44' viewBox='0 0 44 44'%3E%3Cg fill='none' stroke='%23E9C976' stroke-width='1.4'%3E%3Cpath d='M22 6L38 22L22 38L6 22Z'/%3E%3Cpath d='M18 18l8 8M26 18l-8 8'/%3E%3C/g%3E%3C/svg%3E")}
+.mb-frame{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.mb-run{fill:none;stroke:#C9A24F;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;vector-effect:non-scaling-stroke}
+.mb-run.in2{stroke:#A81E2A;stroke-width:2.2;stroke-dasharray:.006 .006}
+.madeby.on .mb-run{animation:mbDraw 2.6s cubic-bezier(.65,0,.35,1) forwards}
+.madeby.on .mb-run.in2{stroke-dashoffset:0;animation:mbFade 1.2s .9s both}
+.mb-corner{position:absolute;width:clamp(34px,4.5vw,52px);height:clamp(34px,4.5vw,52px);opacity:0;transform:scale(.3) rotate(-90deg)}
+.mb-corner path{fill:none;stroke:#E9C976;stroke-width:2.2}.mb-corner .x{stroke:#C92A35;stroke-width:3;stroke-linecap:round}
+.c1{top:10px;right:10px}.c2{top:10px;left:10px}.c3{bottom:10px;right:10px}.c4{bottom:10px;left:10px}
+.madeby.on .mb-corner{animation:mbPop .9s cubic-bezier(.34,1.56,.64,1) forwards}
+.madeby.on .c2{animation-delay:.6s}.madeby.on .c3{animation-delay:1.2s}.madeby.on .c4{animation-delay:1.8s}.madeby.on .c1{animation-delay:0s}
+.mb-glow{position:absolute;inset:-40% 0 auto;height:120%;z-index:-1;background:radial-gradient(closest-side,rgba(233,201,118,.22),transparent 70%);opacity:0}
+.madeby.on .mb-glow{animation:mbGlow 7s ease-in-out 1s infinite alternate}
+.mb-kicker{font-family:var(--display);font-size:clamp(15px,1.8vw,19px);letter-spacing:.03em;color:#CDB98F;margin:0 0 18px;opacity:0;transform:translateY(14px)}
+.mb-kicker span{display:inline-flex;align-items:center;gap:14px}
+.mb-kicker span::before,.mb-kicker span::after{content:"";width:clamp(24px,5vw,60px);height:1px;background:linear-gradient(90deg,transparent,#C9A24F)}
+.mb-kicker span::after{transform:scaleX(-1)}
+.madeby.on .mb-kicker{transition:opacity .8s .3s,transform .8s .3s;opacity:1;transform:none}
+.mb-school{font-family:Amiri,serif;font-weight:700;font-size:clamp(34px,6.2vw,76px);line-height:1.35;margin:0;text-wrap:balance}
+.mb-school .w{display:inline-block;opacity:0;transform:translateY(.5em) scale(.96);filter:blur(8px);
+ background:linear-gradient(100deg,#E9C976 0%,#FFF4D2 22%,#D9A93F 40%,#F7E7BC 60%,#C99A3C 100%);background-size:260% 100%;background-position:100% 0;-webkit-background-clip:text;background-clip:text;color:transparent}
+.madeby.on .mb-school .w{animation:mbWord 1s cubic-bezier(.2,.8,.2,1) calc(.7s + var(--i)*.22s) forwards,mbShine 5.5s ease-in-out calc(2.4s + var(--i)*.12s) infinite}
+.mb-thread{display:block;width:min(560px,80%);height:24px;margin:clamp(18px,3vw,28px) auto}
+.mb-thread path{fill:none;stroke:#C92A35;stroke-width:2.4;stroke-linecap:round}
+.mb-thread>path{stroke-dasharray:1;stroke-dashoffset:1}
+.mb-thread .st path{stroke:#E9C976;stroke-width:2.6;opacity:0}
+.madeby.on .mb-thread>path{animation:mbDraw 1.8s cubic-bezier(.65,0,.35,1) 1.9s forwards}
+.madeby.on .mb-thread .st path{animation:mbFade .4s forwards}
+.madeby.on .mb-thread .st path:nth-child(1),.madeby.on .mb-thread .st path:nth-child(2){animation-delay:2.4s}
+.madeby.on .mb-thread .st path:nth-child(3),.madeby.on .mb-thread .st path:nth-child(4){animation-delay:2.8s}
+.madeby.on .mb-thread .st path:nth-child(5),.madeby.on .mb-thread .st path:nth-child(6){animation-delay:3.2s}
+.mb-people{display:flex;justify-content:center;gap:clamp(16px,4vw,48px);flex-wrap:wrap}
+.mb-p{display:grid;justify-items:center;gap:6px;min-width:min(280px,100%);padding:20px 26px 22px;border:1px solid rgba(233,201,118,.28);border-radius:8px;background:linear-gradient(180deg,rgba(255,240,200,.07),rgba(255,240,200,.02));opacity:0;transform:translateY(30px) rotateX(35deg);transform-origin:50% 100%}
+.mb-p svg{width:40px;height:40px;margin-bottom:4px}
+.mb-p svg path{fill:none;stroke:#E9C976;stroke-width:2;stroke-dasharray:1;stroke-dashoffset:1;stroke-linecap:round}
+.mb-p .role{font-family:var(--display);font-size:clamp(13px,1.5vw,15px);color:#CDB98F;letter-spacing:.03em}
+.mb-p .nm{font-family:Amiri,serif;font-weight:700;font-size:clamp(24px,3vw,34px);color:#FBF3E4;line-height:1.3}
+.madeby.on .mb-p{animation:mbCard 1s cubic-bezier(.2,.8,.2,1) calc(2.9s + var(--d)*.3s) forwards}
+.madeby.on .mb-p svg path{animation:mbDraw 1.2s ease calc(3.3s + var(--d)*.3s) forwards}
+@media (max-width:620px){.mb-p{width:100%;min-width:0;padding:16px 18px 18px}.mb-people{gap:12px}}
+.mb-p:hover{border-color:rgba(233,201,118,.6);background:linear-gradient(180deg,rgba(255,240,200,.12),rgba(255,240,200,.03))}
+.mb-foot{margin:clamp(22px,3vw,32px) 0 0;font-family:Amiri,serif;font-size:clamp(18px,2vw,22px);color:#D8C7A5;opacity:0}
+.madeby.on .mb-foot{transition:opacity 1.2s 4s;opacity:.9}
+@keyframes mbDraw{to{stroke-dashoffset:0}}
+@keyframes mbFade{from{opacity:0}to{opacity:1}}
+@keyframes mbPop{to{opacity:1;transform:none}}
+@keyframes mbGlow{from{opacity:.5;transform:translateX(-12%)}to{opacity:1;transform:translateX(12%)}}
+@keyframes mbWord{to{opacity:1;transform:none;filter:none}}
+@keyframes mbShine{0%,55%{background-position:100% 0}100%{background-position:0 0}}
+@keyframes mbCard{to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.madeby *,.madeby *::before{animation:none!important;transition:none!important}
+ .mb-kicker,.mb-school .w,.mb-p,.mb-foot,.mb-corner,.mb-thread .st path{opacity:1!important;transform:none!important;filter:none!important}
+ .mb-run,.mb-thread>path,.mb-p svg path{stroke-dashoffset:0!important}}
 .lyrtabs{margin:-6px 0 16px}
 @media (max-width:620px){.lyrtabs{flex-wrap:nowrap;overflow-x:auto;margin-inline:-18px;padding:0 18px 6px;scrollbar-width:none}.lyrtabs .tab{flex:none}.lyrtabs::-webkit-scrollbar{display:none}}
 .lyrtabs .tab[aria-selected=true]{background:var(--ink);color:var(--sand);border-color:var(--ink)}
@@ -421,7 +501,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
   <a class="brand" href="#top">خيط الحكاية</a>
   <a class="passchip" id="navPass" href="#passport">جوازي 0/12</a>
   <nav aria-label="أقسام المنصة">
-    <a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">غرزة تحكي</a><a href="#grandma">اسألي الجدة</a><a href="#quizch">التحدي</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
+    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">غرزة تحكي</a><a href="#grandma">اسألي الجدة</a><a href="#quizch">التحدي</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
   </nav>
 </div></div>
 
@@ -440,6 +520,25 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
 
 <div class="wrap" style="position:relative;z-index:1"><aside class="wordbar" id="wordBar" aria-label="كلمة اليوم الأردنية"></aside></div>
 
+<section class="madeby wrap" id="madeby" aria-labelledby="mbSchool">
+  <div class="mb-card">
+    <svg class="mb-frame" viewBox="0 0 1000 560" preserveAspectRatio="none" aria-hidden="true"><rect class="mb-run" x="18" y="18" width="964" height="524" rx="6" pathLength="1"/><rect class="mb-run in2" x="34" y="34" width="932" height="492" rx="4" pathLength="1"/></svg>
+    <svg class="mb-corner c1" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-22L22 0L0 22L-22 0Z M0-11L11 0L0 11L-11 0Z"/><path class="x" d="M-7-7L7 7M7-7L-7 7"/></svg>
+    <svg class="mb-corner c2" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-22L22 0L0 22L-22 0Z M0-11L11 0L0 11L-11 0Z"/><path class="x" d="M-7-7L7 7M7-7L-7 7"/></svg>
+    <svg class="mb-corner c3" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-22L22 0L0 22L-22 0Z M0-11L11 0L0 11L-11 0Z"/><path class="x" d="M-7-7L7 7M7-7L-7 7"/></svg>
+    <svg class="mb-corner c4" viewBox="-30 -30 60 60" aria-hidden="true"><path d="M0-22L22 0L0 22L-22 0Z M0-11L11 0L0 11L-11 0Z"/><path class="x" d="M-7-7L7 7M7-7L-7 7"/></svg>
+    <div class="mb-glow" aria-hidden="true"></div>
+    <p class="mb-kicker"><span>صُنعت هذه المنصة بأيدٍ أردنية في</span></p>
+    <h2 class="mb-school" id="mbSchool"><span class="w" style="--i:0">مدرسة</span> <span class="w" style="--i:1">عنبة</span> <span class="w" style="--i:2">الثانوية</span> <span class="w" style="--i:3">الشاملة</span> <span class="w" style="--i:4">للبنات</span></h2>
+    <svg class="mb-thread" viewBox="0 0 600 24" preserveAspectRatio="none" aria-hidden="true"><path d="M4 12 C 80 2, 140 22, 220 12 S 360 2, 440 12 S 560 22, 596 12" pathLength="1"/><g class="st"><path d="M145 7L155 17M155 7L145 17"/><path d="M295 7L305 17M305 7L295 17"/><path d="M445 7L455 17M455 7L445 17"/></g></svg>
+    <div class="mb-people">
+      <div class="mb-p" style="--d:0"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6L54 30L30 54L6 30Z" pathLength="1"/><path d="M30 18L42 30L30 42L18 30Z" pathLength="1"/></svg><span class="role">مديرة المدرسة</span><span class="nm">وفاء الحسبان</span></div>
+      <div class="mb-p" style="--d:1"><svg viewBox="0 0 60 60" aria-hidden="true"><path d="M30 6L54 30L30 54L6 30Z" pathLength="1"/><path d="M22 22L38 38M38 22L22 38" pathLength="1"/></svg><span class="role">فكرة المنصة وإشرافها</span><span class="nm">المعلمة ندى صبح صبابحة</span></div>
+    </div>
+    <p class="mb-foot">بطالباتٍ يحفظن الحكاية، ويطرّزنها غرزةً غرزة.</p>
+  </div>
+</section>
+
 <section class="ch wrap" id="passport">
   <div class="ch-head"><h2>جواز الحكاية</h2><p>جواز رقمي تجمعين فيه اثني عشر ختماً من أقسام المنصة، وتنالين في آخره شهادة باسمك فيها قطعتك من الثوب.</p></div>
   <div class="pass">
@@ -452,6 +551,21 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
   </div>
   <canvas id="certView" hidden></canvas>
   <details class="how"><summary>كيف يعمل الجواز؟</summary><ol><li>اكتبي اسمك وصفك مرة واحدة، فتُملأ بها نماذج المنصة.</li><li>كل ختم له مهمة: أكملي 50 ثانية من الفيلم، أو تصفحي 12 معلماً، أو استمعي إلى قطعة كاملة، أو أضيفي قطعتك في الثوب، وهكذا.</li><li>يظهر الختم تلقائياً حين تنجزين مهمته. اضغطي أي دائرة لتعرفي مهمتها.</li><li>عند اكتمال 12 ختماً يُفتح زر الشهادة، فتظهر باسمك وقطعتك ويمكن حفظها صورة وطباعتها.</li></ol></details>
+</section>
+
+<section class="ch wrap" id="cinema">
+  <div class="ch-head"><h2>سينما الحكاية</h2><p>فيلمان: الأول يعرّف بالسردية الأردنية وأحداثها في ثلاث دقائق، والثاني يأخذك في جولة على منصة «خيط الحكاية».</p></div>
+  <div class="cinegrid">
+    <figure class="cine">
+      <div class="film"><video id="cvSard" playsinline preload="none" poster="img/poster_sard.webp" src="video/film_sard.mp4" aria-label="فيلم السردية الأردنية"></video><button class="btn bigplay cplay" type="button" data-v="cvSard">شغّلي الفيلم</button></div>
+      <figcaption><h3>السردية الأردنية</h3><span class="clen">3 دقائق</span><p>من أقدم آثار الإنسان قبل مليونين ونصف مليون عام، مروراً بعين غزال ومؤاب والأنباط والرومان والأمويين والأيوبيين، إلى الإمارة والاستقلال واليوم.</p></figcaption>
+    </figure>
+    <figure class="cine">
+      <div class="film"><video id="cvPromo" playsinline preload="none" poster="img/poster_promo.webp" src="video/film_promo.mp4" aria-label="فيلم تعريفي بمنصة خيط الحكاية"></video><button class="btn bigplay cplay" type="button" data-v="cvPromo">شغّلي الفيلم</button></div>
+      <figcaption><h3>خيط الحكاية</h3><span class="clen">دقيقة و48 ثانية</span><p>فيلم تعريفي بالمنصة: الخريطة، وقطعة تحكي، والثوب الذي تطرّزه المدرسة كلها.</p></figcaption>
+    </figure>
+  </div>
+  <p class="note" style="margin-top:10px">المشاهد السينمائية تصوّرات فنية من عمل الحاسوب، وصور الأماكن حديثة لمواقع حقيقية، والموسيقى مؤلفة بالحاسوب.</p>
 </section>
 
 <section class="ch wrap" id="minute">
@@ -616,6 +730,7 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
       <details class="srcbox" id="srcBox"><summary>المصادر (<span id="srcN"></span>)</summary><ul class="srcs" id="srcs"></ul></details>
     </div>
   </div>
+  <div class="credit"><span class="cl">إنشاء</span><span class="cn">المعلمة ندى صبح صبابحة</span></div>
 </footer>
 
 <div id="toast" role="status"></div>
@@ -1202,7 +1317,7 @@ function pSelect(i){
   P.ch.forEach(c=>{ if(c.im){ const im=new Image(); im.src='img/'+c.im+'.webp'; } });
 }
 function pPlay(c){
-  vid.pause(); const P=PIECES[pSel]; pPlaying=true; $('pPlay').textContent='أوقفي الصوت';   pShow(c,DUR[P.k+c]); pAudio.src='audio/'+P.k+c+'.mp3'; pAudio.play().catch(e=>{ if(e&&e.name==='AbortError')return; stopPiece(); toast('تعذّر تشغيل الصوت. تحققي من الاتصال وحاولي مرة أخرى.'); });
+  vid.pause(); CINE.forEach(v=>v.pause()); const P=PIECES[pSel]; pPlaying=true; $('pPlay').textContent='أوقفي الصوت';   pShow(c,DUR[P.k+c]); pAudio.src='audio/'+P.k+c+'.mp3'; pAudio.play().catch(e=>{ if(e&&e.name==='AbortError')return; stopPiece(); toast('تعذّر تشغيل الصوت. تحققي من الاتصال وحاولي مرة أخرى.'); });
   pAudio.onended=()=>{ if(c<2) pPlay(c+1); else { stopPiece(true); stamp('piece'); } };
 }
 function stopPiece(done){ pPlaying=false; pAudio.pause(); pAudio.onended=null; $('pPlay').textContent=done?'استمعي مرة أخرى':'استمعي إليها'; }
@@ -1613,6 +1728,20 @@ $('pFirst').value=Pass.first||''; $('pFather').value=Pass.father||''; $('pGrade'
 ['pFirst','pFather','pGrade'].forEach(id=>$(id).addEventListener('input',()=>{ Pass.first=$('pFirst').value.trim(); Pass.father=$('pFather').value.trim(); Pass.grade=$('pGrade').value; savePass(); renderPass(); fillIdentity(); }));
 $('certBtn').onclick=()=>{ if(pCount()<12)return; if(!Pass.first||!Pass.father||!Pass.grade){ $('certMsg').textContent='اكتبي اسمك الأول واسم الأب والصف أولاً.'; return; } $('certMsg').textContent=''; drawCert(); $('certView').hidden=false; $('certSave').hidden=!Data.dl; if(!Data.dl) $('certMsg').textContent='لحفظها، اضغطي على الصورة مطولاً أو خذي لقطة شاشة.'; };
 $('certSave').onclick=()=>saveCanvas($('certView'),'certificate.png',$('certSave'),$('certMsg'));
+
+/* ========= سينما الحكاية ========= */
+const CINE=[...document.querySelectorAll('.cine video')];
+function stopAllMedia(except){ CINE.forEach(v=>{ if(v!==except) v.pause(); }); if(except!==vid) vid.pause(); if(typeof pPlaying!=='undefined'&&pPlaying) stopPiece(); }
+CINE.forEach(v=>{ const box=v.parentElement;
+  v.addEventListener('play',()=>{ stopAllMedia(v); box.classList.add('playing'); v.controls=true; });
+  v.addEventListener('pause',()=>box.classList.remove('playing'));
+  v.addEventListener('ended',()=>box.classList.remove('playing'));
+  v.addEventListener('error',()=>{ box.classList.remove('playing'); toast('تعذّر تحميل الفيلم. تحققي من الاتصال وحاولي مرة أخرى.'); }); });
+document.querySelectorAll('.cplay').forEach(b=>b.onclick=()=>{ const v=$(b.dataset.v); v.preload='auto'; v.play().catch(()=>toast('اضغطي زر التشغيل في الفيلم.')); });
+vid.addEventListener('play',()=>CINE.forEach(v=>v.pause()));
+
+(function(){ const m=$('madeby'); if(!('IntersectionObserver' in window)){ m.classList.add('on'); return; }
+  const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ m.classList.add('on'); io.disconnect(); } },{threshold:.28}); io.observe(m); })();
 $('showOpen').onclick=showOpen;
 function placeMemMap(){ const m=$('memMap'); if(NARROW.matches) $('memForm').insertBefore(m,$('memPlace')); else if(m.parentElement.id==='memForm') $('memList').parentElement.prepend(m); }
 NARROW.addEventListener('change',()=>{ placeMemMap(); qRender(); });

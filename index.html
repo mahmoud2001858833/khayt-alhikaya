@@ -494,6 +494,68 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
 .qcard .src{font-size:13.5px;color:var(--ink-2)}
 .qcard .src a{display:inline-block;padding-block:4px}
 @media (max-width:860px){.qrgrid{grid-template-columns:minmax(0,1fr)}.qrmap{position:static}.qrmap .jmap{max-height:380px}}
+/* ===== خيط الماء ===== */
+#waters{--w1:#1E6068;--w2:#2F8F95;--w3:#8CC4C2}
+#waters .ch-head h2{color:var(--w1)}
+.wstage{position:relative;background:var(--sand-2);border:1px solid var(--sand-3);overflow:hidden}
+.wstage svg{display:block;width:100%;height:auto}
+.wstage text{font-family:var(--display);direction:rtl}
+.wstage .wt{font-weight:700;fill:var(--ink);text-anchor:middle;font-variant-numeric:tabular-nums;paint-order:stroke;stroke:var(--sand-2);stroke-width:5px;stroke-linejoin:round}
+.wstage .wn{fill:#FBF3E4;text-anchor:middle;paint-order:stroke;stroke:#2A1D17;stroke-width:5px;stroke-linejoin:round}
+.wstage .wn.sea{stroke:#1E6068}
+.wstage .wax{fill:var(--ink-2)}
+.wstage .wax.in{fill:#CDB98F}
+.wbead{cursor:pointer}
+.wbead:focus{outline:none}
+.wbead .drop{stroke:#FBF3E4;stroke-width:2;transition:transform .35s cubic-bezier(.34,1.56,.64,1)}
+.wbead .halo{fill:none;stroke:var(--w1);stroke-width:2;stroke-dasharray:4 4;opacity:0}
+.wbead:hover .drop{transform:scale(1.18)}
+.wbead.on .drop{transform:scale(1.4)}
+.wbead.on .halo{opacity:1}
+.wbead:focus-visible .halo{opacity:1;stroke:var(--thread);stroke-width:3;stroke-dasharray:none}
+.wbead .steam{fill:none;stroke:var(--w2);stroke-width:2;stroke-linecap:round;opacity:.45}
+.wbead.on .steam{opacity:.95;stroke-dasharray:7 5;animation:wsteam 1.8s linear infinite}
+@keyframes wsteam{to{stroke-dashoffset:-24}}
+.wthread{fill:none;stroke:var(--w2);stroke-width:5;stroke-linecap:round;stroke-dasharray:1;stroke-dashoffset:1}
+.wtwist{fill:none;stroke:#D9EEEA;stroke-width:1.5;stroke-dasharray:5 6;opacity:0}
+.wstage.seen .wthread{stroke-dashoffset:0;transition:stroke-dashoffset 2.2s cubic-bezier(.6,0,.3,1)}
+.wstage.seen .wtwist{opacity:.9;transition:opacity .6s 2s}
+.wrise{fill:none;stroke-width:3.4;stroke-linecap:round;stroke-dasharray:8 7}
+.wnav{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0 22px}
+.wnav .note{text-align:center}
+.wgrid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:22px;align-items:stretch}
+.wcard{display:grid;align-content:start;min-width:0}
+.wpic{position:relative;margin:0;background:var(--cloth)}
+.wpic img{display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover}
+.wpic img.old{object-fit:contain}
+.wpic canvas{display:block;width:100%;height:auto}
+.wpic .btn{position:absolute;inset-inline-start:14px;bottom:14px;box-shadow:0 6px 22px rgba(0,0,0,.4)}
+.wcred{font-size:12.5px;color:var(--ink-2);padding:6px 22px 0;line-height:1.7}
+.wcred a{color:inherit}
+.wtx{padding:14px 22px 22px;display:grid;gap:12px}
+.wtx h3{font-size:clamp(27px,3vw,38px);color:var(--w1)}
+.wfacts{display:flex;flex-wrap:wrap;gap:8px 30px;margin:0}
+.wfacts div{display:grid}
+.wfacts dt{font-family:var(--display);font-size:13.5px;color:var(--ink-2)}
+.wfacts dd{margin:0;font-family:var(--display);font-weight:700;font-size:18px;line-height:1.5}
+.wfor{border-inline-start:3px solid var(--w2);padding-inline-start:14px}
+.wfor b{font-family:var(--display);font-weight:500}
+.wpatch{background:var(--cloth);color:#D4C5AA;padding:24px;display:grid;gap:14px;align-content:start;justify-items:center;min-width:0}
+.wpatch h3{font-size:22px;color:#FBF3E4;justify-self:start}
+.wpatch p{font-size:15.5px;line-height:1.75;justify-self:start}
+#wPatch{width:min(100%,300px);aspect-ratio:1;display:block}
+.wleg{list-style:none;margin:0;padding:0;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px 18px;font-family:var(--display);font-size:15px}
+.wleg li{display:grid;grid-template-columns:16px minmax(0,1fr) auto;gap:8px;align-items:center;border-bottom:1px solid #43342a;padding-block:3px}
+.wleg svg{width:14px;height:14px}
+.wleg b{font-weight:700;color:#FBF3E4;font-variant-numeric:tabular-nums}
+.wsafe{margin-top:22px;border-top:3px solid var(--w2);padding-top:16px}
+.wsafe h3{font-size:22px;margin-bottom:10px}
+.wsafe ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px 26px;font-size:15.5px;line-height:1.75}
+.wsafe .note{margin-top:14px}
+@media (max-width:980px){.wsafe ul{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:860px){.wgrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:520px){.wsafe ul{grid-template-columns:minmax(0,1fr)}.wtx{padding-inline:18px}.wcred{padding-inline:18px}.wpatch{padding:20px 18px}}
+@media (prefers-reduced-motion:reduce){.wthread{stroke-dashoffset:0}.wtwist{opacity:.9}.wbead.on .steam{animation:none!important}}
 @media (prefers-reduced-motion:reduce){*{animation-duration:.01ms!important;animation-delay:0s!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 
@@ -501,12 +563,12 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
   <a class="brand" href="#top">خيط الحكاية</a>
   <a class="passchip" id="navPass" href="#passport">جوازي 0/12</a>
   <nav aria-label="أقسام المنصة">
-    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">غرزة تحكي</a><a href="#grandma">اسألي الجدة</a><a href="#quizch">التحدي</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
+    <a href="#cinema">السينما</a><a href="#minute">في دقيقة</a><a href="#mapch">الخريطة</a><a href="#quran">في القرآن</a><a href="#waters">خيط الماء</a><a href="#piece">قطعة تحكي</a><a href="#museum">المتحف</a><a href="#stitch">غرزة تحكي</a><a href="#grandma">اسألي الجدة</a><a href="#quizch">التحدي</a><a href="#guess">مين هاد المعلم؟</a><a href="#fazaa">سجل الفزعة</a><a href="#classesCh">تحدي الصفوف</a>
   </nav>
 </div></div>
 
 <div id="story">
-<svg id="threadSvg" aria-hidden="true"><path id="threadBase" fill="none" stroke="#C4AE88" stroke-width="1.5" stroke-dasharray="6 7"/><path id="threadLive" fill="none" stroke="#A81E2A" stroke-width="2.6" stroke-linecap="round"/></svg>
+<svg id="threadSvg" aria-hidden="true"><defs><linearGradient id="threadGrad" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="1"></linearGradient></defs><path id="threadBase" fill="none" stroke="#C4AE88" stroke-width="1.5" stroke-dasharray="6 7"/><path id="threadLive" fill="none" stroke="url(#threadGrad)" stroke-width="2.6" stroke-linecap="round"/></svg>
 
 <header class="hero wrap" id="top">
   <h1 class="sr">خيط الحكاية</h1>
@@ -604,6 +666,19 @@ input[type=checkbox]{width:20px;height:20px;accent-color:var(--thread)}
 <section class="ch wrap" id="quran">
   <div class="ch-head"><h2>الأردن في القرآن الكريم</h2><p>لم يرد اسم «الأردن» صراحة في القرآن الكريم، لكن وردت فيه أماكن وأقوام ربطها المفسرون بأرضه أو بما حولها. نعرض هنا الآية وأقوال المفسرين كما نُقلت، ومع كل قول درجته.</p></div>
   <div class="qrgrid"><div class="qrmap panel"><svg class="jmap" id="quranMap" role="img" aria-label="مواضع مرتبطة بآيات القرآن الكريم على خريطة الأردن"></svg></div><div class="qrlist" id="qrList"></div></div>
+</section>
+
+<section class="ch wrap" id="waters">
+  <div class="ch-head"><h2>خيط الماء</h2><p>ينزل المطر على جبال الأردن، ويغوص عميقاً حيث الصخر ساخن، ثم يعود إلى السطح حاراً محمّلاً بالأملاح. هذه ثمانية مواضع يقصدها الناس للاستشفاء، معلّقة على خيط واحد من وادي اليرموك إلى الطفيلة. اضغطي قطرة لتعرفي حكايتها.</p></div>
+  <div class="wstage" id="wStage"></div>
+  <div class="wnav"><button class="btn ghost small" id="wPrev" type="button" aria-label="الموضع السابق">السابق</button><span class="note" id="wPos" aria-live="polite"></span><button class="btn ghost small" id="wNext" type="button" aria-label="الموضع التالي">التالي</button></div>
+  <div class="wgrid">
+    <article class="wcard panel" id="wCard"></article>
+    <aside class="wpatch" aria-labelledby="wPatchT"><h3 id="wPatchT">لكل ماء غرزته</h3><canvas id="wPatch" width="600" height="600" role="img"></canvas><ul class="wleg" id="wLeg"></ul><p id="wSalt"></p></aside>
+  </div>
+  <div class="wsafe"><h3>قبل أن تنزلي إلى الماء</h3>
+    <ul><li>من عندها مرض في القلب أو الضغط، ومن هي حامل، تسأل الطبيب أولاً.</li><li>الماء عند المنبع قد يحرق الجلد. انزلي حيث يبرد، وفي البرك المخصصة للزوار.</li><li>في البحر الميت اطفي على ظهرك، ولا تبتلعي الماء ولا تغطّسي وجهك.</li><li>في الشتاء تصل السيول إلى الأودية فجأة. اسألي عن الطقس وعن مواعيد الموقع قبل الطريق.</li></ul>
+    <p class="note">هذا تعريف بالمواقع وبما قيل عن مياهها، وليس وصفة طبية. الحرارة والأملاح من <a href="https://tu-freiberg.de/sites/default/files/2023-08/fog_vol_16.pdf" target="_blank" rel="noopener">قياسات ميدانية نُشرت سنة 2006</a>، والارتفاعات تقريبية من نماذج تضاريس رقمية، والمسافات بين القطرات ليست بمقياس رسم.</p></div>
 </section>
 
 <section class="ch wrap" id="piece">
@@ -820,6 +895,15 @@ const S = {
   subol:['https://en.wikipedia.org/wiki/Tayseer_al-Sboul','ويكيبيديا: تيسير سبول'],
   mufti:['https://en.wikipedia.org/wiki/Inaam_al-Mufti','ويكيبيديا: إنعام المفتي'],
   ghosh:['https://en.wikipedia.org/wiki/Ahmad_Abughaush','ويكيبيديا: أحمد أبو غوش'],
+  eraifej:['https://tu-freiberg.de/sites/default/files/2023-08/fog_vol_16.pdf','Nadir Eraifej، جامعة فرايبرغ 2006: المياه الحارة العميقة في الأردن'],
+  salameh:['https://www.scirp.org/journal/paperinformation?paperid=122053','إلياس سلامة 2022: المياه المعدنية الحارة العلاجية في الأردن وما يهددها'],
+  wgc:['https://pangea.stanford.edu/ERE/db/WGC/papers/WGC/2015/01049.pdf','المؤتمر العالمي للطاقة الجوفية 2015: المياه الحارة في الأردن'],
+  jtbsea:['https://international.visitjordan.com/Wheretogo/The-Dead-Sea','هيئة تنشيط السياحة: البحر الميت وحمامات ماعين'],
+  zara:['https://en.wikipedia.org/wiki/Ayn_al-Zara','ويكيبيديا: عين الزارة (كاليرهوي)'],
+  dsea:['https://en.wikipedia.org/wiki/Dead_Sea','ويكيبيديا: البحر الميت'],
+  katz:['https://pubmed.ncbi.nlm.nih.gov/22503590/','مراجعة علمية 2012: الأثر العلاجي للبحر الميت'],
+  himma:['https://www.hiddenmediterranean.net/en/poi/natural-hot-spring-of-al-himmah/','Hidden Mediterranean: ينابيع الحمة'],
+  afra:['https://search.emarefa.net/ar/detail/BIM-623198','معرفة: الإمكانيات العلاجية لمياه ينابيع عفرا'],
   stories:['https://www.albalqatoday.com/article/144331','البلقاء اليوم: إطلاق مشروع التوثيق ومنصة «قصص من الأردن»']
 };
 const srcLink = k => h('a',{href:S[k][0],target:'_blank',rel:'noopener',text:S[k][1]});
@@ -874,6 +958,8 @@ function buildThread(){
     while(y<bottom-90){ const n=Math.min(y+150,bottom-40); d+=` C ${side-amp} ${y+50}, ${side+amp} ${n-50}, ${side} ${n}`; y=n; }
     if(i<secs.length-1){ const other=side===right?left:right, cy=bottom-2; d+=` C ${side} ${cy+16}, ${other} ${cy-16}, ${other} ${cy+32}`; side=other; }
   });
+  const wa=$('waters'), gr=$('threadGrad'), w0=wa.offsetTop/H, w1=(wa.offsetTop+wa.offsetHeight)/H; gr.setAttribute('y2',H); /* يصير الخيط ماءً داخل قسم «خيط الماء» ثم يعود أحمر */
+  gr.replaceChildren(...[[0,'#A81E2A'],[w0-.002,'#A81E2A'],[w0+.004,'#2F8F95'],[w1-.004,'#2F8F95'],[w1+.002,'#A81E2A'],[1,'#A81E2A']].map(([o,c])=>svgEl('stop',{offset:o,'stop-color':c})));
   $('threadBase').setAttribute('d',d); const live=$('threadLive'); live.setAttribute('d',d);
   threadLen=live.getTotalLength(); live.style.strokeDasharray=threadLen; onScrollThread();
 }
@@ -1163,6 +1249,100 @@ function buildQuran(){ const svg=$('quranMap'); qrMap=initMap(svg,()=>{},`-20 -1
     h('div',{class:'qh'},h('h3',{text:q.n}),h('span',{class:'tag'+(q.dis?' dis':''),text:q.tag})),
     h('blockquote',{text:'﴿'+q.v+'﴾'}),h('div',{class:'ref',text:q.r}),h('p',{text:q.x}),h('p',{class:'src'},'نص الآية: ',srcLink(q.q)))));
   qrShow(0); }
+/* ========= خيط الماء =========
+   t: الحرارة عند المنبع، el: الارتفاع التقريبي بالمتر، m: الأيونات الذائبة بالمليغرام في اللتر (متوسط حملتي قياس، المصدر eraifej)
+   بترتيب WION. البحر الميت بالغرام في الكيلوغرام (المصدر dsea). */
+const WION=[['بوتاسيوم','#C92A35'],['مغنيسيوم','#5E9B6E'],['كالسيوم','#D9B14A'],['صوديوم','#EFE3CC'],['كبريتات','#E08A2B'],['بيكربونات','#6F8FD8'],['كلوريد','#49A6A6'],['بروميد','#C07BB0']];
+const CC=(f,a,l)=>({u:'https://commons.wikimedia.org/wiki/File:'+encodeURIComponent(f),a,l});
+const WAT=[
+ {n:'الحمة الأردنية',gov:'irbid',t:39.2,el:-100,m:[11.10,37.07,115.23,117.25,152.93,328.21,201.90,0],im:'wt_himma',alt:'جسر سكة حديد قديم فوق نهر اليرموك بين التلال الخضراء',cap:'جسر عثماني على اليرموك قرب الحمة.',cc:CC('Al-Himmeh bridge A4 over Yarmouk.jpg',"Freedom's Falcon",'CC BY-SA 4.0'),
+  x:'على كتف وادي اليرموك قرب أم قيس، عرف الناس هذا الماء منذ زمن الرومان. فيها نبعان متجاوران لا تتساوى حرارتهما: أحدهما 39 درجة والآخر 35. وقد جفّ بعض ينابيعها لأن الآبار تسحب من الماء الجوفي نفسه.',f:'الروماتيزم وأمراض الجلد',s:['himma','salameh'],q:'Al Himma hot springs Umm Qais Jordan'},
+ {n:'الشونة الشمالية',gov:'irbid',t:52.6,el:-160,m:[4.09,45.70,77.25,73.22,115.48,310.21,122.66,0],
+  x:'ليست نبعاً، بل بئر عميقة حُفرت في غور الأردن، فاندفع الماء منها وحده إلى السطح دون مضخة. ماؤها أسخن ما قيس في شمال المملكة بين المواقع التي اعتمدنا قياساتها، ويذهب جزء منه إلى حمام معدني.',f:'آلام الرقبة والمفاصل',s:['salameh','wgc'],q:'North Shuna hot springs Jordan'},
+ {n:'حمامات ماعين',gov:'madaba',t:61.5,el:-120,m:[41.84,37.56,138.98,455.56,212.31,298.57,762.92,0],im:'wt_main',alt:'وادي زرقاء ماعين وقت الغروب، وشلال حار يهبط من الصخر',cap:'وادي زرقاء ماعين.',cc:CC("Ma'in Hot Springs 01.jpg",'Davide Mauro','CC BY-SA 4.0'),
+  old:{im:'wt_main_old',alt:'صورة مزدوجة بالأبيض والأسود لشلال ماعين ورجل يقف قرب الماء',cap:'الوادي بين 1920 و1933. التُقطت الصورة مرتين لتبدو مجسّمة في منظار خاص.',cc:CC('Callirhoe hot baths 1920 to 1933 7.jpg','American Colony Photo Department، مكتبة الكونغرس','ملكية عامة')},
+  x:'في الوادي 109 ينابيع حارة وباردة، وأشهرها شلال يهبط ساخناً من الصخر. أسخن ما قيس فيها نبع المبخرة، بحرارة 61.5 درجة. أما ماء الشلال فيبرد في طريقه إلى نحو 45 درجة.',f:'خشونة المفاصل وآلام الظهر',s:['jtbsea','wgc'],q:"Ma'in Hot Springs Jordan"},
+ {n:'عيون الزارة',gov:'madaba',t:42.8,el:-400,m:[30.44,35.67,128.76,291.86,172.71,278.44,521.85,0],im:'wt_zara',alt:'جزء من خريطة مادبا الفسيفسائية يظهر فيه البحر الميت وقارب، وقد أُبرزت عيون الزارة بالأصفر',cap:'العيون كما رُسمت على خريطة مادبا، مُبرزة بالأصفر فوق البحر الميت.',cc:CC('Madaba BW 9 THERMA KALLIROIS highlighted.jpg','Berthold Werner','CC BY-SA 3.0'),
+  x:'على شاطئ البحر الميت، وسمّاها القدماء «كاليرهوي»، أي الجدول الجميل. روى المؤرخ يوسيفوس أن الملك هيرودس قصدها طلباً للشفاء قبيل وفاته سنة 4 قبل الميلاد. وهي مرسومة على خريطة مادبا الفسيفسائية.',f:'خشونة المفاصل وآلام الظهر',s:['zara','wgc'],q:'Zara hot springs Dead Sea Jordan'},
+ {n:'البحر الميت',gov:'balqa',sea:1,el:-440,m:[6.2,35.2,14.1,32.5,0.4,0.2,181.4,4.2],im:'wt_dead',alt:'صخرة على الشاطئ تغطيها طبقة سميكة من بلورات الملح الأبيض',cap:'بلورات الملح على الشاطئ الأردني.',cc:CC('Dead Sea salt crystals.jpg','Petar Milošević','CC BY-SA 4.0'),
+  x:'شاطئه أخفض يابسة على وجه الأرض، وماؤه أملح من ماء المحيط بنحو عشر مرات، فيطفو الجسم وحده. راجع باحثون الدراسات الطبية عنه سنة 2012، فوجدوا أن علاجاته تفيد في الصدفية وبعض أمراض المفاصل. لكن مستواه ينخفض عاماً بعد عام.',f:'الصدفية وأمراض المفاصل',s:['dsea','katz','salameh'],q:'Dead Sea Jordan beach'},
+ {n:'حمامات ابن حماد',gov:'karak',t:38.0,el:40,m:[6.69,17.32,52.71,77.02,55.22,216.74,102.63,0],im:'wt_hammad',alt:'سيق صخري ضيق يتساقط الماء من سقفه المغطى بالنبات',cap:'السيق في وادي ابن حماد.',cc:CC('15 Wadi Bin Hammad Tropical Rain Forest Trail - Waterfalls - panoramio.jpg','hikinginjordan','CC BY-SA 3.0'),
+  x:'شمال مدينة الكرك، يدخل الزائر سيقاً ضيقاً يمشي فيه على الماء، بين صخور تتدلى منها النباتات وتقطر. حرارة الماء قريبة من حرارة الجسم.',f:'الراحة والاسترخاء وآلام المفاصل',s:['eraifej','salameh'],q:'Wadi Bin Hammad Karak Jordan'},
+ {n:'حمامات البربيطة',gov:'tafilah',t:39.9,el:250,m:[4.01,13.55,44.59,45.16,43.93,143.48,77.46,0],
+  x:'جارة عفرا في منطقة وادي الحسا. ماؤها أخف ماء على هذا الخيط: أقل من نصف غرام من الأملاح في كل لتر، لأنه قطع طريقاً في صخر رملي قليل الملح.',f:'آلام الظهر',s:['eraifej','wgc'],q:'Burbita hot springs Tafila Jordan'},
+ {n:'حمامات عفرا',gov:'tafilah',t:45.4,el:320,m:[1.86,22.12,49.60,29.31,43.45,171.87,68.42,0],
+  x:'خمسة عشر نبعاً حاراً في وادٍ واحد، على بعد نحو 26 كيلومتراً شمال مدينة الطفيلة. وهي أعلى موضع على الخيط، وحولها آثار تدل على أن الناس قصدوا ماءها منذ القديم.',f:'آلام الظهر والمفاصل',s:['afra','salameh','wgc'],q:'Afra Hot Springs Tafila Jordan'}
+];
+let wI=2, wT=0; const WNAR=matchMedia('(max-width:700px)');
+/* مئة غرزة موزعة على الأملاح بنسبها (طريقة أكبر البواقي) */
+function wShares(it){ const tot=it.m.reduce((a,b)=>a+b,0), raw=it.m.map(v=>v/tot*100), n=raw.map(Math.floor); let left=100-n.reduce((a,b)=>a+b,0);
+  raw.map((v,i)=>[v-n[i],i]).sort((a,b)=>b[0]-a[0]).slice(0,left).forEach(([,i])=>n[i]++); return n; }
+const WCELLS=(()=>{ const o=[]; for(let y=0;y<10;y++)for(let x=0;x<10;x++){ const u=Math.abs(x-4.5),v=Math.abs(y-4.5); o.push({x,y,k:(u+v)*100+Math.max(u,v)*10+[0,3,2,1][(x>4?1:0)+(y>4?2:0)]}); } return o.sort((a,b)=>a.k-b.k); })();
+function wStitches(it){ const n=wShares(it), o=[]; let c=0; n.forEach((k,i)=>{ for(;k>0;k--){ const p=WCELLS[c++]; o.push([p.x,p.y,WION[i][1]]); } }); return o; }
+function wPaintPatch(it){ const cv=$('wPatch'), g=cv.getContext('2d'), c=cv.width/12, st=wStitches(it); cancelAnimationFrame(wT);
+  g.clearRect(0,0,cv.width,cv.height); g.fillStyle='#4a392d'; for(let y=0;y<=12;y++)for(let x=0;x<=12;x++) g.fillRect(x*c-1.5,y*c-1.5,3,3);
+  let i=0; const put=to=>{ for(;i<to;i++) xStitch(g,(st[i][0]+1)*c,(st[i][1]+1)*c,c,st[i][2]); };
+  if(REDUCED){ put(100); return; } const t0=performance.now(); (function step(t){ put(Math.min(100,Math.max(0,Math.floor((t-t0)/8)))); if(i<100) wT=requestAnimationFrame(step); })(t0);
+  setTimeout(()=>{ if(WAT[wI]===it) put(100); },1400); }
+function wBand(it){ const cv=h('canvas',{width:1200,height:330,'aria-hidden':'true'}), g=cv.getContext('2d'), c=15, st=wStitches(it); g.fillStyle='#241A16'; g.fillRect(0,0,1200,330);
+  for(let r=0;r<2;r++)for(let k=-1;k<8;k++) st.forEach(([x,y,col])=>xStitch(g,k*165+(r?82:0)+x*c+8,r*165+y*c+8,c,col)); return cv; }
+const wElev=e=>{ const a=Math.abs(e); return `نحو ${a} ${a%100===0?'متر':'متراً'} ${e<0?'تحت':'فوق'} سطح البحر`; };
+const wHot=t=>t>=55?'#A81E2A':t>=48?'#C4472F':t>=43?'#C8772E':'#2F8F95';
+function wBuild(){
+  const nar=WNAR.matches, W=nar?380:1120, H=nar?430:520, y0=nar?150:178, k=nar?.28:.32, pad=nar?29:84, gap=(W-2*pad)/(WAT.length-1);
+  const X=i=>W-pad-i*gap, Y=e=>y0-e*k, sv=svgEl('svg',{viewBox:`0 0 ${W} ${H}`,role:'group','aria-label':'ارتفاع المواقع العلاجية عن سطح البحر وحرارة مياهها، من الشمال إلى الجنوب'});
+  /* سطح الأرض: مماس أفقي عند كل موضع، وسطح مستوٍ عند البحر الميت */
+  const pts=[[W+4,Y(-70)]]; WAT.forEach((it,i)=>{ if(it.sea){ pts.push([X(i)+gap*.34,Y(it.el)],[X(i)-gap*.34,Y(it.el)]); } else pts.push([X(i),Y(it.el)]); }); pts.push([-4,Y(355)]);
+  let d=`M${pts[0]}`; for(let i=1;i<pts.length;i++){ const a=pts[i-1],b=pts[i],mx=(a[0]+b[0])/2; d+=` C${mx},${a[1]} ${mx},${b[1]} ${b}`; }
+  const si=WAT.findIndex(x=>x.sea), sx=X(si), sw=gap*.34, sy=Y(-440), sb=Y(-744), c=nar?9:11;
+  const defs=svgEl('defs'); defs.innerHTML=`<pattern id="wX" width="${c}" height="${c}" patternUnits="userSpaceOnUse"><path d="M2 2L${c-2} ${c-2}M${c-2} 2L2 ${c-2}" stroke="#C92A35" stroke-width="1.7" stroke-linecap="round"/></pattern><linearGradient id="wG" x1="0" y1="0" x2="0" y2="1"><stop offset=".5" stop-color="#000"/><stop offset="1" stop-color="#fff"/></linearGradient><mask id="wM"><rect width="${W}" height="${H}" fill="url(#wG)"/></mask><clipPath id="wC"><path d="${d} L-4,${H} L${W+4},${H}Z"/></clipPath><linearGradient id="wR" gradientUnits="userSpaceOnUse" x1="0" y1="${H}" x2="0" y2="${y0}"><stop offset="0" stop-color="#C92A35"/><stop offset=".55" stop-color="#D98A3A"/><stop offset="1" stop-color="#8CC4C2"/></linearGradient>`; sv.append(defs);
+  const land=svgEl('g',{'clip-path':'url(#wC)'}); land.append(svgEl('rect',{width:W,height:H,fill:'#2A1D17'}));
+  for(let j=1;j<9;j++){ const o=j*(nar?30:36); land.append(svgEl('path',{d,transform:`translate(0,${o})`,fill:'none',stroke:'#7A6147','stroke-width':1.4,'stroke-dasharray':j%2?'9 6':'3 6',opacity:(.6-j*.05).toFixed(2)})); }
+  land.append(svgEl('rect',{width:W,height:H,fill:'url(#wX)',mask:'url(#wM)'})); sv.append(land);
+  sv.append(svgEl('path',{d:`M${sx+sw},${sy} C${sx+sw*.9},${sb} ${sx+sw*.3},${sb} ${sx},${sb} C${sx-sw*.3},${sb} ${sx-sw*.9},${sb} ${sx-sw},${sy}Z`,fill:'#1E6068'}));
+  const tx=(x,y,t,cls,fs,an)=>{ const e=svgEl('text',{x,y,class:cls,style:`font-size:${fs}px`+(an?`;text-anchor:${an}`:'')}); e.textContent=t; return e; };
+  sv.append(svgEl('line',{x1:0,x2:W,y1:y0,y2:y0,stroke:'#A08358','stroke-width':1.3,'stroke-dasharray':'2 7','stroke-linecap':'round'}));
+  sv.append(tx(nar?W*.485:W*.415,y0-7,nar?'سطح البحر':'مستوى سطح البحر','wax',nar?11.5:14,'middle'));
+  if(!nar){ sv.append(tx(W-16,H-16,'الشمال','wax in',14,'start'),tx(16,H-16,'الجنوب','wax in',14,'end')); }
+  const rise=svgEl('path',{class:'wrise',id:'wRise',stroke:'url(#wR)'}); sv.append(rise);
+  sv.append(svgEl('path',{d,class:'wthread',pathLength:1}),svgEl('path',{d,class:'wtwist'}));
+  WAT.forEach((it,i)=>{ const x=X(i), y=Y(it.el), g=svgEl('g',{class:'wbead',tabindex:'0',role:'button',transform:`translate(${x},${y})`,'data-i':i,'aria-label':`${it.n}، ${it.sea?'':`حرارة الماء ${it.t} درجة، `}${wElev(it.el)}`}), s=nar?.8:1;
+    g.append(svgEl('rect',{x:-gap/2,y:-60,width:gap,height:110,fill:'transparent'}));
+    if(!it.sea){ const n=it.t>=50?3:it.t>=40?2:1; for(let j=0;j<n;j++) g.append(svgEl('path',{class:'steam',d:'M0,-20 q5,-5 0,-10 t0,-10',transform:`translate(${(j-(n-1)/2)*9*s},0) scale(${s})`})); }
+    g.append(svgEl('circle',{class:'halo',r:24*s}),svgEl('path',{class:'drop',d:nar?'M0,-11C4,-5 8,-1 8,4A8,8 0 1 1 -8,4C-8,-1 -4,-5 0,-11Z':'M0,-14C5,-6 10,-1 10,5A10,10 0 1 1 -10,5C-10,-1 -5,-6 0,-14Z',fill:it.sea?'#F4ECDC':wHot(it.t),style:it.sea?'stroke:#2F8F95':''}));
+    g.append(tx(0,it.sea?-22*s:-(nar?40:48),it.sea?(nar?'\u2066−440\u2069':'أخفض يابسة'):it.t+'°','wt',nar?12.5:it.sea?15:18));
+    const nm=tx(0,it.n==='حمامات ابن حماد'&&!nar?66:42,it.n.replace('حمامات ',''),'wn'+(it.sea?' sea':''),nar?14:16); if(nar) nm.classList.add('wsel'); g.append(nm);
+    const go=()=>wShow(i); g.addEventListener('click',go); g.addEventListener('keydown',e=>{ if(e.key==='Enter'||e.key===' '){ e.preventDefault(); go(); } else if(e.key==='ArrowLeft'||e.key==='ArrowRight'){ e.preventDefault(); const j=(i+(e.key==='ArrowLeft'?1:-1)+WAT.length)%WAT.length; wShow(j); sv.querySelector(`[data-i="${j}"]`).focus(); } });
+    sv.append(g); });
+  $('wStage').replaceChildren(sv); $('wStage').geo={X,Y,H,nar};
+}
+function wMark(){ const {X,Y,H,nar}=$('wStage').geo, it=WAT[wI], r=$('wRise');
+  $('wStage').querySelectorAll('.wbead').forEach((g,j)=>{ const on=j===wI; g.classList.toggle('on',on); g.setAttribute('aria-pressed',on?'true':'false'); const s=g.querySelector('.wsel'); if(s) s.style.display=on?'':'none'; if(s&&on){ const x=X(j); s.style.textAnchor=x<60?'end':x>320?'start':'middle'; s.setAttribute('x',x<60?-20:x>320?20:0); } });
+  if(it.sea){ r.setAttribute('d',''); return; }
+  const x=X(wI), a=H-4, b=Y(it.el)+(nar?54:78); r.setAttribute('d',`M${x},${a} C${x+16},${a-(a-b)*.33} ${x-16},${a-(a-b)*.66} ${x},${b}`);
+  if(!REDUCED&&r.animate){ r.animate([{clipPath:'inset(100% -20px 0 -20px)'},{clipPath:'inset(0 -20px 0 -20px)'}],{duration:900,easing:'ease-out'}); } }
+function wCredit(p){ return h('figcaption',{class:'wcred'},p.cap+' الصورة: ',h('a',{href:p.cc.u,target:'_blank',rel:'noopener',text:p.cc.a}),'، '+p.cc.l+'.'); }
+function wPic(it){ const f=h('figure',{class:'wpic'}); if(!it.im){ f.append(wBand(it)); return [f]; }
+  const im=h('img',{src:'img/'+it.im+'.webp',alt:it.alt,loading:'lazy',width:1200,height:675}); let cred=wCredit(it); f.append(im); const out=[f,cred];
+  if(it.old){ let old=false; const b=h('button',{class:'btn small',type:'button',text:'شوفيه قبل مئة عام',onclick(){ old=!old; const p=old?it.old:it; im.src='img/'+p.im+'.webp'; im.alt=p.alt; im.classList.toggle('old',old); b.textContent=old?'ارجعي إلى اليوم':'شوفيه قبل مئة عام'; const c=wCredit(p); cred.replaceWith(c); cred=c; }}); f.append(b); }
+  return out; }
+function wShow(i){ wI=i; const it=WAT[i], n=wShares(it), tot=it.m.reduce((a,b)=>a+b,0);
+  const fact=(a,b)=>h('div',null,h('dt',{text:a}),h('dd',{text:b}));
+  const srcs=[]; it.s.forEach((k,j)=>{ if(j) srcs.push('، '); srcs.push(srcLink(k)); });
+  $('wCard').replaceChildren(...wPic(it),h('div',{class:'wtx'},h('h3',{text:it.n}),
+    h('dl',{class:'wfacts'},it.sea?null:fact('حرارة الماء',it.t+' درجة'),fact('الارتفاع',wElev(it.el)),fact('المحافظة',it.sea?'البلقاء ومادبا والكرك':GEO.g[it.gov].ar)),
+    h('p',{text:it.x}),h('p',{class:'wfor'},h('b',{text:(it.sea?'يقصده':'يقصدها')+' الزوار من أجل: '}),it.f+'.'),
+    h('p',{class:'src'},'المصادر: ',...srcs,'.'),
+    h('div',null,h('a',{class:'btn ghost small',target:'_blank',rel:'noopener',href:'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent(it.q),text:'افتحي الموقع على خرائط جوجل'}))));
+  $('wLeg').replaceChildren(...WION.map(([name,col],j)=>{ if(!it.m[j]) return null; const sv=svgEl('svg',{viewBox:'0 0 14 14','aria-hidden':'true'}); sv.append(svgEl('path',{d:'M2 2L12 12M12 2L2 12',stroke:col,'stroke-width':3,'stroke-linecap':'round'})); return h('li',null,sv,h('span',{text:name}),h('b',{text:n[j]||'أثر'})); }).filter(Boolean));
+  $('wPatch').setAttribute('aria-label',`رقعة من مئة غرزة تمثل أملاح ${it.n}`);
+  $('wSalt').textContent='في الرقعة مئة غرزة، وكل غرزة جزء من مئة من أملاح هذا الماء. '+(it.sea?`في كل كيلوغرام منه نحو ${Math.round(tot)} غراماً من الأملاح، بحسب قياس لماء السطح في مطلع الثمانينيات.`:`في كل لتر منه نحو ${(tot/1000).toFixed(1)} غرام من الأملاح.`);
+  $('wPos').textContent=`${it.n}، ${i+1} من ${WAT.length}`;
+  wPaintPatch(it); wMark(); }
+function buildWater(){ wBuild(); wShow(wI); WNAR.addEventListener('change',()=>{ wBuild(); wMark(); });
+  $('wNext').onclick=()=>wShow((wI+1)%WAT.length); $('wPrev').onclick=()=>wShow((wI+WAT.length-1)%WAT.length);
+  const st=$('wStage'); if(!('IntersectionObserver' in window)){ st.classList.add('seen'); return; }
+  const io=new IntersectionObserver(es=>{ if(es[0].isIntersecting){ st.classList.add('seen'); io.disconnect(); } },{threshold:.3}); io.observe(st); }
 function toggleMapPlay(){
   const b=$('playMap'); if(layer!=='trip'&&!mapPlay) setLayer('trip');
   if(mapPlay){ clearInterval(mapPlay); mapPlay=null; b.textContent='شغّلي الرحلة'; return; }
@@ -1717,6 +1897,7 @@ STOPS.forEach((s,i)=>$('stops').append(h('button',{type:'button',text:s.s,onclic
 $('timeRange').addEventListener('input',e=>showStop(+e.target.value));
 $('playMap').onclick=toggleMapPlay;
 $('mapLayers').replaceChildren(...LAYERS.map(([k,n])=>h('button',{class:'tab',type:'button',role:'tab','data-k':k,'aria-selected':k==='trip'?'true':'false',text:n,onclick(){ setLayer(k); }})));
+buildWater();
 buildQuran();
 showStop(0);
 qMap=initMap($('quizMap'),id=>{ if(qState.done)return; qState.gov=id; qRender(); });
